@@ -15,13 +15,13 @@
 
 ```bash
 # Clonación del proyecto
-git clone git@gitlab.agetic.gob.bo:agetic/agetic/proyectos-base/agetic-nestjs-base-backend.git
+git clone https://github.com/codeSoft2024/centro-datos-backend-admin.git
 
 # Ingresamos dentro de la carpeta del proyecto
-cd agetic-nestjs-base-backend
+cd centro-datos-backend-admin
 
 # Cambiamos a la rama develop
-git checkout develop
+git checkout main
 
 # Instalamos dependencias
 npm install
