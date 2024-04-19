@@ -10,15 +10,15 @@ Las instrucciones y comandos utilizados para crear desde cero la Base de Datos d
 
 ```bash
 # Crea una instancia de postgres
-docker run --name pg16 -e POSTGRES_PASSWORD=postgres -d -p 5432:5432 postgres:16.0
+docker run --name pg16admin -e POSTGRES_PASSWORD=postgres -d -p 5432:5432 postgres:16.0
 ```
 
 ```bash
 # Ejemplo 1: bash dbcreate_docker.sh <dockerContainer>
-bash dbcreate_docker.sh pg16
+bash dbcreate_docker.sh pg16admin
 ```
 
-Donde: `pg16` es el nombre del contenedor.
+Donde: `pg16admin` es el nombre del contenedor.
 
 ## Para entornos de `desarrollo` (Con postgres nativo)
 
