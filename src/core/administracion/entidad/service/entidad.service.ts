@@ -4,6 +4,7 @@ import { EntidadRepository } from '../repository/entidad.repository'
 import { Messages } from '@/common/constants/response-messages'
 import { Status } from '@/common/constants'
 import { CrearEntidadDto } from '../dto/entidad.dto'
+import { ActualizarEntidadDto } from '../dto/actualizar-entidad.dto'
 import { PaginacionQueryDto } from '@/common/dto/paginacion-query.dto'
 
 @Injectable()
@@ -25,6 +26,10 @@ export class EntidadService extends BaseService {
 
   async crear(entidadDto: CrearEntidadDto, usuarioAuditoria: string) {
     return await this.entidadRepositorio.crear(entidadDto, usuarioAuditoria)
+  }
+
+  async actualizar(idEntidad:string,actualizarEntidadDTO: ActualizarEntidadDto, usuarioAuditoria: string) {
+    return await this.entidadRepositorio.actualizar(idEntidad,actualizarEntidadDTO, usuarioAuditoria)
   }
 
  

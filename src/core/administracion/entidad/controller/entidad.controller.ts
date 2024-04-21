@@ -14,6 +14,8 @@ import {
   import { BaseController } from '@/common/base'
   import { CasbinGuard } from '../guards/casbin.guard'
   import { CrearEntidadDto } from '../dto/entidad.dto'
+  import { ActualizarEntidadDto } from '../dto/actualizar-entidad.dto'
+  import { ParamIdDto } from '@/common/dto/params-id.dto'
   import { PaginacionQueryDto } from '@/common/dto/paginacion-query.dto'
  
   import {
@@ -57,11 +59,38 @@ import {
       required: true,
     })
     @Post()
-    async crear(@Req() req: Request, @Body() moduloDto: CrearEntidadDto) {
+    async crear(@Req() req: Request, @Body() entidadDto: CrearEntidadDto) {
       const usuarioAuditoria = this.getUser(req)
-      const result = await this.entidadService.crear(moduloDto, usuarioAuditoria)
+      const result = await this.entidadService.crear(entidadDto, usuarioAuditoria)
       return this.successCreate(result)
     }
+
+
+    @ApiOperation({ summary: 'API para actualizar una entidad' })
+  @ApiProperty({
+    type: ParamIdDto,
+  })
+  @ApiBody({
+    type: ActualizarEntidadDto,
+    description:
+      'Esta API permite actualizar una entidad existente utilizando los datos proporcionados en el cuerpo de la solicitud.',
+    required: true,
+  })
+    @Patch(':id')
+    async actualizar(
+    @Param() params: ParamIdDto,
+    @Req() req: Request,
+    @Body() entidadDto: ActualizarEntidadDto
+    ) {
+      const { id: idEntidad } = params
+      const usuarioAuditoria = this.getUser(req)
+      const result = await this.entidadService.actualizar(
+      idEntidad,
+      entidadDto,
+      usuarioAuditoria
+      )
+      return this.successUpdate(result)
+    }  
   
    
   }
