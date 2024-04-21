@@ -3,6 +3,7 @@ import { Status } from '@/common/constants'
 import { Injectable } from '@nestjs/common'
 import { Entidad } from '../entity/entidad.entity'
 import { CrearEntidadDto } from '../dto/entidad.dto'
+import { ActualizarEntidadDto } from '../dto/actualizar-entidad.dto'
 //import { CrearCategoriaEntidadDto } from '../dto/crear-categoria-entidad.dto'
 import { PaginacionQueryDto } from '@/common/dto/paginacion-query.dto'
 
@@ -148,6 +149,30 @@ export class EntidadRepository {
         uuidCiudadano: personaDto.uuidCiudadano,*/
       })
     )
+  }
+
+  async actualizar(
+    id: string,
+    entidadDto: ActualizarEntidadDto,
+    usuarioAuditoria: string,
+    transaction?: EntityManager
+  ) {
+    const repo = transaction
+      ? transaction.getRepository(Entidad)
+      : this.dataSource.getRepository(Entidad)
+
+    const datosActualizar = new Entidad({
+      codigoEntidad: entidadDto.codigoEntidad || undefined,
+      codigoDepartamento: entidadDto.codigoDepartamento || undefined,
+      nombre: entidadDto.nombre || undefined,
+      nombreGam: entidadDto.nombreGam || undefined,
+      coordenadasGeograficas: entidadDto.coordenadasGeograficas,
+      usuarioModificacion: usuarioAuditoria,
+      idCategoria: entidadDto.idCategoria || undefined,
+      idNivelGobierno: entidadDto.idNivelGobierno || undefined,
+      idTipoEntidad: entidadDto.idTipoEntidad || undefined,
+    })
+    return await repo.update(id, datosActualizar)
   }
 
  
