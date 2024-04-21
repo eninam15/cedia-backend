@@ -11,6 +11,7 @@ import {
 import { NivelGobiernoEstado } from '../constant'
 import dotenv from 'dotenv'
 import { AuditoriaEntity } from '@/common/entity/auditoria.entity'
+import { Entidad } from '../../entidad/entity/entidad.entity'
 
 dotenv.config()
 
@@ -41,6 +42,8 @@ export class Nivel_Gobierno extends AuditoriaEntity {
   })
   nombreCorto?: string | null
 
+  @OneToMany(() => Entidad, (entidad) => entidad.nivelGobierno)
+  entidades: Entidad[]
 
 
   constructor(data?: Partial<Nivel_Gobierno>) {

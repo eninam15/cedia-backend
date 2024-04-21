@@ -1,0 +1,154 @@
+import { Brackets, DataSource, EntityManager } from 'typeorm'
+import { Status } from '@/common/constants'
+import { Injectable } from '@nestjs/common'
+import { Entidad } from '../entity/entidad.entity'
+import { CrearEntidadDto } from '../dto/entidad.dto'
+//import { CrearCategoriaEntidadDto } from '../dto/crear-categoria-entidad.dto'
+import { PaginacionQueryDto } from '@/common/dto/paginacion-query.dto'
+
+@Injectable()
+export class EntidadRepository {
+  constructor(private dataSource: DataSource) {}
+
+  async listar() {
+    return await this.dataSource
+      .getRepository(Entidad)
+      .createQueryBuilder('entidad')
+      .innerJoin('entidad.categoria', 'categoria')
+      .innerJoin('entidad.nivelGobierno', 'nivelGobierno')
+      .innerJoin('entidad.tipoEntidad', 'tipoEntidad')
+      .select([
+        'entidad.id',
+        'entidad.codigoEntidad',
+        'entidad.codigoDepartamento',
+        'entidad.coordenadasGeograficas',
+        'entidad.nombreGam',
+        'entidad.nombre',
+        'entidad.idCategoria',
+        'categoria.nombre',
+        'entidad.idNivelGobierno',
+        'nivelGobierno.nombre',
+        'entidad.idTipoEntidad',
+        'tipoEntidad.nombre',
+        'entidad.estado',
+      ])
+      .where({ estado: Status.ACTIVE })
+      .getMany()
+  }
+
+  async listarTodos(paginacionQueryDto: PaginacionQueryDto) {
+    const { limite, saltar, filtro, orden, sentido } = paginacionQueryDto
+    const query = this.dataSource
+      .getRepository(Entidad)
+      .createQueryBuilder('entidad')
+      .innerJoin('entidad.categoria', 'categoria')
+      .innerJoin('entidad.nivelGobierno', 'nivelGobierno')
+      .innerJoin('entidad.tipoEntidad', 'tipoEntidad')
+      .select([
+        'entidad.id',
+        'entidad.codigoEntidad',
+        'entidad.codigoDepartamento',
+        'entidad.coordenadasGeograficas',
+        'entidad.nombreGam',
+        'entidad.nombre',
+        'entidad.idCategoria',
+        'categoria.nombre',
+        'entidad.idNivelGobierno',
+        'nivelGobierno.nombre',
+        'entidad.idTipoEntidad',
+        'tipoEntidad.nombre',
+        'entidad.estado',
+      ])
+      .take(limite)
+      .skip(saltar)
+
+    switch (orden) {
+      case 'nombre':
+        query.addOrderBy('entidad.nombre', sentido)
+        break
+      case 'estado':
+        query.addOrderBy('entidad.estado', sentido)
+        break
+      default:
+        query.addOrderBy('entidad.id', 'ASC')
+    }
+
+    if (filtro) {
+      query.andWhere(
+        new Brackets((qb) => {
+          qb.orWhere('entidad.nombre ilike :filtro', { filtro: `%${filtro}%` })
+        
+        })
+      )
+    }
+    return await query.getManyAndCount()
+  }
+
+  async buscarPorNombreEntidad(nombre: string, transaction?: EntityManager) {
+    const repo = transaction
+      ? transaction.getRepository(Entidad)
+      : this.dataSource.getRepository(Entidad)
+    return await repo.createQueryBuilder('nombre').where({ nombre: nombre }).getOne()
+  }
+
+ 
+
+  async buscarPorId(id: string) {
+    return await this.dataSource
+      .getRepository(Entidad)
+      .createQueryBuilder('entidad')
+      .where({ id: id })
+      .getOne()
+  }
+
+  /*async crear(entidadDto: CrearEntidadDto, usuarioAuditoria: string) {
+
+    const entidad = new Entidad()
+    entidad.codigoEntidad = entidadDto.codigoEntidad?
+    entidad.codigoDepartamento = entidadDto.codigoDepartamento?
+    entidad.nombre = entidadDto.nombre?
+    entidad.coordenadasGeograficas = entidadDto.coordenadasGeografica?
+    entidad.nombreGam = entidadDto.nombreGam?
+    entidad.idCategoria = entidadDto.idCategoria?
+    entidad.idNivelGobierno = entidadDto.idNivelGobierno?
+    entidad.idTipoEntidad = entidadDto.idTipoEntidad?
+
+   
+
+    return await this.dataSource.getRepository(Entidad).save(entidad)
+  }*/
+  async crear(
+    entidadDto: CrearEntidadDto,
+    usuarioAuditoria: string,
+    transaction?: EntityManager
+  ) {
+    return await (
+      transaction?.getRepository(Entidad) ??
+      this.dataSource.getRepository(Entidad)
+    ).save(
+      new Entidad({
+        codigoEntidad: entidadDto?.codigoEntidad,
+        codigoDepartamento: entidadDto?.codigoDepartamento,
+        nombre: entidadDto?.nombre,
+        coordenadasGeograficas: entidadDto?.coordenadasGeografica,
+        nombreGam: entidadDto?.nombreGam,
+        idCategoria: entidadDto?.idCategoria,
+        idNivelGobierno: entidadDto?.idNivelGobierno,
+        idTipoEntidad: entidadDto?.idTipoEntidad,
+        usuarioCreacion: usuarioAuditoria,
+/*
+        nombres: personaDto?.nombres,
+        primerApellido: personaDto?.primerApellido,
+        segundoApellido: personaDto?.segundoApellido,
+        nroDocumento: personaDto?.nroDocumento,
+        fechaNacimiento: personaDto?.fechaNacimiento,
+        tipoDocumento: personaDto.tipoDocumento,
+        telefono: personaDto?.telefono,
+        usuarioCreacion: usuarioAuditoria,
+        uuidCiudadano: personaDto.uuidCiudadano,*/
+      })
+    )
+  }
+
+ 
+}

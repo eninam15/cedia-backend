@@ -11,6 +11,7 @@ import {
 import { TipoEntidadEstado } from '../constant'
 import dotenv from 'dotenv'
 import { AuditoriaEntity } from '@/common/entity/auditoria.entity'
+import { Entidad } from '../../entidad/entity/entidad.entity'
 
 dotenv.config()
 
@@ -31,6 +32,9 @@ export class Tipo_Entidad extends AuditoriaEntity {
     comment: 'Nombre del tipo ',
   })
   nombre?: string | null
+
+  @OneToMany(() => Entidad, (entidad) => entidad.tipoEntidad)
+  entidades: Entidad[]
 
   constructor(data?: Partial<Tipo_Entidad>) {
     super(data)
