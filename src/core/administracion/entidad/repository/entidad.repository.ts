@@ -25,12 +25,9 @@ export class EntidadRepository {
         'entidad.coordenadasGeograficas',
         'entidad.nombreGam',
         'entidad.nombre',
-        'entidad.idCategoria',
-        'categoria.nombre',
-        'entidad.idNivelGobierno',
-        'nivelGobierno.nombre',
-        'entidad.idTipoEntidad',
-        'tipoEntidad.nombre',
+        'categoria',
+        'nivelGobierno',
+        'tipoEntidad',
         'entidad.estado',
       ])
       .where({ estado: Status.ACTIVE })
@@ -53,11 +50,9 @@ export class EntidadRepository {
         'entidad.nombreGam',
         'entidad.nombre',
         'entidad.idCategoria',
-        'categoria.nombre',
-        'entidad.idNivelGobierno',
-        'nivelGobierno.nombre',
-        'entidad.idTipoEntidad',
-        'tipoEntidad.nombre',
+        'categoria',
+        'nivelGobierno',
+        'tipoEntidad',
         'entidad.estado',
       ])
       .take(limite)
@@ -67,8 +62,9 @@ export class EntidadRepository {
       case 'nombre':
         query.addOrderBy('entidad.nombre', sentido)
         break
-      case 'estado':
-        query.addOrderBy('entidad.estado', sentido)
+
+      case 'codigo':
+        query.addOrderBy('entidad.codigo', sentido)
         break
       default:
         query.addOrderBy('entidad.id', 'ASC')
@@ -78,7 +74,6 @@ export class EntidadRepository {
       query.andWhere(
         new Brackets((qb) => {
           qb.orWhere('entidad.nombre ilike :filtro', { filtro: `%${filtro}%` })
-        
         })
       )
     }
@@ -89,10 +84,11 @@ export class EntidadRepository {
     const repo = transaction
       ? transaction.getRepository(Entidad)
       : this.dataSource.getRepository(Entidad)
-    return await repo.createQueryBuilder('nombre').where({ nombre: nombre }).getOne()
+    return await repo
+      .createQueryBuilder('nombre')
+      .where({ nombre: nombre })
+      .getOne()
   }
-
- 
 
   async buscarPorId(id: string) {
     return await this.dataSource
@@ -137,7 +133,7 @@ export class EntidadRepository {
         idNivelGobierno: entidadDto?.idNivelGobierno,
         idTipoEntidad: entidadDto?.idTipoEntidad,
         usuarioCreacion: usuarioAuditoria,
-/*
+        /*
         nombres: personaDto?.nombres,
         primerApellido: personaDto?.primerApellido,
         segundoApellido: personaDto?.segundoApellido,
@@ -162,6 +158,7 @@ export class EntidadRepository {
       : this.dataSource.getRepository(Entidad)
 
     const datosActualizar = new Entidad({
+      estado: entidadDto.estado || undefined,
       codigoEntidad: entidadDto.codigoEntidad || undefined,
       codigoDepartamento: entidadDto.codigoDepartamento || undefined,
       nombre: entidadDto.nombre || undefined,
@@ -174,6 +171,4 @@ export class EntidadRepository {
     })
     return await repo.update(id, datosActualizar)
   }
-
- 
 }

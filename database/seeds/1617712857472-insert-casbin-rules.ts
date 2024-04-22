@@ -36,6 +36,13 @@ export class insertCasbinRules1617712857472 implements MigrationInterface {
       '/admin/roles': {
         [RolEnum.ADMINISTRADOR]: 'read|create|update|delete',
       },
+      /* GESTIONES */
+      '/admin/nivelDeGobierno': {
+        [RolEnum.ADMINISTRADOR]: 'read|create|update|delete',
+      },
+      '/admin/entidad': {
+        [RolEnum.ADMINISTRADOR]: 'read|create|update|delete',
+      },
     }
 
     const backendRoutes: CasbinValue = {
@@ -137,6 +144,23 @@ export class insertCasbinRules1617712857472 implements MigrationInterface {
 
       '/api/usuarios/cuenta/contrasena': {
         [RolEnum.TODOS]: 'PATCH',
+      },
+
+      /* ENTIDAD */
+      '/api/entidad/todos': {
+        [RolEnum.ADMINISTRADOR]: 'GET',
+      },
+      '/api/entidad': {
+        [RolEnum.ADMINISTRADOR]: 'POST',
+      },
+      '/api/entidad/:id': {
+        [RolEnum.ADMINISTRADOR]: 'PATCH',
+      },
+      '/api/entidad/:id/activacion': {
+        [RolEnum.ADMINISTRADOR]: 'PATCH',
+      },
+      '/api/entidad/:id/inactivacion': {
+        [RolEnum.ADMINISTRADOR]: 'PATCH',
       },
     }
 

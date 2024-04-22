@@ -1,5 +1,10 @@
 import { BaseService } from '@/common/base'
-import { Inject, Injectable, NotFoundException } from '@nestjs/common'
+import {
+  Inject,
+  Injectable,
+  NotFoundException,
+  PreconditionFailedException,
+} from '@nestjs/common'
 import { EntidadRepository } from '../repository/entidad.repository'
 import { Messages } from '@/common/constants/response-messages'
 import { Status } from '@/common/constants'
@@ -28,9 +33,71 @@ export class EntidadService extends BaseService {
     return await this.entidadRepositorio.crear(entidadDto, usuarioAuditoria)
   }
 
-  async actualizar(idEntidad:string,actualizarEntidadDTO: ActualizarEntidadDto, usuarioAuditoria: string) {
-    return await this.entidadRepositorio.actualizar(idEntidad,actualizarEntidadDTO, usuarioAuditoria)
+  async actualizar(
+    idEntidad: string,
+    actualizarEntidadDTO: ActualizarEntidadDto,
+    usuarioAuditoria: string
+  ) {
+    return await this.entidadRepositorio.actualizar(
+      idEntidad,
+      actualizarEntidadDTO,
+      usuarioAuditoria
+    )
   }
 
- 
+  async activar(idEntidad: string, usuarioAuditoria: string) {
+    const entidad = await this.entidadRepositorio.buscarPorId(idEntidad)
+    const statusValid = [Status.CREATE, Status.INACTIVE, Status.PENDING]
+
+    if (!(entidad && statusValid.includes(entidad.estado as Status))) {
+      throw new NotFoundException(Messages.INVALID_ENTIDAD)
+    }
+
+    await this.entidadRepositorio.actualizar(
+      idEntidad,
+      {
+        estado: Status.ACTIVE,
+      },
+      usuarioAuditoria
+    )
+
+    const entidadActualizado = await this.entidadRepositorio.buscarPorId(
+      entidad.id
+    )
+
+    if (!entidadActualizado) {
+      throw new PreconditionFailedException(Messages.INVALID_ENTIDAD)
+    }
+
+    return { id: entidadActualizado.id, estado: entidadActualizado.estado }
+  }
+
+  async inactivar(idEntidad: string, usuarioAuditoria: string) {
+    const entidad = await this.entidadRepositorio.buscarPorId(idEntidad)
+
+    if (!entidad) {
+      throw new NotFoundException(Messages.INVALID_ENTIDAD)
+    }
+
+    await this.entidadRepositorio.actualizar(
+      idEntidad,
+      {
+        estado: Status.INACTIVE,
+      },
+      usuarioAuditoria
+    )
+
+    const entidadActualizado = await this.entidadRepositorio.buscarPorId(
+      entidad.id
+    )
+
+    if (!entidadActualizado) {
+      throw new NotFoundException(Messages.INVALID_ENTIDAD)
+    }
+
+    return {
+      id: entidadActualizado.id,
+      estado: entidadActualizado.estado,
+    }
+  }
 }
