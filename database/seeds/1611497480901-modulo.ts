@@ -39,6 +39,39 @@ export class modulo1611497480901 implements MigrationInterface {
           },
         ],
       },
+      // MENU SECCION GESTION
+      {
+        nombre: 'Gestion',
+        url: '/gestion',
+        label: 'Gestion',
+        propiedades: {
+          descripcion: 'Sección gestiones',
+          orden: 2,
+        },
+        subMenus: [
+          {
+            nombre: 'nivelDeGobierno',
+            url: '/admin/nivelDeGobierno',
+            label: 'Nivel de Gobierno',
+            propiedades: {
+              icono: 'account_tree',
+              descripcion: 'Vista de niveles de gobierno',
+              orden: 1,
+            },
+          },
+          {
+            nombre: 'entidad',
+            url: '/admin/entidad',
+            label: 'Entidad',
+            propiedades: {
+              icono: 'create_new_folder',
+              descripcion: 'Vista de entidades',
+              orden: 2,
+            },
+          },
+        ],
+      },
+
       // MENU SECCION CONFIGURACIONES
       {
         nombre: 'configuraciones',
@@ -46,7 +79,7 @@ export class modulo1611497480901 implements MigrationInterface {
         label: 'Configuración',
         propiedades: {
           descripcion: 'Sección de configuraciones',
-          orden: 2,
+          orden: 3,
         },
         subMenus: [
           {
