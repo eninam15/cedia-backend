@@ -20,7 +20,7 @@ export class ActualizarEntidadDto {
 
   @ApiProperty()
   @IsOptional()
-  coordenadasGeograficas?: string | null
+  coordenadasGeograficas?: [] | null
 
   @ApiProperty()
   @IsOptional()
@@ -37,5 +37,4 @@ export class ActualizarEntidadDto {
   @ApiProperty()
   @IsOptional()
   idTipoEntidad?: string | null
-
 }
