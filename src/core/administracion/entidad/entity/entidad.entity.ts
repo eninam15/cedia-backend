@@ -43,7 +43,8 @@ export class Entidad extends AuditoriaEntity {
     length: 255,
     type: 'varchar',
     nullable: true,
-    comment: 'Codigo del departamento (si fuese), descripcion de departamento para otras entidades',
+    comment:
+      'Codigo del departamento (si fuese), descripcion de departamento para otras entidades',
   })
   codigoDepartamento: string
 
@@ -58,12 +59,11 @@ export class Entidad extends AuditoriaEntity {
 
   @Column({
     name: 'coordenadas_geografica',
-    length: 300,
-    type: 'varchar',
+    type: 'jsonb',
     nullable: true,
     comment: 'Coordenadas de la entidad para la ubicacion',
   })
-  coordenadasGeograficas?: string | null
+  coordenadasGeograficas?: number[][] | null
 
   @Column({
     name: 'nombre_gam',
@@ -73,7 +73,7 @@ export class Entidad extends AuditoriaEntity {
     comment: 'Nombre del gobierno autonomo a donde pertenece la entidad',
   })
   nombreGam?: string | null
-/*------------------Union con categoria--------------------- */
+  /*------------------Union con categoria--------------------- */
   @Column({
     name: 'id_categoria',
     type: 'bigint',
@@ -90,7 +90,7 @@ export class Entidad extends AuditoriaEntity {
     referencedColumnName: 'id',
   })
   categoria: Categoria_Entidad
-/*----------------Union con Nivel de gobierno------------------ */
+  /*----------------Union con Nivel de gobierno------------------ */
   @Column({
     name: 'id_nivelgobierno',
     type: 'bigint',
@@ -98,11 +98,10 @@ export class Entidad extends AuditoriaEntity {
     comment: 'clave foránea que referencia la tabla de nivel_gobierno',
   })
   idNivelGobierno: string
-   
+
   @ManyToOne(() => Nivel_Gobierno, (nivelGobierno) => nivelGobierno.entidades, {
     nullable: false,
   })
-
   @JoinColumn({
     name: 'id_nivelgobierno',
     referencedColumnName: 'id',
@@ -120,17 +119,12 @@ export class Entidad extends AuditoriaEntity {
   @ManyToOne(() => Tipo_Entidad, (tipoEntidad) => tipoEntidad.entidades, {
     nullable: false,
   })
-
   @JoinColumn({
     name: 'id_tipoentidad',
     referencedColumnName: 'id',
   })
   tipoEntidad: Tipo_Entidad
-/*Codigos para la llave foranea */
-  
-
-
-  
+  /*Codigos para la llave foranea */
 
   constructor(data?: Partial<Entidad>) {
     super(data)

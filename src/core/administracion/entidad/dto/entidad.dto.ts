@@ -16,7 +16,7 @@ export class CrearEntidadDto {
   @IsOptional()
   @IsString()
   codigoEntidad?: string
-  
+
   @ApiProperty({ example: '1, o chuquisaca' })
   @IsOptional()
   @IsString()
@@ -26,11 +26,11 @@ export class CrearEntidadDto {
   @IsOptional()
   @IsString()
   nombre?: string
-  
+
   @ApiProperty({ example: 'nombre del archivo json con las coordenadas' })
   @IsOptional()
   @IsString()
-  coordenadasGeografica?: string
+  coordenadasGeografica?: []
 
   @ApiProperty({ example: 'Sucre' })
   @IsOptional()
@@ -52,5 +52,4 @@ export class CrearEntidadDto {
   @IsString()
   idTipoEntidad?: string
   estado?: string
-   
 }
