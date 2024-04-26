@@ -13,7 +13,7 @@ import dotenv from 'dotenv'
 import { AuditoriaEntity } from '@/common/entity/auditoria.entity'
 import { SubSector } from '../../sub_sector/entity/sub_sector.entity'
 
-//import { Entidad } from '../../entidad/entity/entidad.entity'
+import { NivelGobiernoSector } from '../../nivel_gobierno_sector/entity/nivel_gobierno_sector.entity'
 
 dotenv.config()
 
@@ -105,6 +105,12 @@ export class Sector extends AuditoriaEntity {
   })
   colorSecundario?: string | null
 
+  @OneToMany(() => NivelGobiernoSector, (nivelGobiernoSector) => nivelGobiernoSector.nivelGobierno)
+  nivelGobiernoSectores: NivelGobiernoSector[]
+
+  constructor(data?: Partial<Sector>) {
+    super(data)
+  }
   @OneToMany(() => SubSector, (sub_sector) => sub_sector.sector)
   sectores: SubSector[]
 
