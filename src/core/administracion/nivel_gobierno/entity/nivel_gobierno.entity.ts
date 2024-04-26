@@ -13,8 +13,6 @@ import dotenv from 'dotenv'
 import { AuditoriaEntity } from '@/common/entity/auditoria.entity'
 import { Entidad } from '../../entidad/entity/entidad.entity'
 
-import { NivelGobiernoSector } from '../../nivel_gobierno_sector/entity/nivel_gobierno_sector.entity'
-
 dotenv.config()
 
 @Entity({ name: 'nivel_gobierno', schema: process.env.DB_SCHEMA_ADMINISTRACION })
@@ -46,10 +44,6 @@ export class Nivel_Gobierno extends AuditoriaEntity {
 
   @OneToMany(() => Entidad, (entidad) => entidad.nivelGobierno)
   entidades: Entidad[]
-
-  @OneToMany(() => NivelGobiernoSector, (nivelGobiernoSector) => nivelGobiernoSector.nivelGobierno)
-  nivelGobiernoSectores: NivelGobiernoSector[]
-
 
   constructor(data?: Partial<Nivel_Gobierno>) {
     super(data)
