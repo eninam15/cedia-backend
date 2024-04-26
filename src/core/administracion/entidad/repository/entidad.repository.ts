@@ -127,7 +127,7 @@ export class EntidadRepository {
         codigoEntidad: entidadDto?.codigoEntidad,
         codigoDepartamento: entidadDto?.codigoDepartamento,
         nombre: entidadDto?.nombre,
-        coordenadasGeograficas: entidadDto?.coordenadasGeografica,
+        coordenadasGeograficas: entidadDto?.coordenadasGeograficas,
         nombreGam: entidadDto?.nombreGam,
         idCategoria: entidadDto?.idCategoria,
         idNivelGobierno: entidadDto?.idNivelGobierno,

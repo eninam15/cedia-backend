@@ -30,7 +30,7 @@ export class CrearEntidadDto {
   @ApiProperty({ example: 'nombre del archivo json con las coordenadas' })
   @IsOptional()
   @IsString()
-  coordenadasGeografica?: []
+  coordenadasGeograficas?: []
 
   @ApiProperty({ example: 'Sucre' })
   @IsOptional()
