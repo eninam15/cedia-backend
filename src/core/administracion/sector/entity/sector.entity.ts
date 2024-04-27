@@ -13,8 +13,6 @@ import dotenv from 'dotenv'
 import { AuditoriaEntity } from '@/common/entity/auditoria.entity'
 import { SubSector } from '../../sub_sector/entity/sub_sector.entity'
 
-import { NivelGobiernoSector } from '../../nivel_gobierno_sector/entity/nivel_gobierno_sector.entity'
-
 dotenv.config()
 
 @Entity({ name: 'sector', schema: process.env.DB_SCHEMA_ADMINISTRACION })
@@ -86,7 +84,7 @@ export class Sector extends AuditoriaEntity {
     nullable: true,
     comment: 'fecha de inicio del sector ',
   })
-  fechaInicio?: string | null
+  fechaInicio?: Date | null
 
   @Column({
     name: 'fecha_fin',
@@ -94,7 +92,7 @@ export class Sector extends AuditoriaEntity {
     nullable: true,
     comment: 'fecha de inicio del sector ',
   })
-  fechaFin?: string | null
+  fechaFin?: Date | null
 
   @Column({
     name: 'color_secundario',
@@ -104,9 +102,6 @@ export class Sector extends AuditoriaEntity {
     comment: 'color del sector ',
   })
   colorSecundario?: string | null
-
-  @OneToMany(() => NivelGobiernoSector, (nivelGobiernoSector) => nivelGobiernoSector.nivelGobierno)
-  nivelGobiernoSectores: NivelGobiernoSector[]
 
   constructor(data?: Partial<Sector>) {
     super(data)
