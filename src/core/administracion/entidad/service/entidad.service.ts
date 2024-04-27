@@ -100,4 +100,8 @@ export class EntidadService extends BaseService {
       estado: entidadActualizado.estado,
     }
   }
+
+  async datosGenerales(paginacionQueryDto: PaginacionQueryDto) {
+    return await this.entidadRepositorio.datosGenerales(paginacionQueryDto)
+  }
 }

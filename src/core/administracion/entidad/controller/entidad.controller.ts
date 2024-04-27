@@ -132,4 +132,13 @@ export class EntidadController extends BaseController {
     )
     return this.successUpdate(result)
   }
+
+  @ApiOperation({
+    summary: 'API para obtener datos generales',
+  })
+  @Get('datos-generales')
+  async datosGenerales(@Query() paginacionQueryDto: PaginacionQueryDto) {
+    const result = await this.entidadService.datosGenerales(paginacionQueryDto)
+    return this.successListRows(result)
+  }
 }

@@ -171,4 +171,50 @@ export class EntidadRepository {
     })
     return await repo.update(id, datosActualizar)
   }
+
+  async datosGenerales(paginacionQueryDto: PaginacionQueryDto) {
+    const { limite, saltar, filtro, orden, sentido } = paginacionQueryDto
+    const query = this.dataSource
+      .getRepository(Entidad)
+      .createQueryBuilder('entidad')
+      .innerJoin('entidad.categoria', 'categoria')
+      .innerJoin('entidad.nivelGobierno', 'nivelGobierno')
+      .innerJoin('entidad.tipoEntidad', 'tipoEntidad')
+      .select([
+        'entidad.id',
+        'entidad.codigoEntidad',
+        'entidad.codigoDepartamento',
+        'entidad.coordenadasGeograficas',
+        'entidad.nombreGam',
+        'entidad.nombre',
+        'entidad.idCategoria',
+        'categoria',
+        'nivelGobierno',
+        'tipoEntidad',
+        'entidad.estado',
+      ])
+      .take(limite)
+      .skip(saltar)
+
+    switch (orden) {
+      case 'nombre':
+        query.addOrderBy('entidad.nombre', sentido)
+        break
+
+      case 'codigo':
+        query.addOrderBy('entidad.codigo', sentido)
+        break
+      default:
+        query.addOrderBy('entidad.id', 'ASC')
+    }
+
+    if (filtro) {
+      query.andWhere(
+        new Brackets((qb) => {
+          qb.orWhere('entidad.nombre ilike :filtro', { filtro: `%${filtro}%` })
+        })
+      )
+    }
+    return await query.getManyAndCount()
+  }
 }
