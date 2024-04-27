@@ -1,34 +1,33 @@
-/*import { MigrationInterface, QueryRunner } from 'typeorm'
-import { USUARIO_SISTEMA } from '@/common/constants'
 import { SubSector } from '@/core/administracion/sub_sector/entity/sub_sector.entity'
+import { MigrationInterface, QueryRunner } from 'typeorm'
+import { USUARIO_SISTEMA } from '@/common/constants'
 
-export class subsector1611516017929 implements MigrationInterface {
+export class subSector1611516017950 implements MigrationInterface {
   public async up(queryRunner: QueryRunner): Promise<void> {
     const items = [
       {
-        nombre: 'datos generales',
-        nombre_corto: 'dg',
-        icono: 'clear_all',
+        nombre: 'Sub Sector Datos Generales Chuquisaca',
+        nombre_corto: 'SSDGCH',
+        icono: '',
         id_sector: '1',
-      },
+      }
+  
     ]
 
-    const subsector = items.map((item) => {
+    const subSector = items.map((item) => {
       return new SubSector({
         nombre: item.nombre,
         nombreCorto: item.nombre_corto,
         icono: item.icono,
-
         idSector: item.id_sector,
         estado: 'ACTIVO',
         transaccion: 'SEEDS',
         usuarioCreacion: USUARIO_SISTEMA,
       })
     })
-    await queryRunner.manager.save(subsector)
+    await queryRunner.manager.save(subSector)
   }
 
- 
+  /* eslint-disable */
   public async down(queryRunner: QueryRunner): Promise<void> {}
 }
-*/
