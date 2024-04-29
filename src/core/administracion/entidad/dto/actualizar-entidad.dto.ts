@@ -28,13 +28,14 @@ export class ActualizarEntidadDto {
 
   @ApiProperty()
   @IsOptional()
+  esEliminado?: string | null
+
+  @ApiProperty()
+  @IsOptional()
   idCategoria?: string | null
 
   @ApiProperty()
   @IsOptional()
   idNivelGobierno?: string | null
 
-  @ApiProperty()
-  @IsOptional()
-  idTipoEntidad?: string | null
 }

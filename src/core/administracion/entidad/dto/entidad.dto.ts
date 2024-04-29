@@ -37,6 +37,11 @@ export class CrearEntidadDto {
   @IsString()
   nombreGam?: string
 
+  @ApiProperty({ example: '0' })
+  @IsOptional()
+  @IsString()
+  esEliminado?: string
+
   @ApiProperty({ example: 'id de la tabla categoria' })
   @IsOptional()
   @IsString()
@@ -47,9 +52,5 @@ export class CrearEntidadDto {
   @IsString()
   idNivelGobierno?: string
 
-  @ApiProperty({ example: 'id de la tabla tipo_entidad' })
-  @IsOptional()
-  @IsString()
-  idTipoEntidad?: string
   estado?: string
 }
