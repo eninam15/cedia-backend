@@ -12,11 +12,7 @@ import { NivelGobiernoRepository } from './nivel_gobierno/repository/nivel-gobie
 import { Nivel_Gobierno } from './nivel_gobierno/entity/nivel_gobierno.entity'
 import { NivelGobiernoController } from './nivel_gobierno/controller/nivel-gobierno.controller'
 import { NivelGobiernoService } from './nivel_gobierno/service/nivel-gobierno.service'
-//Tipo Entidad
-import { TipoEntidadRepository } from './tipo_entidad/repository/tipo-entidad.repository'
-import { Tipo_Entidad } from './tipo_entidad/entity/tipo_entidad.entity'
-import { TipoEntidadController } from './tipo_entidad/controller/tipo-entidad.controller'
-import { TipoEntidadService } from './tipo_entidad/service/tipo-entidad.service'
+
 //Entidad
 import { EntidadRepository } from './entidad/repository/entidad.repository'
 import { Entidad } from './entidad/entity/entidad.entity'
@@ -25,19 +21,17 @@ import { EntidadService } from './entidad/service/entidad.service'
 
 @Module({
   imports: [
-    TypeOrmModule.forFeature([Categoria_Entidad,Nivel_Gobierno,Tipo_Entidad,Entidad]),
+    TypeOrmModule.forFeature([Categoria_Entidad,Nivel_Gobierno,Entidad]),
     ConfigModule,
   ],
-  exports: [CategoriaEntidadService,NivelGobiernoService,TipoEntidadService,EntidadService],
-  controllers: [CategoriaController,NivelGobiernoController,TipoEntidadController,EntidadController],
+  exports: [CategoriaEntidadService,NivelGobiernoService,EntidadService],
+  controllers: [CategoriaController,NivelGobiernoController,EntidadController],
   providers: [
     ConfigService,
     CategoriaEntidadService,
     CategoriaEntidadRepository,
     NivelGobiernoService,
     NivelGobiernoRepository,
-    TipoEntidadService,
-    TipoEntidadRepository,
     EntidadService,
     EntidadRepository,
 

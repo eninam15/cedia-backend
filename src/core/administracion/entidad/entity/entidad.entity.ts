@@ -12,7 +12,6 @@ import {
 } from 'typeorm'
 import { Categoria_Entidad } from '../../categoria_entidad/entity/categoria_entidad.entity'
 import { Nivel_Gobierno } from '../../nivel_gobierno/entity/nivel_gobierno.entity'
-import { Tipo_Entidad } from '../../tipo_entidad/entity/tipo_entidad.entity'
 import dotenv from 'dotenv'
 import { EntidadEstado } from '../constant'
 import { AuditoriaEntity } from '@/common/entity/auditoria.entity'
@@ -74,6 +73,14 @@ export class Entidad extends AuditoriaEntity {
     comment: 'Nombre del gobierno autonomo a donde pertenece la entidad',
   })
   nombreGam?: string | null
+  @Column({
+    name: 'es_eliminado',
+    length: 10,
+    type: 'varchar',
+    nullable: true,
+    comment: '1 identifica si es eliminado, 0 no es eliminado ',
+  })
+  esEliminado?: string | null
   /*------------------Union con categoria--------------------- */
   @Column({
     name: 'id_categoria',
@@ -109,22 +116,7 @@ export class Entidad extends AuditoriaEntity {
   })
   nivelGobierno: Nivel_Gobierno
   /*----------------Union con Tipo entidad------------------ */
-  @Column({
-    name: 'id_tipoentidad',
-    type: 'bigint',
-    nullable: false,
-    comment: 'clave foránea que referencia la tabla de tipo_entidad',
-  })
-  idTipoEntidad: string
 
-  @ManyToOne(() => Tipo_Entidad, (tipoEntidad) => tipoEntidad.entidades, {
-    nullable: false,
-  })
-  @JoinColumn({
-    name: 'id_tipoentidad',
-    referencedColumnName: 'id',
-  })
-  tipoEntidad: Tipo_Entidad
 
   @OneToMany(() => DatosVariables, (datos_variables) => datos_variables.entidad)
   datosVariables: DatosVariables[]
