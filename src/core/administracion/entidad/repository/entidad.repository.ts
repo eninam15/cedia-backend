@@ -17,7 +17,7 @@ export class EntidadRepository {
       .createQueryBuilder('entidad')
       .innerJoin('entidad.categoria', 'categoria')
       .innerJoin('entidad.nivelGobierno', 'nivelGobierno')
-      .innerJoin('entidad.tipoEntidad', 'tipoEntidad')
+      //.innerJoin('entidad.tipoEntidad', 'tipoEntidad')
       .select([
         'entidad.id',
         'entidad.codigoEntidad',
@@ -27,7 +27,7 @@ export class EntidadRepository {
         'entidad.nombre',
         'categoria',
         'nivelGobierno',
-        'tipoEntidad',
+       // 'tipoEntidad',
         'entidad.estado',
       ])
       .where({ estado: Status.ACTIVE })
@@ -41,7 +41,7 @@ export class EntidadRepository {
       .createQueryBuilder('entidad')
       .innerJoin('entidad.categoria', 'categoria')
       .innerJoin('entidad.nivelGobierno', 'nivelGobierno')
-      .innerJoin('entidad.tipoEntidad', 'tipoEntidad')
+   //   .innerJoin('entidad.tipoEntidad', 'tipoEntidad')
       .select([
         'entidad.id',
         'entidad.codigoEntidad',
@@ -52,7 +52,7 @@ export class EntidadRepository {
         'entidad.idCategoria',
         'categoria',
         'nivelGobierno',
-        'tipoEntidad',
+     //   'tipoEntidad',
         'entidad.estado',
       ])
       .take(limite)
@@ -131,7 +131,7 @@ export class EntidadRepository {
         nombreGam: entidadDto?.nombreGam,
         idCategoria: entidadDto?.idCategoria,
         idNivelGobierno: entidadDto?.idNivelGobierno,
-        idTipoEntidad: entidadDto?.idTipoEntidad,
+        esEliminado: entidadDto?.esEliminado,
         usuarioCreacion: usuarioAuditoria,
         /*
         nombres: personaDto?.nombres,
@@ -167,7 +167,7 @@ export class EntidadRepository {
       usuarioModificacion: usuarioAuditoria,
       idCategoria: entidadDto.idCategoria || undefined,
       idNivelGobierno: entidadDto.idNivelGobierno || undefined,
-      idTipoEntidad: entidadDto.idTipoEntidad || undefined,
+      esEliminado: entidadDto.esEliminado || undefined,
     })
     return await repo.update(id, datosActualizar)
   }
