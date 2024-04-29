@@ -136,9 +136,10 @@ export class EntidadController extends BaseController {
   @ApiOperation({
     summary: 'API para obtener datos generales',
   })
-  @Get('datos-generales')
-  async datosGenerales(@Query() paginacionQueryDto: PaginacionQueryDto) {
-    const result = await this.entidadService.datosGenerales(paginacionQueryDto)
-    return this.successListRows(result)
+  @Get('/:id/datos-generales')
+  async datosGenerales(@Param() params: ParamIdDto) {
+    const { id: codigoEntidad } = params
+    const result = await this.entidadService.datosGenerales(codigoEntidad)
+    return this.successList(result)
   }
 }

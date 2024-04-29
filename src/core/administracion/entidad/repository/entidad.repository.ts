@@ -6,6 +6,9 @@ import { CrearEntidadDto } from '../dto/entidad.dto'
 import { ActualizarEntidadDto } from '../dto/actualizar-entidad.dto'
 //import { CrearCategoriaEntidadDto } from '../dto/crear-categoria-entidad.dto'
 import { PaginacionQueryDto } from '@/common/dto/paginacion-query.dto'
+import { TipoSector } from '../constant'
+import { Sector } from '../../sector/entity/sector.entity'
+import { SubSector } from '../../sub_sector/entity/sub_sector.entity'
 
 @Injectable()
 export class EntidadRepository {
@@ -172,49 +175,45 @@ export class EntidadRepository {
     return await repo.update(id, datosActualizar)
   }
 
-  async datosGenerales(paginacionQueryDto: PaginacionQueryDto) {
-    const { limite, saltar, filtro, orden, sentido } = paginacionQueryDto
-    const query = this.dataSource
+  async datosGenerales(codigoEntidad: string) {
+    return await this.dataSource
       .getRepository(Entidad)
       .createQueryBuilder('entidad')
-      .innerJoin('entidad.categoria', 'categoria')
-      .innerJoin('entidad.nivelGobierno', 'nivelGobierno')
-      .innerJoin('entidad.tipoEntidad', 'tipoEntidad')
+      .innerJoin('entidad.datosVariables', 'datosVariables')
+      .innerJoin('datosVariables.variable', 'variable')
+      .innerJoin('variable.subsector', 'subSector')
+      .innerJoin('subSector.sector', 'sector')
       .select([
-        'entidad.id',
         'entidad.codigoEntidad',
-        'entidad.codigoDepartamento',
-        'entidad.coordenadasGeograficas',
-        'entidad.nombreGam',
         'entidad.nombre',
-        'entidad.idCategoria',
-        'categoria',
-        'nivelGobierno',
-        'tipoEntidad',
-        'entidad.estado',
+
+        'datosVariables.id',
+        'datosVariables.valor',
+
+        'variable.id',
+        'variable.nombre',
+        'variable.unidadMedida',
+        'variable.nombreCorto',
+        'variable.color',
+        'variable.icono',
+        'variable.tipoVariable',
+        'variable.posicion',
+
+        'subSector.id',
+        'subSector.nombre',
+        'subSector.nombreCorto',
+        'subSector.icono',
+
+        'sector.id',
+        'sector.codigoSector',
+        'sector.nombre',
+        'sector.nombreCorto',
+        'sector.tipoSector',
       ])
-      .take(limite)
-      .skip(saltar)
-
-    switch (orden) {
-      case 'nombre':
-        query.addOrderBy('entidad.nombre', sentido)
-        break
-
-      case 'codigo':
-        query.addOrderBy('entidad.codigo', sentido)
-        break
-      default:
-        query.addOrderBy('entidad.id', 'ASC')
-    }
-
-    if (filtro) {
-      query.andWhere(
-        new Brackets((qb) => {
-          qb.orWhere('entidad.nombre ilike :filtro', { filtro: `%${filtro}%` })
-        })
-      )
-    }
-    return await query.getManyAndCount()
+      .where('entidad.codigoEntidad = :codigoEntidad', { codigoEntidad })
+      .andWhere('sector.tipoSector = :tipoSector', {
+        tipoSector: TipoSector.GENERAL,
+      })
+      .getMany()
   }
 }

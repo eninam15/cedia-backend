@@ -101,7 +101,7 @@ export class EntidadService extends BaseService {
     }
   }
 
-  async datosGenerales(paginacionQueryDto: PaginacionQueryDto) {
-    return await this.entidadRepositorio.datosGenerales(paginacionQueryDto)
+  async datosGenerales(codigoEntidad: string) {
+    return await this.entidadRepositorio.datosGenerales(codigoEntidad)
   }
 }
