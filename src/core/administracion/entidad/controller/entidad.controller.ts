@@ -53,6 +53,13 @@ export class EntidadController extends BaseController {
     return this.successListRows(result)
   }
 
+  @ApiOperation({ summary: 'API para obtener el listado de entidades que son departamento' })
+  @Get('departamentos')
+  async listarDepartamentos() {
+    const result = await this.entidadService.listarDepartamentos()
+    return this.successList(result)
+  }
+
   @ApiOperation({ summary: 'API para crear una entidad' })
   @ApiBody({
     type: CrearEntidadDto,
@@ -151,4 +158,22 @@ export class EntidadController extends BaseController {
     const result = await this.entidadService.listarEntidadesMapa()
     return this.successList(result)
   }
+  // Eliminar entidad
+  @ApiOperation({ summary: 'Elimina un entidad' })
+  @ApiProperty({
+    type: ParamIdDto,
+  })
+  @ApiBearerAuth()
+  @UseGuards(JwtAuthGuard, CasbinGuard)
+  @Patch('/:id/eliminar')
+  async eliminar(@Req() req: Request, @Param() params: ParamIdDto) {
+    const { id: idEntidad } = params
+    const usuarioAuditoria = this.getUser(req)
+    const result = await this.entidadService.eliminar(
+      idEntidad,
+      usuarioAuditoria
+    )
+    return this.successUpdate(result)
+  }
+
 }
