@@ -6,6 +6,9 @@ import { CrearEntidadDto } from '../dto/entidad.dto'
 import { ActualizarEntidadDto } from '../dto/actualizar-entidad.dto'
 //import { CrearCategoriaEntidadDto } from '../dto/crear-categoria-entidad.dto'
 import { PaginacionQueryDto } from '@/common/dto/paginacion-query.dto'
+import { TipoSector } from '../constant'
+import { Sector } from '../../sector/entity/sector.entity'
+import { SubSector } from '../../sub_sector/entity/sub_sector.entity'
 
 @Injectable()
 export class EntidadRepository {
@@ -27,7 +30,7 @@ export class EntidadRepository {
         'entidad.nombre',
         'categoria',
         'nivelGobierno',
-       // 'tipoEntidad',
+        // 'tipoEntidad',
         'entidad.estado',
       ])
       .where({ estado: Status.ACTIVE })
@@ -41,7 +44,7 @@ export class EntidadRepository {
       .createQueryBuilder('entidad')
       .innerJoin('entidad.categoria', 'categoria')
       .innerJoin('entidad.nivelGobierno', 'nivelGobierno')
-   //   .innerJoin('entidad.tipoEntidad', 'tipoEntidad')
+      //   .innerJoin('entidad.tipoEntidad', 'tipoEntidad')
       .select([
         'entidad.id',
         'entidad.codigoEntidad',
@@ -52,7 +55,7 @@ export class EntidadRepository {
         'entidad.idCategoria',
         'categoria',
         'nivelGobierno',
-     //   'tipoEntidad',
+        //   'tipoEntidad',
         'entidad.estado',
       ])
       .take(limite)
@@ -170,5 +173,55 @@ export class EntidadRepository {
       esEliminado: entidadDto.esEliminado || undefined,
     })
     return await repo.update(id, datosActualizar)
+  }
+
+  async datosGenerales(codigoEntidad: string) {
+    return await this.dataSource
+      .getRepository(SubSector)
+      .createQueryBuilder('subSector')
+      .innerJoin('subSector.sector', 'sector')
+      .innerJoin('subSector.variables', 'variables')
+      .innerJoin('variables.datosVariables', 'datosVariables')
+      .innerJoin('datosVariables.entidad', 'entidad')
+      .select([
+        'subSector.id',
+        'subSector.nombre',
+        'subSector.icono',
+
+        'variables.id',
+        'variables.nombre',
+        'variables.unidadMedida',
+        'variables.nombreCorto',
+        'variables.color',
+        'variables.icono',
+        'variables.tipoVariable',
+        'variables.posicion',
+
+        'datosVariables.id',
+        'datosVariables.valor',
+      ])
+      .where('entidad.codigoEntidad = :codigoEntidad', { codigoEntidad })
+      .andWhere('sector.tipoSector = :tipoSector', {
+        tipoSector: TipoSector.GENERAL,
+      })
+      .getMany()
+  }
+
+  async listarEntidadesMapa() {
+    return await this.dataSource
+      .getRepository(Entidad)
+      .createQueryBuilder('entidad')
+      .innerJoin('entidad.categoria', 'categoria')
+      .innerJoin('entidad.nivelGobierno', 'nivelGobierno')
+      .select([
+        'entidad.id',
+        'entidad.codigoEntidad',
+        'entidad.codigoDepartamento',
+        'entidad.nombre',
+        'nivelGobierno.id',
+        'nivelGobierno.nombreCorto',
+      ])
+      .where({ estado: Status.ACTIVE })
+      .getMany()
   }
 }

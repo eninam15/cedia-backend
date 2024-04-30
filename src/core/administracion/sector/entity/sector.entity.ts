@@ -107,7 +107,7 @@ export class Sector extends AuditoriaEntity {
     super(data)
   }
   @OneToMany(() => SubSector, (sub_sector) => sub_sector.sector)
-  sectores: SubSector[]
+  subSector: SubSector[]
 
   @BeforeInsert()
   insertarEstado() {

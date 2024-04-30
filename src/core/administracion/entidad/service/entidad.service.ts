@@ -100,4 +100,12 @@ export class EntidadService extends BaseService {
       estado: entidadActualizado.estado,
     }
   }
+
+  async datosGenerales(codigoEntidad: string) {
+    return await this.entidadRepositorio.datosGenerales(codigoEntidad)
+  }
+
+  async listarEntidadesMapa() {
+    return await this.entidadRepositorio.listarEntidadesMapa()
+  }
 }
