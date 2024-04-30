@@ -77,7 +77,27 @@ export class EntidadRepository {
         })
       )
     }
+    
+    query.andWhere(
+      new Brackets((qb) => {
+        qb.orWhere({ esEliminado: '0' })
+      })
+    )
     return await query.getManyAndCount()
+  }
+  
+  async listarDepartamentos() {
+    return await this.dataSource
+      .getRepository(Entidad)
+      .createQueryBuilder('entidad')
+      .select([
+        'entidad.id',
+        'entidad.codigoEntidad',
+        'entidad.nombre',
+        'entidad.estado',
+      ])
+      .where({ idNivelGobierno: '1' })
+      .getMany()
   }
 
   async buscarPorNombreEntidad(nombre: string, transaction?: EntityManager) {
@@ -131,7 +151,7 @@ export class EntidadRepository {
         nombreGam: entidadDto?.nombreGam,
         idCategoria: entidadDto?.idCategoria,
         idNivelGobierno: entidadDto?.idNivelGobierno,
-        esEliminado: entidadDto?.esEliminado,
+        esEliminado: '0',
         usuarioCreacion: usuarioAuditoria,
         /*
         nombres: personaDto?.nombres,

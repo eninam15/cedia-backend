@@ -29,6 +29,10 @@ export class EntidadService extends BaseService {
     return await this.entidadRepositorio.listarTodos(paginacionQueryDto)
   }
 
+  async listarDepartamentos() {
+    return await this.entidadRepositorio.listarDepartamentos()
+  }
+
   async crear(entidadDto: CrearEntidadDto, usuarioAuditoria: string) {
     return await this.entidadRepositorio.crear(entidadDto, usuarioAuditoria)
   }
@@ -100,4 +104,34 @@ export class EntidadService extends BaseService {
       estado: entidadActualizado.estado,
     }
   }
+
+  async eliminar(idEntidad: string, usuarioAuditoria: string) {
+    const entidad = await this.entidadRepositorio.buscarPorId(idEntidad)
+
+    if (!entidad) {
+      throw new NotFoundException(Messages.INVALID_ENTIDAD)
+    }
+
+    await this.entidadRepositorio.actualizar(
+      idEntidad,
+      {
+        esEliminado: '1',
+      },
+      usuarioAuditoria
+    )
+
+    const entidadActualizado = await this.entidadRepositorio.buscarPorId(
+      entidad.id
+    )
+
+    if (!entidadActualizado) {
+      throw new NotFoundException(Messages.INVALID_ENTIDAD)
+    }
+
+    return {
+      id: entidadActualizado.id,
+      estado: entidadActualizado.estado,
+    }
+  }
+
 }

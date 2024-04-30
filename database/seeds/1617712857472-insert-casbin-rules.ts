@@ -150,6 +150,9 @@ export class insertCasbinRules1617712857472 implements MigrationInterface {
       '/api/entidad/todos': {
         [RolEnum.ADMINISTRADOR]: 'GET',
       },
+      '/api/entidad/departamentos': {
+        [RolEnum.ADMINISTRADOR]: 'GET',
+      },
       '/api/entidad': {
         [RolEnum.ADMINISTRADOR]: 'POST',
       },
@@ -160,6 +163,9 @@ export class insertCasbinRules1617712857472 implements MigrationInterface {
         [RolEnum.ADMINISTRADOR]: 'PATCH',
       },
       '/api/entidad/:id/inactivacion': {
+        [RolEnum.ADMINISTRADOR]: 'PATCH',
+      },
+      '/api/entidad/:id/eliminar': {
         [RolEnum.ADMINISTRADOR]: 'PATCH',
       },
     }
