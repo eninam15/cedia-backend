@@ -105,6 +105,13 @@ export class EntidadService extends BaseService {
     }
   }
 
+  async datosGenerales(codigoEntidad: string) {
+    return await this.entidadRepositorio.datosGenerales(codigoEntidad)
+  }
+
+  async listarEntidadesMapa() {
+    return await this.entidadRepositorio.listarEntidadesMapa()
+  }
   async eliminar(idEntidad: string, usuarioAuditoria: string) {
     const entidad = await this.entidadRepositorio.buscarPorId(idEntidad)
 

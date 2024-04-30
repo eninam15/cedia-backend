@@ -98,7 +98,7 @@ export class Variables extends AuditoriaEntity {
   })
   idSubsector: string
 
-  @ManyToOne(() => SubSector, (sub_sector) => sub_sector.subsectores, {
+  @ManyToOne(() => SubSector, (sub_sector) => sub_sector.variables, {
     nullable: false,
   })
   @JoinColumn({
@@ -111,7 +111,7 @@ export class Variables extends AuditoriaEntity {
     () => DatosVariables,
     (datos_variables) => datos_variables.variable
   )
-  variables: DatosVariables[]
+  datosVariables: DatosVariables[]
   /*Codigos para la llave foranea */
 
   constructor(data?: Partial<Variables>) {

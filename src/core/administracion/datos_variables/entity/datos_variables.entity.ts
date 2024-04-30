@@ -47,7 +47,7 @@ export class DatosVariables extends AuditoriaEntity {
   })
   idEntidad: string
 
-  @ManyToOne(() => Entidad, (entidad) => entidad.entidades, {
+  @ManyToOne(() => Entidad, (entidad) => entidad.datosVariables, {
     nullable: false,
   })
   @JoinColumn({
@@ -65,7 +65,7 @@ export class DatosVariables extends AuditoriaEntity {
   })
   idVariable: string
 
-  @ManyToOne(() => Variables, (variable) => variable.variables, {
+  @ManyToOne(() => Variables, (variable) => variable.datosVariables, {
     nullable: false,
   })
   @JoinColumn({

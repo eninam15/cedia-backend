@@ -119,7 +119,7 @@ export class Entidad extends AuditoriaEntity {
 
 
   @OneToMany(() => DatosVariables, (datos_variables) => datos_variables.entidad)
-  entidades: DatosVariables[]
+  datosVariables: DatosVariables[]
 
   /*Codigos para la llave foranea */
 
