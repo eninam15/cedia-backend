@@ -142,4 +142,13 @@ export class EntidadController extends BaseController {
     const result = await this.entidadService.datosGenerales(codigoEntidad)
     return this.successList(result)
   }
+
+  @ApiOperation({
+    summary: 'API para obtener el listado de entidades para mapa',
+  })
+  @Get('entidades-mapa')
+  async listarEntidadesMapa() {
+    const result = await this.entidadService.listarEntidadesMapa()
+    return this.successList(result)
+  }
 }

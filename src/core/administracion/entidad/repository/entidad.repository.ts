@@ -30,7 +30,7 @@ export class EntidadRepository {
         'entidad.nombre',
         'categoria',
         'nivelGobierno',
-       // 'tipoEntidad',
+        // 'tipoEntidad',
         'entidad.estado',
       ])
       .where({ estado: Status.ACTIVE })
@@ -44,7 +44,7 @@ export class EntidadRepository {
       .createQueryBuilder('entidad')
       .innerJoin('entidad.categoria', 'categoria')
       .innerJoin('entidad.nivelGobierno', 'nivelGobierno')
-   //   .innerJoin('entidad.tipoEntidad', 'tipoEntidad')
+      //   .innerJoin('entidad.tipoEntidad', 'tipoEntidad')
       .select([
         'entidad.id',
         'entidad.codigoEntidad',
@@ -55,7 +55,7 @@ export class EntidadRepository {
         'entidad.idCategoria',
         'categoria',
         'nivelGobierno',
-     //   'tipoEntidad',
+        //   'tipoEntidad',
         'entidad.estado',
       ])
       .take(limite)
@@ -177,43 +177,51 @@ export class EntidadRepository {
 
   async datosGenerales(codigoEntidad: string) {
     return await this.dataSource
-      .getRepository(Entidad)
-      .createQueryBuilder('entidad')
-      .innerJoin('entidad.datosVariables', 'datosVariables')
-      .innerJoin('datosVariables.variable', 'variable')
-      .innerJoin('variable.subsector', 'subSector')
+      .getRepository(SubSector)
+      .createQueryBuilder('subSector')
       .innerJoin('subSector.sector', 'sector')
+      .innerJoin('subSector.variables', 'variables')
+      .innerJoin('variables.datosVariables', 'datosVariables')
+      .innerJoin('datosVariables.entidad', 'entidad')
       .select([
-        'entidad.codigoEntidad',
-        'entidad.nombre',
+        'subSector.id',
+        'subSector.nombre',
+        'subSector.icono',
+
+        'variables.id',
+        'variables.nombre',
+        'variables.unidadMedida',
+        'variables.nombreCorto',
+        'variables.color',
+        'variables.icono',
+        'variables.tipoVariable',
+        'variables.posicion',
 
         'datosVariables.id',
         'datosVariables.valor',
-
-        'variable.id',
-        'variable.nombre',
-        'variable.unidadMedida',
-        'variable.nombreCorto',
-        'variable.color',
-        'variable.icono',
-        'variable.tipoVariable',
-        'variable.posicion',
-
-        'subSector.id',
-        'subSector.nombre',
-        'subSector.nombreCorto',
-        'subSector.icono',
-
-        'sector.id',
-        'sector.codigoSector',
-        'sector.nombre',
-        'sector.nombreCorto',
-        'sector.tipoSector',
       ])
       .where('entidad.codigoEntidad = :codigoEntidad', { codigoEntidad })
       .andWhere('sector.tipoSector = :tipoSector', {
         tipoSector: TipoSector.GENERAL,
       })
+      .getMany()
+  }
+
+  async listarEntidadesMapa() {
+    return await this.dataSource
+      .getRepository(Entidad)
+      .createQueryBuilder('entidad')
+      .innerJoin('entidad.categoria', 'categoria')
+      .innerJoin('entidad.nivelGobierno', 'nivelGobierno')
+      .select([
+        'entidad.id',
+        'entidad.codigoEntidad',
+        'entidad.codigoDepartamento',
+        'entidad.nombre',
+        'nivelGobierno.id',
+        'nivelGobierno.nombreCorto',
+      ])
+      .where({ estado: Status.ACTIVE })
       .getMany()
   }
 }
