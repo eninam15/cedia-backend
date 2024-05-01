@@ -122,7 +122,7 @@ export class EntidadService extends BaseService {
     await this.entidadRepositorio.actualizar(
       idEntidad,
       {
-        esEliminado: '1',
+        esEliminado: true,
       },
       usuarioAuditoria
     )

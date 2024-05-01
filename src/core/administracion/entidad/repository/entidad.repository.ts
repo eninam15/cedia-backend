@@ -83,7 +83,7 @@ export class EntidadRepository {
     
     query.andWhere(
       new Brackets((qb) => {
-        qb.orWhere({ esEliminado: '0' })
+        qb.orWhere({ esEliminado: false })
       })
     )
     return await query.getManyAndCount()
@@ -154,7 +154,7 @@ export class EntidadRepository {
         nombreGam: entidadDto?.nombreGam,
         idCategoria: entidadDto?.idCategoria,
         idNivelGobierno: entidadDto?.idNivelGobierno,
-        esEliminado: '0',
+        esEliminado: false,
         usuarioCreacion: usuarioAuditoria,
         /*
         nombres: personaDto?.nombres,
