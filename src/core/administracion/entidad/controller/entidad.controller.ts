@@ -8,6 +8,7 @@ import {
   Query,
   Req,
   UseGuards,
+  PreconditionFailedException
 } from '@nestjs/common'
 
 import { EntidadService } from '../service/entidad.service'
@@ -72,6 +73,10 @@ export class EntidadController extends BaseController {
   @Post()
   async crear(@Req() req: Request, @Body() entidadDto: CrearEntidadDto) {
     const usuarioAuditoria = this.getUser(req)
+    if (entidadDto.idNivelGobierno!=='1' && entidadDto.codigoDepartamento==='')
+      {
+        throw new PreconditionFailedException("Para el nivel de gobierno seleccionado, debe seleccionar un Departamento");
+      }
     const result = await this.entidadService.crear(entidadDto, usuarioAuditoria)
     return this.successCreate(result)
   }
