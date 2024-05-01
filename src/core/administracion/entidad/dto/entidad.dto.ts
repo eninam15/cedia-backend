@@ -40,7 +40,7 @@ export class CrearEntidadDto {
   @ApiProperty({ example: '0' })
   @IsOptional()
   @IsString()
-  esEliminado?: string
+  esEliminado?: boolean
 
   @ApiProperty({ example: 'id de la tabla categoria' })
   @IsOptional()

@@ -78,9 +78,9 @@ export class Entidad extends AuditoriaEntity {
     length: 10,
     type: 'varchar',
     nullable: true,
-    comment: '1 identifica si es eliminado, 0 no es eliminado ',
+    comment: 'true si es eliminado, false no es eliminado ',
   })
-  esEliminado?: string | null
+  esEliminado?: boolean | null
   /*------------------Union con categoria--------------------- */
   @Column({
     name: 'id_categoria',

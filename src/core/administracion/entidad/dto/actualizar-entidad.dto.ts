@@ -28,7 +28,7 @@ export class ActualizarEntidadDto {
 
   @ApiProperty()
   @IsOptional()
-  esEliminado?: string | null
+  esEliminado?: boolean | null
 
   @ApiProperty()
   @IsOptional()

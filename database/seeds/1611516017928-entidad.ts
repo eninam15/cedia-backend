@@ -603,7 +603,6 @@ export class entidad1611516017928 implements MigrationInterface {
           [-65.34532889701082, -18.41808309871072],
         ],
         nombre_gam: 'Gobierno Autonomo Departamental de Chuquisaca',
-        es_eliminado:'0',
         id_categoria: '1',
         id_nivelgobierno: '1',
         
@@ -771,7 +770,6 @@ export class entidad1611516017928 implements MigrationInterface {
           [-66.9640465952456, -12.496486156424984]
         ],
         nombre_gam: 'Gobierno Autonomo Departamental de La Paz',
-        es_eliminado:'0',
         id_categoria: '1',
         id_nivelgobierno: '1',
       },
@@ -882,7 +880,6 @@ export class entidad1611516017928 implements MigrationInterface {
           [-64.72670481358548, -15.802356104060763]
         ],
         nombre_gam: 'Gobierno Autonomo Departamental de Cochabamba',
-        es_eliminado:'0',
         id_categoria: '1',
         id_nivelgobierno: '1',
       },
@@ -999,7 +996,6 @@ export class entidad1611516017928 implements MigrationInterface {
           [-66.93279366978281, -17.618028490249383]
         ],
         nombre_gam: 'Gobierno Autonomo Departamental de Oruro',
-        es_eliminado:'0',
         id_categoria: '1',
         id_nivelgobierno: '1',
       },
@@ -1212,7 +1208,6 @@ export class entidad1611516017928 implements MigrationInterface {
           [-65.34532889701082, -18.41808309871072]
         ],
         nombre_gam: 'Gobierno Autonomo Departamental de Potosí',
-        es_eliminado:'0',
         id_categoria: '1',
         id_nivelgobierno: '1',
       },
@@ -1732,7 +1727,6 @@ export class entidad1611516017928 implements MigrationInterface {
           [-64.16415215525517, -20.8906693327414]
         ],
         nombre_gam: 'Gobierno Autonomo Departamental de Tarija',
-        es_eliminado:'0',
         id_categoria: '1',
         id_nivelgobierno: '1',
       },
@@ -1891,7 +1885,6 @@ export class entidad1611516017928 implements MigrationInterface {
           [-62.19154103633872, -20.462099079220575]
         ],
         nombre_gam: 'Gobierno Autonomo Departamental de Santa Cruz',
-        es_eliminado:'0',
         id_categoria: '1',
         id_nivelgobierno: '1',
       },
@@ -2051,7 +2044,6 @@ export class entidad1611516017928 implements MigrationInterface {
           [-63.08408781940855, -14.111079855076994]
         ],
         nombre_gam: 'Gobierno Autonomo Departamental de Beni',
-        es_eliminado:'0',
         id_categoria: '1',
         id_nivelgobierno: '1',
       },
@@ -2165,10 +2157,10 @@ export class entidad1611516017928 implements MigrationInterface {
           [-65.39128908151493, -10.380899795605488]
         ],
         nombre_gam: 'Gobierno Autonomo Departamental de Pando',
-        es_eliminado:'0',
         id_categoria: '1',
         id_nivelgobierno: '1',
       },
+
     ]
 
     const entidad = items.map((item) => {
@@ -2180,7 +2172,7 @@ export class entidad1611516017928 implements MigrationInterface {
         nombreGam: item.nombre_gam,
         idCategoria: item.id_categoria,
         idNivelGobierno: item.id_nivelgobierno,
-        esEliminado: item.es_eliminado,
+        esEliminado: false,
         estado: 'ACTIVO',
         transaccion: 'SEEDS',
         usuarioCreacion: USUARIO_SISTEMA,
