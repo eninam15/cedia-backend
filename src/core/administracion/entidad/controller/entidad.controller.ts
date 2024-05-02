@@ -8,7 +8,7 @@ import {
   Query,
   Req,
   UseGuards,
-  PreconditionFailedException
+  PreconditionFailedException,
 } from '@nestjs/common'
 
 import { EntidadService } from '../service/entidad.service'
@@ -54,7 +54,9 @@ export class EntidadController extends BaseController {
     return this.successListRows(result)
   }
 
-  @ApiOperation({ summary: 'API para obtener el listado de entidades que son departamento' })
+  @ApiOperation({
+    summary: 'API para obtener el listado de entidades que son departamento',
+  })
   @Get('departamentos')
   async listarDepartamentos() {
     const result = await this.entidadService.listarDepartamentos()
@@ -73,10 +75,14 @@ export class EntidadController extends BaseController {
   @Post()
   async crear(@Req() req: Request, @Body() entidadDto: CrearEntidadDto) {
     const usuarioAuditoria = this.getUser(req)
-    if (entidadDto.idNivelGobierno!=='1' && entidadDto.codigoDepartamento==='')
-      {
-        throw new PreconditionFailedException("Para el nivel de gobierno seleccionado, debe seleccionar un Departamento");
-      }
+    if (
+      entidadDto.idNivelGobierno !== '1' &&
+      entidadDto.codigoDepartamento === ''
+    ) {
+      throw new PreconditionFailedException(
+        'Para el nivel de gobierno seleccionado, debe seleccionar un Departamento'
+      )
+    }
     const result = await this.entidadService.crear(entidadDto, usuarioAuditoria)
     return this.successCreate(result)
   }
@@ -163,6 +169,17 @@ export class EntidadController extends BaseController {
     const result = await this.entidadService.listarEntidadesMapa()
     return this.successList(result)
   }
+
+  @ApiOperation({ summary: 'API para obtener entidades de tipo de gobierno' })
+  @Get('/:nivelGobierno')
+  async listarEntidadNivelGobierno(
+    @Query('nivelGobierno') nivelGobierno: string
+  ) {
+    const result =
+      await this.entidadService.listarEntidadNivelGobierno(nivelGobierno)
+    return this.successList(result)
+  }
+
   // Eliminar entidad
   @ApiOperation({ summary: 'Elimina un entidad' })
   @ApiProperty({
@@ -180,5 +197,4 @@ export class EntidadController extends BaseController {
     )
     return this.successUpdate(result)
   }
-
 }

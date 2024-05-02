@@ -4,10 +4,10 @@ import { Injectable } from '@nestjs/common'
 import { Entidad } from '../entity/entidad.entity'
 import { CrearEntidadDto } from '../dto/entidad.dto'
 import { ActualizarEntidadDto } from '../dto/actualizar-entidad.dto'
-//import { CrearCategoriaEntidadDto } from '../dto/crear-categoria-entidad.dto'
+
 import { PaginacionQueryDto } from '@/common/dto/paginacion-query.dto'
 import { TipoSector } from '../constant'
-import { Sector } from '../../sector/entity/sector.entity'
+
 import { SubSector } from '../../sub_sector/entity/sub_sector.entity'
 
 @Injectable()
@@ -80,7 +80,7 @@ export class EntidadRepository {
         })
       )
     }
-    
+
     query.andWhere(
       new Brackets((qb) => {
         qb.orWhere({ esEliminado: false })
@@ -88,7 +88,7 @@ export class EntidadRepository {
     )
     return await query.getManyAndCount()
   }
-  
+
   async listarDepartamentos() {
     return await this.dataSource
       .getRepository(Entidad)
@@ -242,6 +242,31 @@ export class EntidadRepository {
         'nivelGobierno.nombreCorto',
       ])
       .where({ estado: Status.ACTIVE })
+      .getMany()
+  }
+
+  async listarEntidadNivelGobierno(nivelGobierno: string) {
+    return await this.dataSource
+      .getRepository(Entidad)
+      .createQueryBuilder('entidad')
+      .innerJoin('entidad.categoria', 'categoria')
+      .innerJoin('entidad.nivelGobierno', 'nivelGobierno')
+      .select([
+        'entidad.id',
+        'entidad.codigoEntidad',
+        'entidad.codigoDepartamento',
+        'entidad.coordenadasGeograficas',
+        'entidad.nombreGam',
+        'entidad.nombre',
+        'categoria',
+        'nivelGobierno',
+
+        'entidad.estado',
+      ])
+      .where({ estado: Status.ACTIVE })
+      .andWhere('nivelGobierno.nombreCorto = :nivelGobierno', {
+        nivelGobierno,
+      })
       .getMany()
   }
 }
