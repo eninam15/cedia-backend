@@ -31,7 +31,7 @@ export class sector1611516017929 implements MigrationInterface {
         colorSecundario: item.color_secundario,
         fechaInicio: item.fecha_inicio,
         fechaFin: item.fecha_fin,
-        esEliminado: item.es_eliminado,
+        esEliminado: false,
         estado: 'ACTIVO',
         transaccion: 'SEEDS',
         usuarioCreacion: USUARIO_SISTEMA,

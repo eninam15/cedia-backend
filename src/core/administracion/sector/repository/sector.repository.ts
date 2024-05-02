@@ -1,0 +1,190 @@
+import { Brackets, DataSource, EntityManager } from 'typeorm'
+import { Status } from '@/common/constants'
+import { Injectable } from '@nestjs/common'
+
+import { Sector } from '../entity/sector.entity'
+
+import { CrearSectorDto } from '../dto/crear-sector.dto'
+
+import { ActualizarSectorDto} from '../dto/actualizar-sector.dto'
+//import { CrearCategoriaEntidadDto } from '../dto/crear-categoria-entidad.dto'
+import { PaginacionQueryDto } from '@/common/dto/paginacion-query.dto'
+
+@Injectable()
+export class SectorRepository {
+  constructor(private dataSource: DataSource) {}
+
+  async listar() {
+    return await this.dataSource
+      .getRepository(Sector)
+      .createQueryBuilder('sector')
+      //.innerJoin('entidad.categoria', 'categoria')
+      //.innerJoin('entidad.nivelGobierno', 'nivelGobierno')
+      //.innerJoin('entidad.tipoEntidad', 'tipoEntidad')
+      .select([
+        'sector.id',
+        'sector.codigoSector',
+        'sector.nombre',
+        'sector.nombreCorto',
+        'sector.tipoSector',
+        'sector.colorPrimario',
+        'sector.fechaInicio',
+        'sector.fechaFin',
+        'sector.colorSecundario',
+        'sector.estado',
+      ])
+      .where({ estado: Status.ACTIVE })
+      .getMany()
+  }
+
+  async listarTodos(paginacionQueryDto: PaginacionQueryDto) {
+    const { limite, saltar, filtro, orden, sentido } = paginacionQueryDto
+    const query = this.dataSource
+      .getRepository(Sector)
+      .createQueryBuilder('sector')
+      //.innerJoin('entidad.categoria', 'categoria')
+      //.innerJoin('entidad.nivelGobierno', 'nivelGobierno')
+      //   .innerJoin('entidad.tipoEntidad', 'tipoEntidad')
+      .select([
+        'sector.id',
+        'sector.codigoSector',
+        'sector.nombre',
+        'sector.nombreCorto',
+        'sector.tipoSector',
+        'sector.colorPrimario',
+        'sector.fechaInicio',
+        'sector.fechaFin',
+        'sector.colorSecundario',
+        'sector.estado',
+      ])
+      .take(limite)
+      .skip(saltar)
+
+    switch (orden) {
+      case 'nombre':
+        query.addOrderBy('sector.nombre', sentido)
+        break
+
+      case 'codigoSector':
+        query.addOrderBy('sector.codigoSector', sentido)
+        break
+      default:
+        query.addOrderBy('sector.id', 'ASC')
+    }
+
+    if (filtro) {
+      query.andWhere(
+        new Brackets((qb) => {
+          qb.orWhere('sector.nombre ilike :filtro', { filtro: `%${filtro}%` })
+        })
+      )
+    }
+    
+    query.andWhere(
+      new Brackets((qb) => {
+        qb.orWhere({ esEliminado: false })
+      })
+    )
+    return await query.getManyAndCount()
+  }
+  
+
+  async buscarPorNombreSector(nombre: string, transaction?: EntityManager) {
+    const repo = transaction
+      ? transaction.getRepository(Sector)
+      : this.dataSource.getRepository(Sector)
+    return await repo
+      .createQueryBuilder('nombre')
+      .where({ nombre: nombre })
+      .getOne()
+  }
+
+  async buscarPorId(id: string) {
+    return await this.dataSource
+      .getRepository(Sector)
+      .createQueryBuilder('sector')
+      .where({ id: id })
+      .getOne()
+  }
+
+  /*async crear(entidadDto: CrearEntidadDto, usuarioAuditoria: string) {
+
+    const entidad = new Entidad()
+    entidad.codigoEntidad = entidadDto.codigoEntidad?
+    entidad.codigoDepartamento = entidadDto.codigoDepartamento?
+    entidad.nombre = entidadDto.nombre?
+    entidad.coordenadasGeograficas = entidadDto.coordenadasGeografica?
+    entidad.nombreGam = entidadDto.nombreGam?
+    entidad.idCategoria = entidadDto.idCategoria?
+    entidad.idNivelGobierno = entidadDto.idNivelGobierno?
+    entidad.idTipoEntidad = entidadDto.idTipoEntidad?
+
+   
+
+    return await this.dataSource.getRepository(Entidad).save(entidad)
+  }*/
+  async crear(
+    sectorDto: CrearSectorDto,
+    usuarioAuditoria: string,
+    transaction?: EntityManager
+  ) {
+    return await (
+      transaction?.getRepository(Sector) ??
+      this.dataSource.getRepository(Sector)
+    ).save(
+      new Sector({
+        codigoSector: sectorDto?.codigoSector,
+        nombre: sectorDto?.nombre,
+        nombreCorto: sectorDto?.nombreCorto,
+        tipoSector: sectorDto?.tipoSector,
+        colorPrimario: sectorDto?.colorPrimario,
+        colorSecundario:sectorDto?.colorSecundario,
+        esEliminado: false,
+        fechaInicio: sectorDto?.fechaInicio,
+        fechaFin: sectorDto?.fechaFin,
+        
+        usuarioCreacion: usuarioAuditoria,
+        /*
+        nombres: personaDto?.nombres,
+        primerApellido: personaDto?.primerApellido,
+        segundoApellido: personaDto?.segundoApellido,
+        nroDocumento: personaDto?.nroDocumento,
+        fechaNacimiento: personaDto?.fechaNacimiento,
+        tipoDocumento: personaDto.tipoDocumento,
+        telefono: personaDto?.telefono,
+        usuarioCreacion: usuarioAuditoria,
+        uuidCiudadano: personaDto.uuidCiudadano,*/
+      })
+    )
+  }
+
+  async actualizar(
+    id: string,
+    sectorDto: ActualizarSectorDto,
+    usuarioAuditoria: string,
+    transaction?: EntityManager
+  ) {
+    const repo = transaction
+      ? transaction.getRepository(Sector)
+      : this.dataSource.getRepository(Sector)
+
+    const datosActualizar = new Sector({
+      estado: sectorDto.estado || undefined,
+      codigoSector: sectorDto.codigoSector || undefined,
+      nombre: sectorDto.nombre || undefined,
+      nombreCorto: sectorDto.nombreCorto || undefined,
+      tipoSector: sectorDto.tipoSector || undefined,
+      colorPrimario: sectorDto.colorPrimario,
+      usuarioModificacion: usuarioAuditoria,
+      fechaInicio: sectorDto.fechaInicio || undefined,
+      fechaFin: sectorDto.fechaFin || undefined,
+      colorSecundario: sectorDto.colorSecundario || undefined,
+      esEliminado: sectorDto.esEliminado || undefined,
+    })
+    return await repo.update(id, datosActualizar)
+  }
+
+  
+
+  
+}

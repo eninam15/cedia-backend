@@ -45,6 +45,9 @@ export enum Messages {
   ACCOUNT_ACTIVED_SUCCESSFULLY = '¡Activación de cuenta exitosa!',
   NO_PERMISSION_FOUND = 'Rol no encontrado.',
 
+  //Mensajes para tabla Sector
+  INVALID_SECTOR = 'El sector no existe o no tiene un estado válido.',
+
   // Parámetros
   REPEATED_PARAMETER = 'Parámetro repetido.',
 }

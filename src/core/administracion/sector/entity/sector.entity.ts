@@ -71,12 +71,11 @@ export class Sector extends AuditoriaEntity {
 
   @Column({
     name: 'es_eliminado',
-    length: 10,
-    type: 'varchar',
+    type: 'boolean',
     nullable: true,
     comment: '1 identifica si es eliminado, 0 no es eliminado ',
   })
-  esEliminado?: string | null
+  esEliminado?: boolean | null
 
   @Column({
     name: 'fecha_inicio',

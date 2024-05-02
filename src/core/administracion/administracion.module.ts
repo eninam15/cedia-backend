@@ -18,14 +18,19 @@ import { EntidadRepository } from './entidad/repository/entidad.repository'
 import { Entidad } from './entidad/entity/entidad.entity'
 import { EntidadController } from './entidad/controller/entidad.controller'
 import { EntidadService } from './entidad/service/entidad.service'
+//Sector
+import { SectorRepository } from './sector/repository/sector.repository'
+import { Sector } from './sector/entity/sector.entity'
+import { SectorController } from './sector/controller/sector.controller'
+import { SectorService } from './sector/service/sector.service'
 
 @Module({
   imports: [
-    TypeOrmModule.forFeature([Categoria_Entidad,Nivel_Gobierno,Entidad]),
+    TypeOrmModule.forFeature([Categoria_Entidad,Nivel_Gobierno,Entidad,Sector]),
     ConfigModule,
   ],
-  exports: [CategoriaEntidadService,NivelGobiernoService,EntidadService],
-  controllers: [CategoriaController,NivelGobiernoController,EntidadController],
+  exports: [CategoriaEntidadService,NivelGobiernoService,EntidadService,SectorService],
+  controllers: [CategoriaController,NivelGobiernoController,EntidadController,SectorController],
   providers: [
     ConfigService,
     CategoriaEntidadService,
@@ -34,6 +39,8 @@ import { EntidadService } from './entidad/service/entidad.service'
     NivelGobiernoRepository,
     EntidadService,
     EntidadRepository,
+    SectorService,
+    SectorRepository,
 
   ],
 })

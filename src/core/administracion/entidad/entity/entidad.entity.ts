@@ -75,8 +75,7 @@ export class Entidad extends AuditoriaEntity {
   nombreGam?: string | null
   @Column({
     name: 'es_eliminado',
-    length: 10,
-    type: 'varchar',
+    type: 'boolean',
     nullable: true,
     comment: 'true si es eliminado, false no es eliminado ',
   })
