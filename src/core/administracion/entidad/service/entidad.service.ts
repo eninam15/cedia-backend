@@ -112,6 +112,13 @@ export class EntidadService extends BaseService {
   async listarEntidadesMapa() {
     return await this.entidadRepositorio.listarEntidadesMapa()
   }
+
+  async listarEntidadNivelGobierno(nivelGobierno: string) {
+    return await this.entidadRepositorio.listarEntidadNivelGobierno(
+      nivelGobierno
+    )
+  }
+
   async eliminar(idEntidad: string, usuarioAuditoria: string) {
     const entidad = await this.entidadRepositorio.buscarPorId(idEntidad)
 
@@ -140,5 +147,4 @@ export class EntidadService extends BaseService {
       estado: entidadActualizado.estado,
     }
   }
-
 }
