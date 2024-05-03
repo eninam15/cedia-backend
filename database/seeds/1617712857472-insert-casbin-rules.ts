@@ -43,6 +43,9 @@ export class insertCasbinRules1617712857472 implements MigrationInterface {
       '/admin/entidad': {
         [RolEnum.ADMINISTRADOR]: 'read|create|update|delete',
       },
+      '/admin/fichas': {
+        [RolEnum.ADMINISTRADOR]: 'read|create|update|delete',
+      },
     }
 
     const backendRoutes: CasbinValue = {
@@ -168,6 +171,26 @@ export class insertCasbinRules1617712857472 implements MigrationInterface {
       '/api/entidad/:id/eliminar': {
         [RolEnum.ADMINISTRADOR]: 'PATCH',
       },
+      //Sector Backend
+      '/api/sector/todos': {
+        [RolEnum.ADMINISTRADOR]: 'GET',
+      },
+      '/api/sector': {
+        [RolEnum.ADMINISTRADOR]: 'POST',
+      },
+      '/api/sector/:id': {
+        [RolEnum.ADMINISTRADOR]: 'PATCH',
+      },
+      '/api/sector/:id/activacion': {
+        [RolEnum.ADMINISTRADOR]: 'PATCH',
+      },
+      '/api/sector/:id/inactivacion': {
+        [RolEnum.ADMINISTRADOR]: 'PATCH',
+      },
+      '/api/sector/:id/eliminar': {
+        [RolEnum.ADMINISTRADOR]: 'PATCH',
+      },
+
     }
 
     const registrarCasbin = async (
