@@ -7,9 +7,6 @@ import { ActualizarEntidadDto } from '../dto/actualizar-entidad.dto'
 
 import { PaginacionQueryDto } from '@/common/dto/paginacion-query.dto'
 
-import { SubSector } from '../../sub_sector/entity/sub_sector.entity'
-import { TipoSector } from '../../sector/constant'
-
 @Injectable()
 export class EntidadRepository {
   constructor(private dataSource: DataSource) {}
@@ -193,38 +190,6 @@ export class EntidadRepository {
       esEliminado: entidadDto.esEliminado || undefined,
     })
     return await repo.update(id, datosActualizar)
-  }
-
-  async datosGenerales(codigoEntidad: string) {
-    return await this.dataSource
-      .getRepository(SubSector)
-      .createQueryBuilder('subSector')
-      .innerJoin('subSector.sector', 'sector')
-      .innerJoin('subSector.variables', 'variables')
-      .innerJoin('variables.datosVariables', 'datosVariables')
-      .innerJoin('datosVariables.entidad', 'entidad')
-      .select([
-        'subSector.id',
-        'subSector.nombre',
-        'subSector.icono',
-
-        'variables.id',
-        'variables.nombre',
-        'variables.unidadMedida',
-        'variables.nombreCorto',
-        'variables.color',
-        'variables.icono',
-        'variables.tipoVariable',
-        'variables.posicion',
-
-        'datosVariables.id',
-        'datosVariables.valor',
-      ])
-      .where('entidad.codigoEntidad = :codigoEntidad', { codigoEntidad })
-      .andWhere('sector.tipoSector = :tipoSector', {
-        tipoSector: TipoSector.GENERAL,
-      })
-      .getMany()
   }
 
   async listarEntidadesMapa() {

@@ -152,16 +152,6 @@ export class EntidadController extends BaseController {
   }
 
   @ApiOperation({
-    summary: 'API para obtener datos generales',
-  })
-  @Get('/:id/datos-generales')
-  async datosGenerales(@Param() params: ParamIdDto) {
-    const { id: codigoEntidad } = params
-    const result = await this.entidadService.datosGenerales(codigoEntidad)
-    return this.successList(result)
-  }
-
-  @ApiOperation({
     summary: 'API para obtener el listado de entidades para mapa',
   })
   @Get('entidades-mapa')
