@@ -10,8 +10,31 @@ export class subSector1611516017950 implements MigrationInterface {
         nombre_corto: 'SSDGCH',
         icono: '',
         id_sector: '1',
-      }
-  
+      },
+      {
+        nombre: 'Recursos',
+        nombre_corto: 'RC',
+        icono: '',
+        id_sector: '2',
+      },
+      {
+        nombre: 'Gastos',
+        nombre_corto: 'GS',
+        icono: '',
+        id_sector: '2',
+      },
+      {
+        nombre: 'Saldos',
+        nombre_corto: 'SL',
+        icono: '',
+        id_sector: '2',
+      },
+      {
+        nombre: 'Series Historicas',
+        nombre_corto: 'SH',
+        icono: '',
+        id_sector: '2',
+      },
     ]
 
     const subSector = items.map((item) => {

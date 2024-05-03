@@ -8,7 +8,7 @@ export class sector1611516017929 implements MigrationInterface {
       {
         codigo_sector: '901',
         nombre: 'Ficha General de Chuquisaca',
-       
+
         nombre_corto: 'FGCH',
         tipo_sector: 'GENERAL',
         color_primario: '',
@@ -16,9 +16,31 @@ export class sector1611516017929 implements MigrationInterface {
         fecha_inicio: new Date(),
         fecha_fin: new Date(),
         color_secundario: '',
-      
-      }
-  
+      },
+      {
+        codigo_sector: '901',
+        nombre: 'Fiscal',
+
+        nombre_corto: 'FSC',
+        tipo_sector: 'FISCAL',
+        color_primario: '',
+        es_eliminado: '0',
+        fecha_inicio: new Date(),
+        fecha_fin: new Date(),
+        color_secundario: '',
+      },
+      {
+        codigo_sector: '901',
+        nombre: 'Genero',
+
+        nombre_corto: 'GR',
+        tipo_sector: 'GENERO',
+        color_primario: '',
+        es_eliminado: '0',
+        fecha_inicio: new Date(),
+        fecha_fin: new Date(),
+        color_secundario: '',
+      },
     ]
 
     const sector = items.map((item) => {

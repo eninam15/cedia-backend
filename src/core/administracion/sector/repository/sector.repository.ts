@@ -6,9 +6,10 @@ import { Sector } from '../entity/sector.entity'
 
 import { CrearSectorDto } from '../dto/crear-sector.dto'
 
-import { ActualizarSectorDto} from '../dto/actualizar-sector.dto'
+import { ActualizarSectorDto } from '../dto/actualizar-sector.dto'
 //import { CrearCategoriaEntidadDto } from '../dto/crear-categoria-entidad.dto'
 import { PaginacionQueryDto } from '@/common/dto/paginacion-query.dto'
+import { TipoSector } from '../constant'
 
 @Injectable()
 export class SectorRepository {
@@ -79,7 +80,7 @@ export class SectorRepository {
         })
       )
     }
-    
+
     query.andWhere(
       new Brackets((qb) => {
         qb.orWhere({ esEliminado: false })
@@ -87,7 +88,6 @@ export class SectorRepository {
     )
     return await query.getManyAndCount()
   }
-  
 
   async buscarPorNombreSector(nombre: string, transaction?: EntityManager) {
     const repo = transaction
@@ -138,11 +138,11 @@ export class SectorRepository {
         nombreCorto: sectorDto?.nombreCorto,
         tipoSector: sectorDto?.tipoSector,
         colorPrimario: sectorDto?.colorPrimario,
-        colorSecundario:sectorDto?.colorSecundario,
+        colorSecundario: sectorDto?.colorSecundario,
         esEliminado: false,
         fechaInicio: sectorDto?.fechaInicio,
         fechaFin: sectorDto?.fechaFin,
-        
+
         usuarioCreacion: usuarioAuditoria,
         /*
         nombres: personaDto?.nombres,
@@ -184,7 +184,20 @@ export class SectorRepository {
     return await repo.update(id, datosActualizar)
   }
 
-  
-
-  
+  async listarSector() {
+    return await this.dataSource
+      .getRepository(Sector)
+      .createQueryBuilder('sector')
+      .select([
+        'sector.id',
+        'sector.codigoSector',
+        'sector.nombre',
+        'sector.tipoSector',
+      ])
+      .where({ estado: Status.ACTIVE })
+      .andWhere('sector.tipoSector != :tipoSector', {
+        tipoSector: TipoSector.GENERAL,
+      })
+      .getMany()
+  }
 }
