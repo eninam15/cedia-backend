@@ -6,9 +6,9 @@ import { CrearEntidadDto } from '../dto/entidad.dto'
 import { ActualizarEntidadDto } from '../dto/actualizar-entidad.dto'
 
 import { PaginacionQueryDto } from '@/common/dto/paginacion-query.dto'
-import { TipoSector } from '../constant'
 
 import { SubSector } from '../../sub_sector/entity/sub_sector.entity'
+import { TipoSector } from '../../sector/constant'
 
 @Injectable()
 export class EntidadRepository {

@@ -6,7 +6,7 @@ import {
   PreconditionFailedException,
 } from '@nestjs/common'
 
-import { SectorRepository} from '../repository/sector.repository'
+import { SectorRepository } from '../repository/sector.repository'
 import { Messages } from '@/common/constants/response-messages'
 import { Status } from '@/common/constants'
 import { CrearSectorDto } from '../dto/crear-sector.dto'
@@ -30,8 +30,6 @@ export class SectorService extends BaseService {
     return await this.sectorRepositorio.listarTodos(paginacionQueryDto)
   }
 
-  
-
   async crear(sectorDto: CrearSectorDto, usuarioAuditoria: string) {
     return await this.sectorRepositorio.crear(sectorDto, usuarioAuditoria)
   }
@@ -42,7 +40,7 @@ export class SectorService extends BaseService {
     usuarioAuditoria: string
   ) {
     return await this.sectorRepositorio.actualizar(
-        idSector,
+      idSector,
       actualizarSectorDTO,
       usuarioAuditoria
     )
@@ -57,7 +55,7 @@ export class SectorService extends BaseService {
     }
 
     await this.sectorRepositorio.actualizar(
-        idSector,
+      idSector,
       {
         estado: Status.ACTIVE,
       },
@@ -65,7 +63,7 @@ export class SectorService extends BaseService {
     )
 
     const sectorActualizado = await this.sectorRepositorio.buscarPorId(
-        sector.id
+      sector.id
     )
 
     if (!sectorActualizado) {
@@ -83,7 +81,7 @@ export class SectorService extends BaseService {
     }
 
     await this.sectorRepositorio.actualizar(
-        idSector,
+      idSector,
       {
         estado: Status.INACTIVE,
       },
@@ -91,7 +89,7 @@ export class SectorService extends BaseService {
     )
 
     const sectorActualizado = await this.sectorRepositorio.buscarPorId(
-        sector.id
+      sector.id
     )
 
     if (!sectorActualizado) {
@@ -104,8 +102,6 @@ export class SectorService extends BaseService {
     }
   }
 
-  
-
   async eliminar(idSector: string, usuarioAuditoria: string) {
     const sector = await this.sectorRepositorio.buscarPorId(idSector)
 
@@ -114,16 +110,14 @@ export class SectorService extends BaseService {
     }
 
     await this.sectorRepositorio.actualizar(
-        idSector,
+      idSector,
       {
         esEliminado: true,
       },
       usuarioAuditoria
     )
 
-    const sectorEliminado = await this.sectorRepositorio.buscarPorId(
-        sector.id
-    )
+    const sectorEliminado = await this.sectorRepositorio.buscarPorId(sector.id)
 
     if (!sectorEliminado) {
       throw new NotFoundException(Messages.INVALID_SECTOR)
@@ -135,4 +129,7 @@ export class SectorService extends BaseService {
     }
   }
 
+  async listarSector() {
+    return await this.sectorRepositorio.listarSector()
+  }
 }

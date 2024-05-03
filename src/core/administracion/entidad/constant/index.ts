@@ -3,7 +3,3 @@ export const EntidadEstado = {
   ACTIVE: Status.ACTIVE,
   INACTIVE: Status.INACTIVE,
 }
-
-export const TipoSector = {
-  GENERAL: 'GENERAL',
-}

@@ -7,15 +7,49 @@ export class datosVariables1611516017952 implements MigrationInterface {
     const items = [
       {
         valor: '654000',
-        id_entidad: '1',/*(Departamento) Chuquisaca */
-        id_variable:'1' /*(Poblacion 2024) */
+        id_entidad: '1' /*(Departamento) Chuquisaca */,
+        id_variable: '1' /*(Poblacion 2024) */,
       },
       {
         valor: '51524',
-        id_entidad: '1',/*(Departamento) Chuquisaca */
-        id_variable:'2' /*(Extensiones de Territorio) */
-      }
-  
+        id_entidad: '1' /*(Departamento) Chuquisaca */,
+        id_variable: '2' /*(Extensiones de Territorio) */,
+      },
+      {
+        valor: '12548',
+        id_entidad: '1',
+        id_variable: '3',
+      },
+      {
+        valor: '35246',
+        id_entidad: '1',
+        id_variable: '4',
+      },
+      {
+        valor: '52146',
+        id_entidad: '1',
+        id_variable: '5',
+      },
+      {
+        valor: '95845',
+        id_entidad: '1',
+        id_variable: '6',
+      },
+      {
+        valor: '65214',
+        id_entidad: '1',
+        id_variable: '7',
+      },
+      {
+        valor: '45215',
+        id_entidad: '1',
+        id_variable: '8',
+      },
+      {
+        valor: '45878',
+        id_entidad: '1',
+        id_variable: '9',
+      },
     ]
 
     const datosVariables = items.map((item) => {
