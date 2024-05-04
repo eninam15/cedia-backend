@@ -6,4 +6,7 @@ export const SectorEstado = {
 
 export const TipoSector = {
   GENERAL: 'GENERAL',
+  GENERO: 'GENERO',
+  FISCAL: 'FISCAL',
+  CIUDADANO: 'CIUDADANO',
 }

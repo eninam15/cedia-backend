@@ -24,13 +24,46 @@ import { Sector } from './sector/entity/sector.entity'
 import { SectorController } from './sector/controller/sector.controller'
 import { SectorService } from './sector/service/sector.service'
 
+//Grafico
+import { GraficoRepository } from './grafico/repository/grafico.repository'
+import { Grafico } from './grafico/entity/grafico.entity'
+import { GraficoController } from './grafico/controller/grafico.controller'
+import { GraficoService } from './grafico/service/grafico.service'
+
+//SubSector
+import { SubSectorRepository } from './sub_sector/repository/subsector.repository'
+import { SubSector } from './sub_sector/entity/sub_sector.entity'
+import { SubSectorController } from './sub_sector/controller/subsector.controller'
+import { SubSectorService } from './sub_sector/service/subsector.service'
+
 @Module({
   imports: [
-    TypeOrmModule.forFeature([Categoria_Entidad,Nivel_Gobierno,Entidad,Sector]),
+    TypeOrmModule.forFeature([
+       Categoria_Entidad,
+       Nivel_Gobierno,
+       Entidad,
+       Sector,
+       Grafico,
+       SubSector
+      ]),
     ConfigModule,
   ],
-  exports: [CategoriaEntidadService,NivelGobiernoService,EntidadService,SectorService],
-  controllers: [CategoriaController,NivelGobiernoController,EntidadController,SectorController],
+  exports: [
+    CategoriaEntidadService,
+    NivelGobiernoService,
+    EntidadService,
+    SectorService,
+    GraficoService,
+    SubSectorService
+  ],
+  controllers: [
+    CategoriaController,
+    NivelGobiernoController,
+    EntidadController,
+    SectorController,
+    GraficoController,
+    SubSectorController
+  ],
   providers: [
     ConfigService,
     CategoriaEntidadService,
@@ -41,6 +74,10 @@ import { SectorService } from './sector/service/sector.service'
     EntidadRepository,
     SectorService,
     SectorRepository,
+    GraficoRepository,
+    GraficoService,
+    SubSectorService,
+    SubSectorRepository,
 
   ],
 })
