@@ -14,6 +14,7 @@ import { SubSectorEstado } from '../constant'
 import { AuditoriaEntity } from '@/common/entity/auditoria.entity'
 import { Sector } from '../../sector/entity/sector.entity'
 import { Variables } from '../../variables/entity/variables.entity'
+import { Grafico } from '../../grafico/entity/grafico.entity'
 
 dotenv.config()
 @Check(UtilService.buildStatusCheck(SubSectorEstado))
@@ -53,6 +54,14 @@ export class SubSector extends AuditoriaEntity {
   })
   icono?: string | null
 
+  @Column({
+    name: 'es_eliminado',
+    type: 'boolean',
+    nullable: true,
+    comment: 'true identifica si es eliminado, false no es eliminado ',
+  })
+  esEliminado?: boolean | null
+
   /*------------------Union con sector--------------------- */
   @Column({
     name: 'id_sector',
@@ -74,6 +83,25 @@ export class SubSector extends AuditoriaEntity {
   @OneToMany(() => Variables, (variable) => variable.subsector)
   variables: Variables[]
   /*Codigos para la llave foranea */
+
+  /*------------------Union con grafico--------------------- */
+  @Column({
+    name: 'id_grafico',
+    type: 'bigint',
+    nullable: false,
+    comment: 'clave foránea que referencia la tabla de grafico',
+  })
+  idGrafico: string
+  @ManyToOne(() => Grafico, (grafico) => grafico.subsectores, {
+    nullable: false,
+  })
+  @JoinColumn({
+    name: 'id_grafico',
+    referencedColumnName: 'id',
+  })
+  grafico: Grafico
+
+
 
   constructor(data?: Partial<SubSector>) {
     super(data)

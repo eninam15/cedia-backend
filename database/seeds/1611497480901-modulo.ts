@@ -79,6 +79,16 @@ export class modulo1611497480901 implements MigrationInterface {
               orden: 3,
             },
           },
+          {
+            nombre: 'subsector',
+            url: '/admin/subsector',
+            label: 'Sub Sector',
+            propiedades: {
+              icono: 'create_new_folder',
+              descripcion: 'Vista de Sub sectores',
+              orden: 4,
+            },
+          },
         ],
       },
 

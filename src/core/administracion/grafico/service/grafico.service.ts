@@ -1,0 +1,149 @@
+import { BaseService } from '@/common/base'
+import {
+  Inject,
+  Injectable,
+  NotFoundException,
+  PreconditionFailedException,
+} from '@nestjs/common'
+//import { EntidadRepository } from '../repository/entidad.repository'
+import { GraficoRepository} from '../repository/grafico.repository'
+import { Messages } from '@/common/constants/response-messages'
+import { Status } from '@/common/constants'
+//import { CrearEntidadDto } from '../dto/entidad.dto'
+//import { ActualizarEntidadDto } from '../dto/actualizar-entidad.dto'
+import { PaginacionQueryDto } from '@/common/dto/paginacion-query.dto'
+
+@Injectable()
+export class GraficoService extends BaseService {
+  constructor(
+    @Inject(GraficoRepository)
+    private graficoRepositorio: GraficoRepository
+  ) {
+    super()
+  }
+
+  async listar() {
+    return await this.graficoRepositorio.listar()
+  }
+
+  async listarTodos(paginacionQueryDto: PaginacionQueryDto) {
+    return await this.graficoRepositorio.listarTodos(paginacionQueryDto)
+  }
+
+  
+
+  /*async crear(entidadDto: CrearEntidadDto, usuarioAuditoria: string) {
+    return await this.entidadRepositorio.crear(entidadDto, usuarioAuditoria)
+  }
+
+  async actualizar(
+    idEntidad: string,
+    actualizarEntidadDTO: ActualizarEntidadDto,
+    usuarioAuditoria: string
+  ) {
+    return await this.entidadRepositorio.actualizar(
+      idEntidad,
+      actualizarEntidadDTO,
+      usuarioAuditoria
+    )
+  }
+
+  async activar(idEntidad: string, usuarioAuditoria: string) {
+    const entidad = await this.entidadRepositorio.buscarPorId(idEntidad)
+    const statusValid = [Status.CREATE, Status.INACTIVE, Status.PENDING]
+
+    if (!(entidad && statusValid.includes(entidad.estado as Status))) {
+      throw new NotFoundException(Messages.INVALID_ENTIDAD)
+    }
+
+    await this.entidadRepositorio.actualizar(
+      idEntidad,
+      {
+        estado: Status.ACTIVE,
+      },
+      usuarioAuditoria
+    )
+
+    const entidadActualizado = await this.entidadRepositorio.buscarPorId(
+      entidad.id
+    )
+
+    if (!entidadActualizado) {
+      throw new PreconditionFailedException(Messages.INVALID_ENTIDAD)
+    }
+
+    return { id: entidadActualizado.id, estado: entidadActualizado.estado }
+  }
+
+  async inactivar(idEntidad: string, usuarioAuditoria: string) {
+    const entidad = await this.entidadRepositorio.buscarPorId(idEntidad)
+
+    if (!entidad) {
+      throw new NotFoundException(Messages.INVALID_ENTIDAD)
+    }
+
+    await this.entidadRepositorio.actualizar(
+      idEntidad,
+      {
+        estado: Status.INACTIVE,
+      },
+      usuarioAuditoria
+    )
+
+    const entidadActualizado = await this.entidadRepositorio.buscarPorId(
+      entidad.id
+    )
+
+    if (!entidadActualizado) {
+      throw new NotFoundException(Messages.INVALID_ENTIDAD)
+    }
+
+    return {
+      id: entidadActualizado.id,
+      estado: entidadActualizado.estado,
+    }
+  }
+
+  async datosGenerales(codigoEntidad: string) {
+    return await this.entidadRepositorio.datosGenerales(codigoEntidad)
+  }
+
+  async listarEntidadesMapa() {
+    return await this.entidadRepositorio.listarEntidadesMapa()
+  }
+
+  async listarEntidadNivelGobierno(nivelGobierno: string) {
+    return await this.entidadRepositorio.listarEntidadNivelGobierno(
+      nivelGobierno
+    )
+  }
+
+  async eliminar(idEntidad: string, usuarioAuditoria: string) {
+    const entidad = await this.entidadRepositorio.buscarPorId(idEntidad)
+
+    if (!entidad) {
+      throw new NotFoundException(Messages.INVALID_ENTIDAD)
+    }
+
+    await this.entidadRepositorio.actualizar(
+      idEntidad,
+      {
+        esEliminado: true,
+      },
+      usuarioAuditoria
+    )
+
+    const entidadActualizado = await this.entidadRepositorio.buscarPorId(
+      entidad.id
+    )
+
+    if (!entidadActualizado) {
+      throw new NotFoundException(Messages.INVALID_ENTIDAD)
+    }
+
+    return {
+      id: entidadActualizado.id,
+      estado: entidadActualizado.estado,
+    }
+  }*/
+}
