@@ -155,4 +155,20 @@ export class SectorController extends BaseController {
     const result = await this.sectorService.listarSector()
     return this.successList(result)
   }
+
+  @ApiOperation({
+    summary: 'API para obtener datos generales',
+  })
+  @Get('/:id/datos-generales')
+  async datosGenerales(
+    @Param() params: ParamIdDto,
+    @Query('tipoSector') tipoSector?: string
+  ) {
+    const { id: codigoEntidad } = params
+    const result = await this.sectorService.datosGenerales(
+      codigoEntidad,
+      tipoSector
+    )
+    return this.successList(result)
+  }
 }
