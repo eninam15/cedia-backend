@@ -232,6 +232,10 @@ export class SectorRepository {
       queryBuilder = queryBuilder.andWhere('sector.tipoSector = :tipoSector', {
         tipoSector,
       })
+    } else {
+      queryBuilder = queryBuilder.andWhere('sector.tipoSector != :tipoSector', {
+        tipoSector: TipoSector.GENERAL,
+      })
     }
     return await queryBuilder.getMany()
   }
