@@ -68,7 +68,9 @@ export class SubSectorRepository {
     if (filtro) {
       query.andWhere(
         new Brackets((qb) => {
-          qb.orWhere('subsector.nombre ilike :filtro', { filtro: `%${filtro}%` })
+          qb.orWhere('subsector.nombre ilike :filtro', {
+            filtro: `%${filtro}%`,
+          })
         })
       )
     }
@@ -99,7 +101,6 @@ export class SubSectorRepository {
       .getOne()
   }
 
-  
   async crear(
     subsectorDto: CrearSubSectorDto,
     usuarioAuditoria: string,
@@ -114,9 +115,8 @@ export class SubSectorRepository {
         nombreCorto: subsectorDto?.nombreCorto,
         icono: subsectorDto?.icono,
         idSector: subsectorDto?.idSector,
-        idGrafico: subsectorDto?.idGrafico,
         esEliminado: false,
-        usuarioCreacion: usuarioAuditoria,    
+        usuarioCreacion: usuarioAuditoria,
       })
     )
   }
@@ -137,12 +137,9 @@ export class SubSectorRepository {
       nombreCorto: subsectorDto.nombreCorto || undefined,
       icono: subsectorDto.icono || undefined,
       idSector: subsectorDto.idSector || undefined,
-      idGrafico: subsectorDto.idGrafico || undefined,
       usuarioModificacion: usuarioAuditoria,
       esEliminado: subsectorDto.esEliminado || undefined,
     })
     return await repo.update(id, datosActualizar)
   }
-
-  
 }
