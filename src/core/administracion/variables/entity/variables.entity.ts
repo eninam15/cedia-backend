@@ -13,7 +13,9 @@ import dotenv from 'dotenv'
 import { VariablesEstado } from '../constant'
 import { AuditoriaEntity } from '@/common/entity/auditoria.entity'
 import { SubSector } from '../../sub_sector/entity/sub_sector.entity'
-import { DatosVariables } from '../../datos_variables/entity/datos_variables.entity'
+
+import { Grafico } from '../../grafico/entity/grafico.entity'
+import { Items } from '../../items/entity/items.entity'
 
 dotenv.config()
 @Check(UtilService.buildStatusCheck(VariablesEstado))
@@ -36,15 +38,6 @@ export class Variables extends AuditoriaEntity {
   nombre: string
 
   @Column({
-    name: 'unidad_medida',
-    length: 300,
-    type: 'varchar',
-    nullable: true,
-    comment: 'Nombre de la unidad de medida',
-  })
-  unidadMedida: string
-
-  @Column({
     name: 'nombre_corto',
     length: 300,
     type: 'varchar',
@@ -52,33 +45,6 @@ export class Variables extends AuditoriaEntity {
     comment: 'Nombre corto de la variable',
   })
   nombreCorto?: string | null
-
-  @Column({
-    name: 'color',
-    length: 300,
-    type: 'varchar',
-    nullable: true,
-    comment: 'Color de variable',
-  })
-  color: string
-
-  @Column({
-    name: 'icono',
-    length: 300,
-    type: 'varchar',
-    nullable: true,
-    comment: 'Icono del subsector',
-  })
-  icono?: string | null
-
-  @Column({
-    name: 'tipo_variable',
-    length: 300,
-    type: 'varchar',
-    nullable: true,
-    comment: 'tipo de variable',
-  })
-  tipoVariable: string
 
   @Column({
     name: 'posicion',
@@ -107,11 +73,27 @@ export class Variables extends AuditoriaEntity {
   })
   subsector: SubSector
 
-  @OneToMany(
-    () => DatosVariables,
-    (datos_variables) => datos_variables.variable
-  )
-  datosVariables: DatosVariables[]
+  /*------------------Union con grafico--------------------- */
+  @Column({
+    name: 'id_grafico',
+    type: 'bigint',
+    nullable: false,
+    comment: 'clave foránea que referencia la tabla grafico',
+  })
+  idGrafico: string
+
+  @ManyToOne(() => Grafico, (grafico) => grafico.variables, {
+    nullable: false,
+  })
+  @JoinColumn({
+    name: 'id_grafico',
+    referencedColumnName: 'id',
+  })
+  graficos: Grafico
+
+  @OneToMany(() => Items, (items) => items.variables)
+  items: Items[]
+
   /*Codigos para la llave foranea */
 
   constructor(data?: Partial<Variables>) {

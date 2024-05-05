@@ -9,23 +9,24 @@ import {
   PrimaryGeneratedColumn,
 } from 'typeorm'
 import dotenv from 'dotenv'
-import { DatosVariablesEstado } from '../constant'
+import { DatosItemsEstado } from '../constant'
 import { AuditoriaEntity } from '@/common/entity/auditoria.entity'
-import { SubSector } from '../../sub_sector/entity/sub_sector.entity'
+
 import { Entidad } from '../../entidad/entity/entidad.entity'
-import { Variables } from '../../variables/entity/variables.entity'
+
+import { Items } from '../../items/entity/items.entity'
 
 dotenv.config()
-@Check(UtilService.buildStatusCheck(DatosVariablesEstado))
+@Check(UtilService.buildStatusCheck(DatosItemsEstado))
 @Entity({
-  name: 'datos_variables',
+  name: 'datos_items',
   schema: process.env.DB_SCHEMA_ADMINISTRACION,
 })
-export class DatosVariables extends AuditoriaEntity {
+export class DatosItems extends AuditoriaEntity {
   @PrimaryGeneratedColumn({
     type: 'bigint',
     name: 'id',
-    comment: 'Clave primaria de la tabla datos variables',
+    comment: 'Clave primaria de la tabla datos items',
   })
   id: string
 
@@ -47,7 +48,7 @@ export class DatosVariables extends AuditoriaEntity {
   })
   idEntidad: string
 
-  @ManyToOne(() => Entidad, (entidad) => entidad.datosVariables, {
+  @ManyToOne(() => Entidad, (entidad) => entidad.datosItems, {
     nullable: false,
   })
   @JoinColumn({
@@ -56,32 +57,32 @@ export class DatosVariables extends AuditoriaEntity {
   })
   entidad: Entidad
 
-  /*------------------Union con variables--------------------- */
+  /*------------------Union con Items --------------------- */
   @Column({
-    name: 'id_variable',
+    name: 'id_items',
     type: 'bigint',
     nullable: false,
-    comment: 'clave foránea que referencia la tabla variables',
+    comment: 'clave foránea que referencia la tabla items',
   })
-  idVariable: string
+  idItems: string
 
-  @ManyToOne(() => Variables, (variable) => variable.datosVariables, {
+  @ManyToOne(() => Items, (items) => items.datosItems, {
     nullable: false,
   })
   @JoinColumn({
-    name: 'id_variable',
+    name: 'id_items',
     referencedColumnName: 'id',
   })
-  variable: Variables
+  items: Items
 
   /*Codigos para la llave foranea */
 
-  constructor(data?: Partial<DatosVariables>) {
+  constructor(data?: Partial<DatosItems>) {
     super(data)
   }
 
   @BeforeInsert()
   insertarEstado() {
-    this.estado = this.estado || DatosVariablesEstado.ACTIVE
+    this.estado = this.estado || DatosItemsEstado.ACTIVE
   }
 }

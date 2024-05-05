@@ -16,7 +16,7 @@ import dotenv from 'dotenv'
 import { EntidadEstado } from '../constant'
 import { AuditoriaEntity } from '@/common/entity/auditoria.entity'
 import { UsuarioRol } from '@/core/authorization/entity/usuario-rol.entity'
-import { DatosVariables } from '../../datos_variables/entity/datos_variables.entity'
+import { DatosItems } from '../../datos_items/entity/datos_items.entity'
 
 dotenv.config()
 @Check(UtilService.buildStatusCheck(EntidadEstado))
@@ -116,9 +116,8 @@ export class Entidad extends AuditoriaEntity {
   nivelGobierno: Nivel_Gobierno
   /*----------------Union con Tipo entidad------------------ */
 
-
-  @OneToMany(() => DatosVariables, (datos_variables) => datos_variables.entidad)
-  datosVariables: DatosVariables[]
+  @OneToMany(() => DatosItems, (datos_items) => datos_items.entidad)
+  datosItems: DatosItems[]
 
   /*Codigos para la llave foranea */
 

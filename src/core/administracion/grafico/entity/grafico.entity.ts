@@ -54,7 +54,6 @@ export class Grafico extends AuditoriaEntity {
   })
   esEliminado?: boolean | null
 
-
   /*------------------Union con tipo grafico--------------------- */
   @Column({
     name: 'id_tipografico',
@@ -74,8 +73,8 @@ export class Grafico extends AuditoriaEntity {
   tipoGrafico: TipoGrafico
   /*Codigos para la llave foranea */
 
-  @OneToMany(() => SubSector, (subsector) => subsector.grafico)
-  subsectores: SubSector[]
+  @OneToMany(() => Variables, (variable) => variable.graficos)
+  variables: Variables[]
 
   constructor(data?: Partial<Grafico>) {
     super(data)

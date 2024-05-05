@@ -84,25 +84,6 @@ export class SubSector extends AuditoriaEntity {
   variables: Variables[]
   /*Codigos para la llave foranea */
 
-  /*------------------Union con grafico--------------------- */
-  @Column({
-    name: 'id_grafico',
-    type: 'bigint',
-    nullable: false,
-    comment: 'clave foránea que referencia la tabla de grafico',
-  })
-  idGrafico: string
-  @ManyToOne(() => Grafico, (grafico) => grafico.subsectores, {
-    nullable: false,
-  })
-  @JoinColumn({
-    name: 'id_grafico',
-    referencedColumnName: 'id',
-  })
-  grafico: Grafico
-
-
-
   constructor(data?: Partial<SubSector>) {
     super(data)
   }
