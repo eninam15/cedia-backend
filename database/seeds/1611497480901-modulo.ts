@@ -89,6 +89,16 @@ export class modulo1611497480901 implements MigrationInterface {
               orden: 4,
             },
           },
+          {
+            nombre: 'variables',
+            url: '/admin/variables',
+            label: 'Variables',
+            propiedades: {
+              icono: 'create_new_folder',
+              descripcion: 'Vista de Variables',
+              orden: 5,
+            },
+          },
         ],
       },
 

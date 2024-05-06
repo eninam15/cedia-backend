@@ -49,6 +49,9 @@ export class insertCasbinRules1617712857472 implements MigrationInterface {
       '/admin/subsector': {
         [RolEnum.ADMINISTRADOR]: 'read|create|update|delete',
       },
+      '/admin/variables': {
+        [RolEnum.ADMINISTRADOR]: 'read|create|update|delete',
+      },
     }
 
     const backendRoutes: CasbinValue = {
