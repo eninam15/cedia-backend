@@ -204,28 +204,27 @@ export class SectorRepository {
 
   async datosGenerales(codigoEntidad: string, tipoSector?: string) {
     let queryBuilder = this.dataSource
-      .getRepository(SubSector)
-      .createQueryBuilder('subSector')
-      .innerJoin('subSector.sector', 'sector')
+      .getRepository(Sector)
+      .createQueryBuilder('sector')
+      .innerJoin('sector.subSector', 'subSector')
       .innerJoin('subSector.variables', 'variables')
-      .innerJoin('variables.datosVariables', 'datosVariables')
-      .innerJoin('datosVariables.entidad', 'entidad')
+      .innerJoin('variables.entidadVariables', 'entidadVariables')
+      .innerJoin('entidadVariables.entidad', 'entidad')
       .select([
+        'sector.id',
+        'sector.nombre',
+
         'subSector.id',
         'subSector.nombre',
         'subSector.icono',
 
         'variables.id',
         'variables.nombre',
-        'variables.unidadMedida',
         'variables.nombreCorto',
-        'variables.color',
-        'variables.icono',
-        'variables.tipoVariable',
         'variables.posicion',
 
-        'datosVariables.id',
-        'datosVariables.valor',
+        'entidadVariables.id',
+        'entidadVariables.datoRegistro',
       ])
       .where('entidad.codigoEntidad = :codigoEntidad', { codigoEntidad })
     if (tipoSector) {
