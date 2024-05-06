@@ -56,6 +56,14 @@ export class Variables extends AuditoriaEntity {
   })
   posicion: string
 
+  @Column({
+    name: 'es_eliminado',
+    type: 'boolean',
+    nullable: true,
+    comment: 'true si es eliminado, false no es eliminado ',
+  })
+  esEliminado?: boolean | null
+
   /*------------------Union con subsector--------------------- */
   @Column({
     name: 'id_subsector',
