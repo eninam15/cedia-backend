@@ -16,6 +16,7 @@ import { SubSector } from '../../sub_sector/entity/sub_sector.entity'
 
 import { Grafico } from '../../grafico/entity/grafico.entity'
 import { Items } from '../../items/entity/items.entity'
+import { EntidadVariables } from '../../entidad_variables/entity/entidad-variables.entity'
 
 dotenv.config()
 @Check(UtilService.buildStatusCheck(VariablesEstado))
@@ -93,6 +94,9 @@ export class Variables extends AuditoriaEntity {
 
   @OneToMany(() => Items, (items) => items.variables)
   items: Items[]
+
+  @OneToMany(() => EntidadVariables, (entidadVariables) => entidadVariables.variables)
+  entidadVariables: EntidadVariables[]
 
   /*Codigos para la llave foranea */
 
