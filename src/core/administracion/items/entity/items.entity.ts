@@ -13,7 +13,6 @@ import dotenv from 'dotenv'
 import { ItemsEstado } from '../constant'
 import { AuditoriaEntity } from '@/common/entity/auditoria.entity'
 
-import { DatosItems } from '../../datos_items/entity/datos_items.entity'
 import { Variables } from '../../variables/entity/variables.entity'
 
 dotenv.config()
@@ -81,12 +80,10 @@ export class Items extends AuditoriaEntity {
   })
   variables: Variables
 
-  @OneToMany(() => DatosItems, (datos_items) => datos_items.items)
-  datosItems: DatosItems[]
 
   /*Codigos para la llave foranea */
 
-  constructor(data?: Partial<Variables>) {
+  constructor(data?: Partial<Items>) {
     super(data)
   }
 

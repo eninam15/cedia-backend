@@ -1,5 +1,5 @@
 import { Status } from '@/common/constants'
-export const DatosItemsEstado = {
+export const ENtidadVariablesEstado = {
   ACTIVE: Status.ACTIVE,
   INACTIVE: Status.INACTIVE,
 }
