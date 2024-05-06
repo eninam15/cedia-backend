@@ -36,6 +36,12 @@ import { SubSector } from './sub_sector/entity/sub_sector.entity'
 import { SubSectorController } from './sub_sector/controller/subsector.controller'
 import { SubSectorService } from './sub_sector/service/subsector.service'
 
+//Variables
+import { VariablesRepository } from './variables/repository/variables.repository'
+import { Variables } from './variables/entity/variables.entity'
+import { VariablesController } from './variables/controller/variables.controller'
+import { VariablesService } from './variables/service/variables.service'
+
 @Module({
   imports: [
     TypeOrmModule.forFeature([
@@ -44,7 +50,8 @@ import { SubSectorService } from './sub_sector/service/subsector.service'
        Entidad,
        Sector,
        Grafico,
-       SubSector
+       SubSector,
+       Variables
       ]),
     ConfigModule,
   ],
@@ -54,7 +61,8 @@ import { SubSectorService } from './sub_sector/service/subsector.service'
     EntidadService,
     SectorService,
     GraficoService,
-    SubSectorService
+    SubSectorService,
+    VariablesService
   ],
   controllers: [
     CategoriaController,
@@ -62,7 +70,8 @@ import { SubSectorService } from './sub_sector/service/subsector.service'
     EntidadController,
     SectorController,
     GraficoController,
-    SubSectorController
+    SubSectorController,
+    VariablesController
   ],
   providers: [
     ConfigService,
@@ -78,6 +87,8 @@ import { SubSectorService } from './sub_sector/service/subsector.service'
     GraficoService,
     SubSectorService,
     SubSectorRepository,
+    VariablesService,
+    VariablesRepository,
 
   ],
 })

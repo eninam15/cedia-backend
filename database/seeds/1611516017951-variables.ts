@@ -92,7 +92,7 @@ export class variables1611516017951 implements MigrationInterface {
       return new Variables({
         nombre: item.nombre,
         nombreCorto: item.nombre_corto,
-
+        esEliminado:false,
         posicion: item.posicion,
         idSubsector: item.id_subsector,
         idGrafico: item.id_grafico,
