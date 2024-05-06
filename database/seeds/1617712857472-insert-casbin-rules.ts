@@ -212,6 +212,25 @@ export class insertCasbinRules1617712857472 implements MigrationInterface {
       '/api/subsector/:id/eliminar': {
         [RolEnum.ADMINISTRADOR]: 'PATCH',
       },
+      //Variables Backend
+      '/api/variables/todos': {
+        [RolEnum.ADMINISTRADOR]: 'GET',
+      },
+      '/api/variables': {
+        [RolEnum.ADMINISTRADOR]: 'POST',
+      },
+      '/api/variables/:id': {
+        [RolEnum.ADMINISTRADOR]: 'PATCH',
+      },
+      '/api/variables/:id/activacion': {
+        [RolEnum.ADMINISTRADOR]: 'PATCH',
+      },
+      '/api/variables/:id/inactivacion': {
+        [RolEnum.ADMINISTRADOR]: 'PATCH',
+      },
+      '/api/variables/:id/eliminar': {
+        [RolEnum.ADMINISTRADOR]: 'PATCH',
+      },
       /* Grafico */
       '/api/grafico/todos': {
         [RolEnum.ADMINISTRADOR]: 'GET',
