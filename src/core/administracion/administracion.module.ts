@@ -42,6 +42,12 @@ import { Variables } from './variables/entity/variables.entity'
 import { VariablesController } from './variables/controller/variables.controller'
 import { VariablesService } from './variables/service/variables.service'
 
+//Item
+import { ItemsRepository } from './items/repository/items.repository'
+import { Items } from './items/entity/items.entity'
+import { ItemsController } from './items/controller/items.controller'
+import { ItemsService } from './items/service/items.service'
+
 @Module({
   imports: [
     TypeOrmModule.forFeature([
@@ -51,7 +57,8 @@ import { VariablesService } from './variables/service/variables.service'
        Sector,
        Grafico,
        SubSector,
-       Variables
+       Variables,
+       Items,
       ]),
     ConfigModule,
   ],
@@ -62,7 +69,8 @@ import { VariablesService } from './variables/service/variables.service'
     SectorService,
     GraficoService,
     SubSectorService,
-    VariablesService
+    VariablesService,
+    ItemsService,
   ],
   controllers: [
     CategoriaController,
@@ -71,7 +79,8 @@ import { VariablesService } from './variables/service/variables.service'
     SectorController,
     GraficoController,
     SubSectorController,
-    VariablesController
+    VariablesController,
+    ItemsController,
   ],
   providers: [
     ConfigService,
@@ -89,6 +98,8 @@ import { VariablesService } from './variables/service/variables.service'
     SubSectorRepository,
     VariablesService,
     VariablesRepository,
+    ItemsService,
+    ItemsRepository,
 
   ],
 })
