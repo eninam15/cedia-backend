@@ -62,6 +62,22 @@ export class Items extends AuditoriaEntity {
   })
   posicion: string
 
+  @Column({
+    name: 'es_eliminado',
+    type: 'boolean',
+    nullable: true,
+    comment: 'true si es eliminado, false no es eliminado ',
+  })
+  esEliminado?: boolean | null
+
+  @Column({
+    name: 'es_agrupador',
+    type: 'boolean',
+    nullable: true,
+    comment: 'true si es agrupador, false no es agrupador ',
+  })
+  esAgrupador?: boolean | null
+
   /*------------------Union con variable --------------------- */
   @Column({
     name: 'id_variable',

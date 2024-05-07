@@ -11,6 +11,7 @@ export class items1611516017952 implements MigrationInterface {
         icono: 'calendar',
         posicion: '1',
         id_variable: '8',
+        es_agrupador:true,
       },
       {
         nombre: 'recurso',
@@ -18,6 +19,7 @@ export class items1611516017952 implements MigrationInterface {
         icono: 'money',
         posicion: '2',
         id_variable: '8',
+        es_agrupador:false,
       },
       {
         nombre: 'ejecucion',
@@ -25,6 +27,7 @@ export class items1611516017952 implements MigrationInterface {
         icono: 'porcentaje',
         posicion: '3',
         id_variable: '8',
+        es_agrupador:false,
       },
     ]
 
@@ -34,6 +37,8 @@ export class items1611516017952 implements MigrationInterface {
         color: item.color,
         icono: item.icono,
         posicion: item.posicion,
+        esEliminado:false,
+        esAgrupador:item.es_agrupador,
         idVariable: item.id_variable,
         estado: 'ACTIVO',
         transaccion: 'SEEDS',
