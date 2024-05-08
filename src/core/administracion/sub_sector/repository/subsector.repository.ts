@@ -15,8 +15,6 @@ export class SubSectorRepository {
       .getRepository(SubSector)
       .createQueryBuilder('subsector')
       .innerJoin('subsector.sector', 'sector')
-      .innerJoin('subsector.grafico', 'grafico')
-      //.innerJoin('entidad.tipoEntidad', 'tipoEntidad')
       .select([
         'subsector.id',
         'subsector.nombre',
@@ -26,7 +24,6 @@ export class SubSectorRepository {
         'subsector.idSector',
         'subsector.estado',
         'sector',
-        'grafico',
       ])
       .where({ estado: Status.ACTIVE })
       .getMany()
@@ -38,7 +35,6 @@ export class SubSectorRepository {
       .getRepository(SubSector)
       .createQueryBuilder('subsector')
       .innerJoin('subsector.sector', 'sector')
-      .innerJoin('subsector.grafico', 'grafico')
       .select([
         'subsector.id',
         'subsector.nombre',
@@ -48,7 +44,6 @@ export class SubSectorRepository {
         'subsector.idSector',
         'subsector.estado',
         'sector',
-        'grafico',
       ])
       .take(limite)
       .skip(saltar)

@@ -26,8 +26,5 @@ export class ActualizarSubSectorDto {
   @IsOptional()
   idSector?: string | null
 
-  @ApiProperty()
-  @IsOptional()
-  idGrafico?: string | null
 
 }

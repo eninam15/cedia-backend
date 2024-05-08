@@ -38,10 +38,5 @@ export class CrearSubSectorDto {
   @IsString()
   idSector?: string
 
-  @ApiProperty({ example: 'id de la tabla grafico' })
-  @IsOptional()
-  @IsString()
-  idGrafico?: string
-
   estado?: string
 }

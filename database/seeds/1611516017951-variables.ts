@@ -10,7 +10,7 @@ export class variables1611516017951 implements MigrationInterface {
         nombre_corto: 'P2024',
 
         tipo_variable: 'ENTERO',
-        posicion: '',
+        posicion: '1',
         id_subsector: '1',
         id_grafico: '1',
       },
@@ -19,7 +19,7 @@ export class variables1611516017951 implements MigrationInterface {
         nombre_corto: 'EXT',
 
         tipo_variable: 'ENTERO',
-        posicion: '',
+        posicion: '2',
         id_subsector: '1',
         id_grafico: '1',
       },
@@ -28,7 +28,7 @@ export class variables1611516017951 implements MigrationInterface {
         nombre_corto: 'DF',
 
         tipo_variable: 'ENTERO',
-        posicion: '',
+        posicion: '3',
         id_subsector: '2',
         id_grafico: '1',
       },
@@ -37,7 +37,7 @@ export class variables1611516017951 implements MigrationInterface {
         nombre_corto: 'CM',
 
         tipo_variable: 'ENTERO',
-        posicion: '',
+        posicion: '4',
         id_subsector: '2',
         id_grafico: '1',
       },
@@ -46,7 +46,7 @@ export class variables1611516017951 implements MigrationInterface {
         nombre_corto: 'EGT',
 
         tipo_variable: 'ENTERO',
-        posicion: '',
+        posicion: '5',
         id_subsector: '3',
         id_grafico: '1',
       },
@@ -55,7 +55,7 @@ export class variables1611516017951 implements MigrationInterface {
         nombre_corto: 'DGS',
 
         tipo_variable: 'ENTERO',
-        posicion: '',
+        posicion: '6',
         id_subsector: '3',
         id_grafico: '1',
       },
@@ -64,7 +64,7 @@ export class variables1611516017951 implements MigrationInterface {
         nombre_corto: 'CF',
 
         tipo_variable: 'ENTERO',
-        posicion: '',
+        posicion: '7',
         id_subsector: '4',
         id_grafico: '1',
       },
@@ -73,7 +73,7 @@ export class variables1611516017951 implements MigrationInterface {
         nombre_corto: 'RR',
 
         tipo_variable: 'ENTERO',
-        posicion: '',
+        posicion: '8',
         id_subsector: '5',
         id_grafico: '1',
       },
@@ -82,7 +82,7 @@ export class variables1611516017951 implements MigrationInterface {
         nombre_corto: 'GS',
 
         tipo_variable: 'ENTERO',
-        posicion: '',
+        posicion: '9',
         id_subsector: '5',
         id_grafico: '1',
       },
