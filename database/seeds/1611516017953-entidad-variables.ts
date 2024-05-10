@@ -186,6 +186,203 @@ export class entidadVariables1611516017953 implements MigrationInterface {
         id_entidad: '95',
         id_variable: '8',
       },
+      /* gasto sectorial */
+      {
+        dato_registro: {
+          año: '2022',
+          recurso: 'ADMINISTRACION GENERAL',
+          ejecucion: '48',
+        },
+        id_entidad: '95',
+        id_variable: '6',
+      },
+      {
+        dato_registro: {
+          año: '2022',
+          recurso: 'AGROPECUARIO',
+          ejecucion: '10',
+        },
+        id_entidad: '95',
+        id_variable: '6',
+      },
+      {
+        dato_registro: {
+          año: '2022',
+          recurso: 'CULTURA',
+          ejecucion: '5',
+        },
+        id_entidad: '95',
+        id_variable: '6',
+      },
+      {
+        dato_registro: {
+          año: '2022',
+          recurso: 'DEPORTES',
+          ejecucion: '3',
+        },
+        id_entidad: '95',
+        id_variable: '6',
+      },
+
+      /* Composicion 2022 */
+      {
+        dato_registro: {
+          año: '2022',
+          recurso: 'Coparticipación tributaria',
+          ejecucion: '25',
+        },
+        id_entidad: '95',
+        id_variable: '4',
+      },
+      {
+        dato_registro: {
+          año: '2022',
+          recurso: 'Patentes Forestales',
+          ejecucion: '10',
+        },
+        id_entidad: '95',
+        id_variable: '4',
+      },
+      {
+        dato_registro: {
+          año: '2022',
+          recurso: 'Alquileres, intereses y otras rentas de la propiedad',
+          ejecucion: '18',
+        },
+        id_entidad: '95',
+        id_variable: '4',
+      },
+      {
+        dato_registro: {
+          año: '2022',
+          recurso: 'Impuestos Municipales',
+          ejecucion: '35',
+        },
+        id_entidad: '95',
+        id_variable: '4',
+      },
+
+      /* grafico tipo line */
+      {
+        dato_registro: {
+          año: '2022',
+          recurso: 'Coparticipacion tributaria',
+          ejecucion: '120',
+        },
+        id_entidad: '95',
+        id_variable: '7',
+      },
+      {
+        dato_registro: {
+          año: '2023',
+          recurso: 'Coparticipacion tributaria',
+          ejecucion: '132',
+        },
+        id_entidad: '95',
+        id_variable: '7',
+      },
+      {
+        dato_registro: {
+          año: '2024',
+          recurso: 'Coparticipacion tributaria',
+          ejecucion: '101',
+        },
+        id_entidad: '95',
+        id_variable: '7',
+      },
+
+      {
+        dato_registro: {
+          año: '2022',
+          recurso: 'Impuesto a la Participacion en Juegos (IPJ)',
+          ejecucion: '220',
+        },
+        id_entidad: '95',
+        id_variable: '7',
+      },
+      {
+        dato_registro: {
+          año: '2023',
+          recurso: 'Impuesto a la Participacion en Juegos (IPJ)',
+          ejecucion: '182',
+        },
+        id_entidad: '95',
+        id_variable: '7',
+      },
+      {
+        dato_registro: {
+          año: '2024',
+          recurso: 'Impuesto a la Participacion en Juegos (IPJ)',
+          ejecucion: '191',
+        },
+        id_entidad: '95',
+        id_variable: '7',
+      },
+      {
+        dato_registro: {
+          año: '2022',
+          recurso: 'Impuestos Municipales',
+          ejecucion: '150',
+        },
+        id_entidad: '95',
+        id_variable: '7',
+      },
+      {
+        dato_registro: {
+          año: '2023',
+          recurso: 'Impuestos Municipales',
+          ejecucion: '232',
+        },
+        id_entidad: '95',
+        id_variable: '7',
+      },
+      {
+        dato_registro: {
+          año: '2024',
+          recurso: 'Impuestos Municipales',
+          ejecucion: '201',
+        },
+        id_entidad: '95',
+        id_variable: '7',
+      },
+
+      /* ejecucion gasto total */
+      {
+        dato_registro: {
+          año: '2022',
+          recurso: 'ADMINISTRACION GENERAL',
+          ejecucion: '48',
+        },
+        id_entidad: '95',
+        id_variable: '5',
+      },
+      {
+        dato_registro: {
+          año: '2022',
+          recurso: 'AGROPECUARIO',
+          ejecucion: '10',
+        },
+        id_entidad: '95',
+        id_variable: '5',
+      },
+      {
+        dato_registro: {
+          año: '2022',
+          recurso: 'CULTURA',
+          ejecucion: '5',
+        },
+        id_entidad: '95',
+        id_variable: '5',
+      },
+      {
+        dato_registro: {
+          año: '2022',
+          recurso: 'DEPORTES',
+          ejecucion: '3',
+        },
+        id_entidad: '95',
+        id_variable: '5',
+      },
     ]
 
     const entidadVariables = item.map((item) => {

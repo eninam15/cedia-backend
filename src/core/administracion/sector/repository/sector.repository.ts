@@ -208,6 +208,9 @@ export class SectorRepository {
       .createQueryBuilder('subSector')
       .innerJoin('subSector.sector', 'sector')
       .innerJoin('subSector.variables', 'variables')
+      .innerJoin('variables.items', 'items')
+      .innerJoin('variables.graficos', 'graficos')
+      .innerJoin('graficos.tipoGrafico', 'tipoGrafico')
       .innerJoin('variables.entidadVariables', 'entidadVariables')
       .innerJoin('entidadVariables.entidad', 'entidad')
       .select([
@@ -219,6 +222,18 @@ export class SectorRepository {
         'variables.nombre',
         'variables.nombreCorto',
         'variables.posicion',
+
+        'items.id',
+        'items.nombre',
+        'items.color',
+        'items.icono',
+        'items.esAgrupador',
+
+        'graficos.id',
+        'graficos.titulo',
+
+        'tipoGrafico.id',
+        'tipoGrafico.descripcion',
 
         'entidadVariables.id',
         'entidadVariables.datoRegistro',

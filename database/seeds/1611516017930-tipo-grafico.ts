@@ -9,25 +9,31 @@ export class tipoGrafico1611516017930 implements MigrationInterface {
         descripcion: 'bar',
       },
       {
+        descripcion: 'bar_horizontal',
+      },
+      {
         descripcion: 'line',
       },
       {
-        descripcion: 'radar',     
+        descripcion: 'radar',
       },
       {
-        descripcion: 'polarArea',  
+        descripcion: 'polarArea',
       },
       {
-        descripcion: 'pie',  
+        descripcion: 'pie',
       },
       {
-        descripcion: 'doughnut',  
+        descripcion: 'doughnut',
       },
       {
-        descripcion: 'bubble',  
+        descripcion: 'bubble',
       },
       {
-        descripcion: 'clave_valor',  
+        descripcion: 'clave_valor',
+      },
+      {
+        descripcion: 'bar_vertical',
       },
     ]
 
