@@ -208,8 +208,11 @@ export class SectorRepository {
       .createQueryBuilder('subSector')
       .innerJoin('subSector.sector', 'sector')
       .innerJoin('subSector.variables', 'variables')
-      .innerJoin('variables.datosVariables', 'datosVariables')
-      .innerJoin('datosVariables.entidad', 'entidad')
+      .innerJoin('variables.items', 'items')
+      .innerJoin('variables.graficos', 'graficos')
+      .innerJoin('graficos.tipoGrafico', 'tipoGrafico')
+      .innerJoin('variables.entidadVariables', 'entidadVariables')
+      .innerJoin('entidadVariables.entidad', 'entidad')
       .select([
         'subSector.id',
         'subSector.nombre',
@@ -217,15 +220,23 @@ export class SectorRepository {
 
         'variables.id',
         'variables.nombre',
-        'variables.unidadMedida',
         'variables.nombreCorto',
-        'variables.color',
-        'variables.icono',
-        'variables.tipoVariable',
         'variables.posicion',
 
-        'datosVariables.id',
-        'datosVariables.valor',
+        'items.id',
+        'items.nombre',
+        'items.color',
+        'items.icono',
+        'items.esAgrupador',
+
+        'graficos.id',
+        'graficos.titulo',
+
+        'tipoGrafico.id',
+        'tipoGrafico.descripcion',
+
+        'entidadVariables.id',
+        'entidadVariables.datoRegistro',
       ])
       .where('entidad.codigoEntidad = :codigoEntidad', { codigoEntidad })
     if (tipoSector) {

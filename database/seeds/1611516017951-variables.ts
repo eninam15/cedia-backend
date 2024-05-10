@@ -33,13 +33,13 @@ export class variables1611516017951 implements MigrationInterface {
         id_grafico: '1',
       },
       {
-        nombre: 'Composicion 2024',
+        nombre: 'Composicion 2022',
         nombre_corto: 'CM',
 
         tipo_variable: 'ENTERO',
         posicion: '4',
         id_subsector: '2',
-        id_grafico: '1',
+        id_grafico: '4',
       },
       {
         nombre: 'Ejecucion gasto total',
@@ -48,7 +48,7 @@ export class variables1611516017951 implements MigrationInterface {
         tipo_variable: 'ENTERO',
         posicion: '5',
         id_subsector: '3',
-        id_grafico: '1',
+        id_grafico: '5',
       },
       {
         nombre: 'Distribucion gasto sectorial',
@@ -57,7 +57,7 @@ export class variables1611516017951 implements MigrationInterface {
         tipo_variable: 'ENTERO',
         posicion: '6',
         id_subsector: '3',
-        id_grafico: '1',
+        id_grafico: '3',
       },
       {
         nombre: 'Cuentas fiscales',
@@ -75,7 +75,7 @@ export class variables1611516017951 implements MigrationInterface {
         tipo_variable: 'ENTERO',
         posicion: '8',
         id_subsector: '5',
-        id_grafico: '1',
+        id_grafico: '2',
       },
       {
         nombre: 'Gastos 2011 - 2024',
@@ -92,7 +92,7 @@ export class variables1611516017951 implements MigrationInterface {
       return new Variables({
         nombre: item.nombre,
         nombreCorto: item.nombre_corto,
-        esEliminado:false,
+        esEliminado: false,
         posicion: item.posicion,
         idSubsector: item.id_subsector,
         idGrafico: item.id_grafico,

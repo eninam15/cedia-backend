@@ -7,23 +7,37 @@ export class grafico1611516017931 implements MigrationInterface {
     const items = [
       {
         titulo: 'Grafico Lineal',
-        colorFondoTitulo:'#2B59E7',
-        idTipografico:'2',
+        colorFondoTitulo: '#2B59E7',
+        idTipografico: '3',
       },
       {
         titulo: 'Grafico en Barra',
-        colorFondoTitulo:'#2BD6E7',
-        idTipografico:'1',
+        colorFondoTitulo: '#2BD6E7',
+        idTipografico: '1',
       },
-      
+      {
+        titulo: 'Grafico barra horizontal',
+        colorFondoTitulo: '#2BD6E7',
+        idTipografico: '2',
+      },
+      {
+        titulo: 'Grafico Pie',
+        colorFondoTitulo: '#2BD6E7',
+        idTipografico: '6',
+      },
+      {
+        titulo: 'Grafico barra vertical',
+        colorFondoTitulo: '#2BD6E7',
+        idTipografico: '10',
+      },
     ]
 
     const grafico = items.map((item) => {
       return new Grafico({
         titulo: item.titulo,
-        colorFondoTitulo:item.colorFondoTitulo,
-        idTipoGrafico:item.idTipografico,
-        esEliminado:false,
+        colorFondoTitulo: item.colorFondoTitulo,
+        idTipoGrafico: item.idTipografico,
+        esEliminado: false,
         estado: 'ACTIVO',
         transaccion: 'SEEDS',
         usuarioCreacion: USUARIO_SISTEMA,

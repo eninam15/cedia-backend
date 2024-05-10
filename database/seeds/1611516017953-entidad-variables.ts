@@ -8,205 +8,381 @@ export class entidadVariables1611516017953 implements MigrationInterface {
     const item = [
       {
         dato_registro: {
-            "año": "2011",
-            "recurso": "Coparticipaci�n tributaria",
-            "ejecucion": "1.19347066"
-            },
+          año: '2011',
+          recurso: 'Coparticipacion tributaria',
+          ejecucion: '10',
+        },
         id_entidad: '95',
         id_variable: '8',
-        
       },
       {
         dato_registro: {
-            "año": "2016",
-            "recurso": "Coparticipaci�n tributaria",
-            "ejecucion": "2.19889439"
-            },
+          año: '2016',
+          recurso: 'Coparticipacion tributaria',
+          ejecucion: '20',
+        },
         id_entidad: '95',
         id_variable: '8',
-        
       },
       {
         dato_registro: {
-            "año": "2022",
-            "recurso": "Coparticipaci�n tributaria",
-            "ejecucion": "2.25257248"
-            },
+          año: '2022',
+          recurso: 'Coparticipacion tributaria',
+          ejecucion: '25',
+        },
         id_entidad: '95',
         id_variable: '8',
-        
       },
       {
         dato_registro: {
-            "año": "2011",
-            "recurso": "Cuenta Especial del Di�logo Nacional 2000 (HIPC II)",
-            "ejecucion": "0.17155286"
-            },
+          año: '2011',
+          recurso: 'Cuenta Especial del Dialogo Nacional 2000 (HIPC II)',
+          ejecucion: '10',
+        },
         id_entidad: '95',
         id_variable: '8',
-        
       },
       {
         dato_registro: {
-            "año": "2016",
-            "recurso": "Cuenta Especial del Di�logo Nacional 2000 (HIPC II)",
-            "ejecucion": "0.14315437"
-            },
+          año: '2016',
+          recurso: 'Cuenta Especial del Dialogo Nacional 2000 (HIPC II)',
+          ejecucion: '14',
+        },
         id_entidad: '95',
         id_variable: '8',
-        
       },
       {
         dato_registro: {
-            "año": "2011",
-            "recurso": "Impuesto a la Participaci�n en Juegos (IPJ)",
-            "ejecucion": "0"
-            },
+          año: '2011',
+          recurso: 'Impuesto a la Participacion en Juegos (IPJ)',
+          ejecucion: '20',
+        },
         id_entidad: '95',
         id_variable: '8',
-        
       },
       {
         dato_registro: {
-            "año": "2016",
-            "recurso": "Impuesto a la Participaci�n en Juegos (IPJ)",
-            "ejecucion": "0.0002112"
-            },
+          año: '2016',
+          recurso: 'Impuesto a la Participacion en Juegos (IPJ)',
+          ejecucion: '30',
+        },
         id_entidad: '95',
         id_variable: '8',
-        
       },
       {
         dato_registro: {
-            "año": "2022",
-            "recurso": "Alquileres, intereses y otras rentas de la propiedad",
-            "ejecucion": "0.019316"
-            },
+          año: '2022',
+          recurso: 'Alquileres, intereses y otras rentas de la propiedad',
+          ejecucion: '15',
+        },
         id_entidad: '95',
         id_variable: '8',
-        
       },
       {
         dato_registro: {
-            "año": "2016",
-            "recurso": "Impuestos Municipales",
-            "ejecucion": "0.0136"
-            },
+          año: '2016',
+          recurso: 'Impuestos Municipales',
+          ejecucion: '35',
+        },
         id_entidad: '95',
         id_variable: '8',
-        
       },
       {
         dato_registro: {
-            "año": "2022",
-            "recurso": "Impuestos Municipales",
-            "ejecucion": "0"
-            },
+          año: '2022',
+          recurso: 'Impuestos Municipales',
+          ejecucion: '45',
+        },
         id_entidad: '95',
         id_variable: '8',
-        
       },
       {
         dato_registro: {
-            "año": "2022",
-            "recurso": "Patentes Municipales",
-            "ejecucion": "0"
-            },
+          año: '2022',
+          recurso: 'Patentes Municipales',
+          ejecucion: '10',
+        },
         id_entidad: '95',
         id_variable: '8',
-        
       },
       {
         dato_registro: {
-            "año": "2011",
-            "recurso": "Derechos, multas",
-            "ejecucion": "0.11366816"
-            },
+          año: '2011',
+          recurso: 'Derechos, multas',
+          ejecucion: '10',
+        },
         id_entidad: '95',
         id_variable: '8',
-        
       },
       {
         dato_registro: {
-            "año": "2016",
-            "recurso": "Derechos, multas",
-            "ejecucion": "0.000042"
-            },
+          año: '2016',
+          recurso: 'Derechos, multas',
+          ejecucion: '15',
+        },
         id_entidad: '95',
         id_variable: '8',
-        
       },
       {
         dato_registro: {
-            "año": "2022",
-            "recurso": "Derechos, multas",
-            "ejecucion": "0.0040025"
-            },
+          año: '2022',
+          recurso: 'Derechos, multas',
+          ejecucion: '5',
+        },
         id_entidad: '95',
         id_variable: '8',
-        
       },
       {
         dato_registro: {
-            "año": "2011",
-            "recurso": "Impuesto Directo a los Hidrocarburos (IDH)",
-            "ejecucion": "0.66410171"
-            },
+          año: '2011',
+          recurso: 'Impuesto Directo a los Hidrocarburos (IDH)',
+          ejecucion: '10',
+        },
         id_entidad: '95',
         id_variable: '8',
-        
       },
       {
         dato_registro: {
-            "año": "2016",
-            "recurso": "Impuesto Directo a los Hidrocarburos (IDH)",
-            "ejecucion": "0.46638789"
-            },
+          año: '2016',
+          recurso: 'Impuesto Directo a los Hidrocarburos (IDH)',
+          ejecucion: '15',
+        },
         id_entidad: '95',
         id_variable: '8',
-        
       },
       {
         dato_registro: {
-            "año": "2022",
-            "recurso": "Impuesto Directo a los Hidrocarburos (IDH)",
-            "ejecucion": "0.58568167"
-            },
+          año: '2022',
+          recurso: 'Impuesto Directo a los Hidrocarburos (IDH)',
+          ejecucion: '7',
+        },
         id_entidad: '95',
         id_variable: '8',
-        
       },
       {
         dato_registro: {
-            "año": "2011",
-            "recurso": "Venta de Bienes y Servicios de las Adm. P�bs.",
-            "ejecucion": "0"
-            },
+          año: '2011',
+          recurso: 'Venta de Bienes y Servicios de las Adm. Pubs.',
+          ejecucion: '30',
+        },
         id_entidad: '95',
         id_variable: '8',
-        
       },
       {
         dato_registro: {
-            "año": "2016",
-            "recurso": "Venta de Bienes y Servicios de las Adm. P�bs.",
-            "ejecucion": "0.00776492"
-            },
+          año: '2016',
+          recurso: 'Venta de Bienes y Servicios de las Adm. Pubs.',
+          ejecucion: '10',
+        },
         id_entidad: '95',
         id_variable: '8',
-        
       },
       {
         dato_registro: {
-            "año": "2022",
-            "recurso": "Venta de Bienes y Servicios de las Adm. P�bs.",
-            "ejecucion": "0.0296624"
-            },
+          año: '2022',
+          recurso: 'Venta de Bienes y Servicios de las Adm. Pubs.',
+          ejecucion: '90',
+        },
         id_entidad: '95',
         id_variable: '8',
-        
       },
-      
+      /* gasto sectorial */
+      {
+        dato_registro: {
+          año: '2022',
+          recurso: 'ADMINISTRACION GENERAL',
+          ejecucion: '48',
+        },
+        id_entidad: '95',
+        id_variable: '6',
+      },
+      {
+        dato_registro: {
+          año: '2022',
+          recurso: 'AGROPECUARIO',
+          ejecucion: '10',
+        },
+        id_entidad: '95',
+        id_variable: '6',
+      },
+      {
+        dato_registro: {
+          año: '2022',
+          recurso: 'CULTURA',
+          ejecucion: '5',
+        },
+        id_entidad: '95',
+        id_variable: '6',
+      },
+      {
+        dato_registro: {
+          año: '2022',
+          recurso: 'DEPORTES',
+          ejecucion: '3',
+        },
+        id_entidad: '95',
+        id_variable: '6',
+      },
+
+      /* Composicion 2022 */
+      {
+        dato_registro: {
+          año: '2022',
+          recurso: 'Coparticipación tributaria',
+          ejecucion: '25',
+        },
+        id_entidad: '95',
+        id_variable: '4',
+      },
+      {
+        dato_registro: {
+          año: '2022',
+          recurso: 'Patentes Forestales',
+          ejecucion: '10',
+        },
+        id_entidad: '95',
+        id_variable: '4',
+      },
+      {
+        dato_registro: {
+          año: '2022',
+          recurso: 'Alquileres, intereses y otras rentas de la propiedad',
+          ejecucion: '18',
+        },
+        id_entidad: '95',
+        id_variable: '4',
+      },
+      {
+        dato_registro: {
+          año: '2022',
+          recurso: 'Impuestos Municipales',
+          ejecucion: '35',
+        },
+        id_entidad: '95',
+        id_variable: '4',
+      },
+
+      /* grafico tipo line */
+      {
+        dato_registro: {
+          año: '2022',
+          recurso: 'Coparticipacion tributaria',
+          ejecucion: '120',
+        },
+        id_entidad: '95',
+        id_variable: '7',
+      },
+      {
+        dato_registro: {
+          año: '2023',
+          recurso: 'Coparticipacion tributaria',
+          ejecucion: '132',
+        },
+        id_entidad: '95',
+        id_variable: '7',
+      },
+      {
+        dato_registro: {
+          año: '2024',
+          recurso: 'Coparticipacion tributaria',
+          ejecucion: '101',
+        },
+        id_entidad: '95',
+        id_variable: '7',
+      },
+
+      {
+        dato_registro: {
+          año: '2022',
+          recurso: 'Impuesto a la Participacion en Juegos (IPJ)',
+          ejecucion: '220',
+        },
+        id_entidad: '95',
+        id_variable: '7',
+      },
+      {
+        dato_registro: {
+          año: '2023',
+          recurso: 'Impuesto a la Participacion en Juegos (IPJ)',
+          ejecucion: '182',
+        },
+        id_entidad: '95',
+        id_variable: '7',
+      },
+      {
+        dato_registro: {
+          año: '2024',
+          recurso: 'Impuesto a la Participacion en Juegos (IPJ)',
+          ejecucion: '191',
+        },
+        id_entidad: '95',
+        id_variable: '7',
+      },
+      {
+        dato_registro: {
+          año: '2022',
+          recurso: 'Impuestos Municipales',
+          ejecucion: '150',
+        },
+        id_entidad: '95',
+        id_variable: '7',
+      },
+      {
+        dato_registro: {
+          año: '2023',
+          recurso: 'Impuestos Municipales',
+          ejecucion: '232',
+        },
+        id_entidad: '95',
+        id_variable: '7',
+      },
+      {
+        dato_registro: {
+          año: '2024',
+          recurso: 'Impuestos Municipales',
+          ejecucion: '201',
+        },
+        id_entidad: '95',
+        id_variable: '7',
+      },
+
+      /* ejecucion gasto total */
+      {
+        dato_registro: {
+          año: '2022',
+          recurso: 'ADMINISTRACION GENERAL',
+          ejecucion: '48',
+        },
+        id_entidad: '95',
+        id_variable: '5',
+      },
+      {
+        dato_registro: {
+          año: '2022',
+          recurso: 'AGROPECUARIO',
+          ejecucion: '10',
+        },
+        id_entidad: '95',
+        id_variable: '5',
+      },
+      {
+        dato_registro: {
+          año: '2022',
+          recurso: 'CULTURA',
+          ejecucion: '5',
+        },
+        id_entidad: '95',
+        id_variable: '5',
+      },
+      {
+        dato_registro: {
+          año: '2022',
+          recurso: 'DEPORTES',
+          ejecucion: '3',
+        },
+        id_entidad: '95',
+        id_variable: '5',
+      },
     ]
 
     const entidadVariables = item.map((item) => {
@@ -225,4 +401,3 @@ export class entidadVariables1611516017953 implements MigrationInterface {
   /* eslint-disable */
   public async down(queryRunner: QueryRunner): Promise<void> {}
 }
-
