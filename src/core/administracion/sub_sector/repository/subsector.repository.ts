@@ -96,6 +96,100 @@ export class SubSectorRepository {
       .getOne()
   }
 
+  async listarPorIdSector(id: string) {
+    return await this.dataSource
+      .getRepository(SubSector)
+      .createQueryBuilder('subsector')
+      .innerJoin('subsector.sector', 'sector')
+      .leftJoin('subsector.variables', 'variables')
+      .select([
+        'subsector.id',
+        'subsector.nombre',
+        'subsector.nombreCorto',
+        'subsector.icono',
+        'subsector.idSector',
+        'subsector.estado',
+        'sector',
+        'variables',
+      ])
+      .where({ estado: Status.ACTIVE, idSector: id, esEliminado:false}) 
+      //.andWhere('variables.esEliminado = :esEliminado', { esEliminado: false }) 
+      .getMany();
+  }
+
+  async listarSubSectorVariablesItemPorIdSector(id: string) {
+    return await this.dataSource
+      .getRepository(SubSector)
+      .createQueryBuilder('subsector')
+      .innerJoin('subsector.sector', 'sector')
+      .leftJoin('subsector.variables', 'variables')
+      .leftJoin('variables.items', 'items')
+      .select([
+        'subsector.id',
+        'subsector.nombre',
+        'subsector.nombreCorto',
+        'subsector.icono',
+        'subsector.idSector',
+        'subsector.estado',
+        'sector',
+        'variables',
+        'items',
+      ])
+      .where({ estado: Status.ACTIVE, idSector: id, esEliminado:false}) 
+      //.andWhere('variables.esEliminado = :esEliminado', { esEliminado: false }) 
+      .getMany();
+  }
+
+  async listarTodosIdSector(id: string, paginacionQueryDto: PaginacionQueryDto) {
+    const { limite, saltar, filtro, orden, sentido } = paginacionQueryDto
+    const query = this.dataSource
+      .getRepository(SubSector)
+      .createQueryBuilder('subsector')
+      .innerJoin('subsector.sector', 'sector')
+      .select([
+        'subsector.id',
+        'subsector.nombre',
+        'subsector.nombreCorto',
+        'subsector.icono',
+        'subsector.idSector',
+        'subsector.idSector',
+        'subsector.estado',
+        'sector',
+      ])
+      .take(limite)
+      .skip(saltar)
+
+    switch (orden) {
+      case 'nombre':
+        query.addOrderBy('subsector.nombre', sentido)
+        break
+
+      case 'nombreCorto':
+        query.addOrderBy('subsector.nombreCorto', sentido)
+        break
+      default:
+        query.addOrderBy('subsector.id', 'ASC')
+    }
+
+    if (filtro) {
+      query.andWhere(
+        new Brackets((qb) => {
+          qb.orWhere('subsector.nombre ilike :filtro', {
+            filtro: `%${filtro}%`,
+          })
+        })
+      )
+    }
+
+    query.andWhere(
+      new Brackets((qb) => {
+        qb.orWhere({ esEliminado: false, idSector: id})
+      })
+    )
+    return await query.getManyAndCount()
+  }
+  
+
   async crear(
     subsectorDto: CrearSubSectorDto,
     usuarioAuditoria: string,

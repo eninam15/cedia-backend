@@ -59,6 +59,31 @@ import {
       const result = await this.subSectorService.listarTodos(paginacionQueryDto)
       return this.successListRows(result)
     }
+
+    @ApiBearerAuth()
+    @UseGuards(JwtAuthGuard)
+    @Get('sector/:id')
+    async listarTodosIdSector(@Query() paginacionQueryDto: PaginacionQueryDto, @Param() params: ParamIdDto) {
+      const { id: idSector } = params
+      const result = await this.subSectorService.listarTodosIdSector(idSector,paginacionQueryDto)
+      return this.successListRows(result)
+    }
+
+    @ApiOperation({ summary: 'API para obtener el listado de sub sectores activas con sus variables' })
+    @Get('sectorlist/:id')
+    async listarPorIdSector(@Param() params: ParamIdDto) {
+      const { id: idSector } = params
+      const result = await this.subSectorService.listarPorIdSector(idSector)
+      return this.successList(result)
+    }
+
+    @ApiOperation({ summary: 'API para obtener el listado de sub sectores con sus variables e Items' })
+    @Get('variables/itemlist/:id')
+    async listarSubSectorVariablesItemPorIdSector(@Param() params: ParamIdDto) {
+      const { id: idSector } = params
+      const result = await this.subSectorService.listarSubSectorVariablesItemPorIdSector(idSector)
+      return this.successList(result)
+    }
   
     @ApiOperation({ summary: 'API para crear un SubSector' })
     @ApiBody({
