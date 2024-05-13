@@ -35,6 +35,9 @@ export class tipoGrafico1611516017930 implements MigrationInterface {
       {
         descripcion: 'bar_vertical',
       },
+      {
+        descripcion: 'table',
+      },
     ]
 
     const tipoGrafico = items.map((item) => {

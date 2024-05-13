@@ -35,6 +35,18 @@ export class subSector1611516017950 implements MigrationInterface {
         icono: '',
         id_sector: '2',
       },
+      {
+        nombre: 'Datos Generales',
+        nombre_corto: 'DG',
+        icono: 'thunderstorm',
+        id_sector: '2',
+      },
+      {
+        nombre: 'Composición del Gobierno',
+        nombre_corto: 'CG',
+        icono: 'escalator_warning',
+        id_sector: '2',
+      },
     ]
 
     const subSector = items.map((item) => {
