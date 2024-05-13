@@ -48,6 +48,12 @@ import { Items } from './items/entity/items.entity'
 import { ItemsController } from './items/controller/items.controller'
 import { ItemsService } from './items/service/items.service'
 
+//Tipo Grafico
+import { TipoGraficoRepository } from './tipo_grafico/repository/tipo-grafico.repository'
+import { TipoGrafico } from './tipo_grafico/entity/tipo_grafico.entity'
+import { TipoGraficoController } from './tipo_grafico/controller/tipo-grafico.controller'
+import { TipoGraficoService } from './tipo_grafico/service/tipo-grafico.service'
+
 @Module({
   imports: [
     TypeOrmModule.forFeature([
@@ -59,6 +65,7 @@ import { ItemsService } from './items/service/items.service'
        SubSector,
        Variables,
        Items,
+       TipoGrafico,
       ]),
     ConfigModule,
   ],
@@ -71,6 +78,7 @@ import { ItemsService } from './items/service/items.service'
     SubSectorService,
     VariablesService,
     ItemsService,
+    TipoGraficoService,
   ],
   controllers: [
     CategoriaController,
@@ -81,6 +89,7 @@ import { ItemsService } from './items/service/items.service'
     SubSectorController,
     VariablesController,
     ItemsController,
+    TipoGraficoController,
   ],
   providers: [
     ConfigService,
@@ -100,6 +109,8 @@ import { ItemsService } from './items/service/items.service'
     VariablesRepository,
     ItemsService,
     ItemsRepository,
+    TipoGraficoService,
+    TipoGraficoRepository,
 
   ],
 })

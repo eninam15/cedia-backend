@@ -102,6 +102,7 @@ export class SubSectorRepository {
       .createQueryBuilder('subsector')
       .innerJoin('subsector.sector', 'sector')
       .leftJoin('subsector.variables', 'variables')
+      .leftJoin('variables.graficos', 'graficos')
       .select([
         'subsector.id',
         'subsector.nombre',
@@ -111,6 +112,7 @@ export class SubSectorRepository {
         'subsector.estado',
         'sector',
         'variables',
+        'graficos',
       ])
       .where({ estado: Status.ACTIVE, idSector: id, esEliminado:false}) 
       //.andWhere('variables.esEliminado = :esEliminado', { esEliminado: false }) 
