@@ -8,31 +8,37 @@ export class grafico1611516017931 implements MigrationInterface {
       {
         titulo: 'Grafico Lineal',
         colorFondoTitulo: '#2B59E7',
+        ancho:'100',
         idTipografico: '3',
       },
       {
         titulo: 'Grafico en Barra',
         colorFondoTitulo: '#2BD6E7',
+        ancho:'100',
         idTipografico: '1',
       },
       {
         titulo: 'Grafico barra horizontal',
         colorFondoTitulo: '#2BD6E7',
+        ancho:'50',
         idTipografico: '2',
       },
       {
         titulo: 'Grafico Pie',
         colorFondoTitulo: '#2BD6E7',
+        ancho:'100',
         idTipografico: '6',
       },
       {
         titulo: 'Grafico barra vertical',
         colorFondoTitulo: '#2BD6E7',
+        ancho:'100',
         idTipografico: '10',
       },
       {
         titulo: 'Grafico tabla',
         colorFondoTitulo: '#2BD6E7',
+        ancho:'50',
         idTipografico: '11',
       },
     ]
@@ -41,6 +47,7 @@ export class grafico1611516017931 implements MigrationInterface {
       return new Grafico({
         titulo: item.titulo,
         colorFondoTitulo: item.colorFondoTitulo,
+        ancho:item.ancho,
         idTipoGrafico: item.idTipografico,
         esEliminado: false,
         estado: 'ACTIVO',
