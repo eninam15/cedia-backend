@@ -5,13 +5,12 @@ import {
   NotFoundException,
   PreconditionFailedException,
 } from '@nestjs/common'
-//import { EntidadRepository } from '../repository/entidad.repository'
 import { GraficoRepository} from '../repository/grafico.repository'
 import { Messages } from '@/common/constants/response-messages'
 import { Status } from '@/common/constants'
-//import { CrearEntidadDto } from '../dto/entidad.dto'
-//import { ActualizarEntidadDto } from '../dto/actualizar-entidad.dto'
 import { PaginacionQueryDto } from '@/common/dto/paginacion-query.dto'
+import { CrearGraficoDto } from '../dto/crear-grafico.dto'
+import { ActualizarGraficoDto } from '../dto/actualizar-grafico.dto'
 
 @Injectable()
 export class GraficoService extends BaseService {
@@ -32,118 +31,21 @@ export class GraficoService extends BaseService {
 
   
 
-  /*async crear(entidadDto: CrearEntidadDto, usuarioAuditoria: string) {
-    return await this.entidadRepositorio.crear(entidadDto, usuarioAuditoria)
+  async crear(graficoDto: CrearGraficoDto, usuarioAuditoria: string) {
+    return await this.graficoRepositorio.crear(graficoDto, usuarioAuditoria)
   }
 
   async actualizar(
-    idEntidad: string,
-    actualizarEntidadDTO: ActualizarEntidadDto,
+    idGrafico: string,
+    actualizarGraficoDTO: ActualizarGraficoDto,
     usuarioAuditoria: string
   ) {
-    return await this.entidadRepositorio.actualizar(
-      idEntidad,
-      actualizarEntidadDTO,
+    return await this.graficoRepositorio.actualizar(
+      idGrafico,
+      actualizarGraficoDTO,
       usuarioAuditoria
     )
   }
 
-  async activar(idEntidad: string, usuarioAuditoria: string) {
-    const entidad = await this.entidadRepositorio.buscarPorId(idEntidad)
-    const statusValid = [Status.CREATE, Status.INACTIVE, Status.PENDING]
-
-    if (!(entidad && statusValid.includes(entidad.estado as Status))) {
-      throw new NotFoundException(Messages.INVALID_ENTIDAD)
-    }
-
-    await this.entidadRepositorio.actualizar(
-      idEntidad,
-      {
-        estado: Status.ACTIVE,
-      },
-      usuarioAuditoria
-    )
-
-    const entidadActualizado = await this.entidadRepositorio.buscarPorId(
-      entidad.id
-    )
-
-    if (!entidadActualizado) {
-      throw new PreconditionFailedException(Messages.INVALID_ENTIDAD)
-    }
-
-    return { id: entidadActualizado.id, estado: entidadActualizado.estado }
-  }
-
-  async inactivar(idEntidad: string, usuarioAuditoria: string) {
-    const entidad = await this.entidadRepositorio.buscarPorId(idEntidad)
-
-    if (!entidad) {
-      throw new NotFoundException(Messages.INVALID_ENTIDAD)
-    }
-
-    await this.entidadRepositorio.actualizar(
-      idEntidad,
-      {
-        estado: Status.INACTIVE,
-      },
-      usuarioAuditoria
-    )
-
-    const entidadActualizado = await this.entidadRepositorio.buscarPorId(
-      entidad.id
-    )
-
-    if (!entidadActualizado) {
-      throw new NotFoundException(Messages.INVALID_ENTIDAD)
-    }
-
-    return {
-      id: entidadActualizado.id,
-      estado: entidadActualizado.estado,
-    }
-  }
-
-  async datosGenerales(codigoEntidad: string) {
-    return await this.entidadRepositorio.datosGenerales(codigoEntidad)
-  }
-
-  async listarEntidadesMapa() {
-    return await this.entidadRepositorio.listarEntidadesMapa()
-  }
-
-  async listarEntidadNivelGobierno(nivelGobierno: string) {
-    return await this.entidadRepositorio.listarEntidadNivelGobierno(
-      nivelGobierno
-    )
-  }
-
-  async eliminar(idEntidad: string, usuarioAuditoria: string) {
-    const entidad = await this.entidadRepositorio.buscarPorId(idEntidad)
-
-    if (!entidad) {
-      throw new NotFoundException(Messages.INVALID_ENTIDAD)
-    }
-
-    await this.entidadRepositorio.actualizar(
-      idEntidad,
-      {
-        esEliminado: true,
-      },
-      usuarioAuditoria
-    )
-
-    const entidadActualizado = await this.entidadRepositorio.buscarPorId(
-      entidad.id
-    )
-
-    if (!entidadActualizado) {
-      throw new NotFoundException(Messages.INVALID_ENTIDAD)
-    }
-
-    return {
-      id: entidadActualizado.id,
-      estado: entidadActualizado.estado,
-    }
-  }*/
+  
 }

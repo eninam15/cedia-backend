@@ -6,7 +6,7 @@ import {
   ValidateNested,
   IsString,
 } from '@/common/validation'
-import { IsNumber, IsOptional } from 'class-validator'
+import { IsBoolean, IsNumber, IsOptional } from 'class-validator'
 
 //import { PersonaDto } from './persona.dto'
 import { Type } from 'class-transformer'
@@ -22,10 +22,15 @@ export class CrearGraficoDto {
   @IsString()
   colorFondoTitulo?: string
 
+  @ApiProperty({ example: '100' })
+  @IsOptional()
+  @IsString()
+  ancho?: string
+
 
   @ApiProperty({ example: 'false' })
   @IsOptional()
-  @IsString()
+  @IsBoolean()
   esEliminado?: boolean
 
   @ApiProperty({ example: 'id de la tabla tipo_grafico' })

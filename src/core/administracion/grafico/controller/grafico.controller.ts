@@ -11,12 +11,9 @@ import {
     PreconditionFailedException,
   } from '@nestjs/common'
   
-  //import { EntidadService } from '../service/entidad.service'
   import { GraficoService } from '../service/grafico.service'
   import { BaseController } from '@/common/base'
   import { CasbinGuard } from '../guards/casbin.guard'
-  //import { CrearEntidadDto } from '../dto/entidad.dto'
-  //import { ActualizarEntidadDto } from '../dto/actualizar-entidad.dto'
   import { ParamIdDto } from '@/common/dto/params-id.dto'
   import { PaginacionQueryDto } from '@/common/dto/paginacion-query.dto'
   
@@ -29,6 +26,8 @@ import {
   } from '@nestjs/swagger'
   import { Request } from 'express'
   import { JwtAuthGuard } from '@/core/authentication/guards/jwt-auth.guard'
+import { CrearGraficoDto } from '../dto/crear-grafico.dto'
+import { ActualizarGraficoDto } from '../dto/actualizar-grafico.dto'
   
   @ApiTags('Grafico')
   @Controller('grafico')
@@ -55,148 +54,51 @@ import {
       return this.successListRows(result)
     }
   
-   /* @ApiOperation({
-      summary: 'API para obtener el listado de entidades que son departamento',
-    })
-    @Get('departamentos')
-    async listarDepartamentos() {
-      const result = await this.entidadService.listarDepartamentos()
-      return this.successList(result)
-    }
+    
   
-    @ApiOperation({ summary: 'API para crear una entidad' })
+    @ApiOperation({ summary: 'API para crear un Grafico' })
     @ApiBody({
-      type: CrearEntidadDto,
+      type: CrearGraficoDto,
       description:
-        'Esta API permite crear una nueva entidad utilizando los datos proporcionados en el cuerpo de la solicitud.',
+        'Esta API permite crear un nuevo grafico utilizando los datos proporcionados en el cuerpo de la solicitud.',
       required: true,
     })
     @ApiBearerAuth()
     @UseGuards(JwtAuthGuard)
     @Post()
-    async crear(@Req() req: Request, @Body() entidadDto: CrearEntidadDto) {
+    async crear(@Req() req: Request, @Body() graficoDto: CrearGraficoDto) {
       const usuarioAuditoria = this.getUser(req)
-      if (
-        entidadDto.idNivelGobierno !== '1' &&
-        entidadDto.codigoDepartamento === ''
-      ) {
-        throw new PreconditionFailedException(
-          'Para el nivel de gobierno seleccionado, debe seleccionar un Departamento'
-        )
-      }
-      const result = await this.entidadService.crear(entidadDto, usuarioAuditoria)
+      const result = await this.graficoService.crear(graficoDto, usuarioAuditoria)
       return this.successCreate(result)
     }
   
-    @ApiOperation({ summary: 'API para actualizar una entidad' })
+    @ApiOperation({ summary: 'API para actualizar un Grafico' })
     @ApiProperty({
       type: ParamIdDto,
     })
     @ApiBearerAuth()
     @UseGuards(JwtAuthGuard)
     @ApiBody({
-      type: ActualizarEntidadDto,
+      type: ActualizarGraficoDto,
       description:
-        'Esta API permite actualizar una entidad existente utilizando los datos proporcionados en el cuerpo de la solicitud.',
+        'Esta API permite actualizar un grafico existente utilizando los datos proporcionados en el cuerpo de la solicitud.',
       required: true,
     })
     @Patch(':id')
     async actualizar(
       @Param() params: ParamIdDto,
       @Req() req: Request,
-      @Body() entidadDto: ActualizarEntidadDto
+      @Body() graficoDto: ActualizarGraficoDto
     ) {
-      const { id: idEntidad } = params
+      const { id: idGrafico } = params
       const usuarioAuditoria = this.getUser(req)
-      const result = await this.entidadService.actualizar(
-        idEntidad,
-        entidadDto,
+      const result = await this.graficoService.actualizar(
+        idGrafico,
+        graficoDto,
         usuarioAuditoria
       )
       return this.successUpdate(result)
     }
   
-    
-    @ApiOperation({ summary: 'Activa una entidad' })
-    @ApiBearerAuth()
-    @ApiProperty({
-      type: ParamIdDto,
-    })
-    @UseGuards(JwtAuthGuard, CasbinGuard)
-    @Patch('/:id/activacion')
-    async activar(@Req() req: Request, @Param() params: ParamIdDto) {
-      const { id: idEntidad } = params
-      const usuarioAuditoria = this.getUser(req)
-      const result = await this.entidadService.activar(
-        idEntidad,
-        usuarioAuditoria
-      )
-      return this.successUpdate(result)
-    }
-  
-    
-    @ApiOperation({ summary: 'Inactiva un entidad' })
-    @ApiProperty({
-      type: ParamIdDto,
-    })
-    @ApiBearerAuth()
-    @UseGuards(JwtAuthGuard, CasbinGuard)
-    @Patch('/:id/inactivacion')
-    async inactivar(@Req() req: Request, @Param() params: ParamIdDto) {
-      const { id: idEntidad } = params
-      const usuarioAuditoria = this.getUser(req)
-      const result = await this.entidadService.inactivar(
-        idEntidad,
-        usuarioAuditoria
-      )
-      return this.successUpdate(result)
-    }
-  
-    @ApiOperation({
-      summary: 'API para obtener datos generales',
-    })
-    @Get('/:id/datos-generales')
-    async datosGenerales(@Param() params: ParamIdDto) {
-      const { id: codigoEntidad } = params
-      const result = await this.entidadService.datosGenerales(codigoEntidad)
-      return this.successList(result)
-    }
-  
-    @ApiOperation({
-      summary: 'API para obtener el listado de entidades para mapa',
-    })
-    @Get('entidades-mapa')
-    async listarEntidadesMapa() {
-      const result = await this.entidadService.listarEntidadesMapa()
-      return this.successList(result)
-    }
-  
-    @ApiOperation({ summary: 'API para obtener entidades de tipo de gobierno' })
-    @Get('/:nivelGobierno')
-    async listarEntidadNivelGobierno(
-      @Query('nivelGobierno') nivelGobierno: string
-    ) {
-      const result =
-        await this.entidadService.listarEntidadNivelGobierno(nivelGobierno)
-      return this.successList(result)
-    }
-  
-    
-    @ApiOperation({ summary: 'Elimina un entidad' })
-    @ApiProperty({
-      type: ParamIdDto,
-    })
-    @ApiBearerAuth()
-    @UseGuards(JwtAuthGuard, CasbinGuard)
-    @Patch('/:id/eliminar')
-    async eliminar(@Req() req: Request, @Param() params: ParamIdDto) {
-      const { id: idEntidad } = params
-      const usuarioAuditoria = this.getUser(req)
-      const result = await this.entidadService.eliminar(
-        idEntidad,
-        usuarioAuditoria
-      )
-      return this.successUpdate(result)
-    }*/
   }
   

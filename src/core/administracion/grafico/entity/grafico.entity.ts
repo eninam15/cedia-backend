@@ -47,6 +47,15 @@ export class Grafico extends AuditoriaEntity {
   colorFondoTitulo?: string | null
 
   @Column({
+    name: 'ancho',
+    length: 5,
+    type: 'varchar',
+    nullable: true,
+    comment: 'ancho del grafico',
+  })
+  ancho?: string | null
+
+  @Column({
     name: 'es_eliminado',
     type: 'boolean',
     nullable: true,
