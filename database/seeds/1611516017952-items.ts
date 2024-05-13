@@ -125,6 +125,59 @@ export class items1611516017952 implements MigrationInterface {
         id_variable: '5',
         es_agrupador: false,
       },
+
+      /* datos generales fiscal */
+      {
+        nombre: 'Censo 2012',
+        color: '#2B3CE7',
+        icono: 'event_busy',
+        posicion: '1',
+        id_variable: '10',
+        es_agrupador: false,
+      },
+      {
+        nombre: 'Población',
+        color: '#2B3CE7',
+        icono: 'add_comment',
+        posicion: '1',
+        id_variable: '10',
+        es_agrupador: false,
+      },
+
+      {
+        nombre: 'Superficie (Km2)',
+        color: '#2B3CE7',
+        icono: 'account_circle',
+        posicion: '1',
+        id_variable: '10',
+        es_agrupador: false,
+      },
+
+      {
+        nombre: 'Alcalde',
+        color: '#2B3CE7',
+        icono: 'assured_workload',
+        posicion: '1',
+        id_variable: '11',
+        es_agrupador: false,
+      },
+      {
+        nombre: 'Organización Politica',
+        color: '#2B3CE7',
+        icono: 'assured_workload',
+        posicion: '1',
+        id_variable: '11',
+        es_agrupador: false,
+      },
+
+      {
+        nombre: 'Votación',
+        color: '#2B3CE7',
+        icono: 'arrow_right_alt',
+        posicion: '1',
+        id_variable: '11',
+        es_agrupador: false,
+      },
     ]
 
     const it = item.map((item) => {

@@ -383,6 +383,62 @@ export class entidadVariables1611516017953 implements MigrationInterface {
         id_entidad: '95',
         id_variable: '5',
       },
+
+      /* datos generales fiscal */
+      {
+        dato_registro: {
+          año: '2022',
+          recurso: 'Censo 2012',
+          ejecucion: '16953',
+        },
+        id_entidad: '2',
+        id_variable: '10',
+      },
+      {
+        dato_registro: {
+          año: '2022',
+          recurso: 'Población',
+          ejecucion: '-7%',
+        },
+        id_entidad: '2',
+        id_variable: '10',
+      },
+      {
+        dato_registro: {
+          año: '2022',
+          recurso: 'Superficie (Km2)',
+          ejecucion: '1385',
+        },
+        id_entidad: '2',
+        id_variable: '10',
+      },
+      {
+        dato_registro: {
+          año: '2022',
+          recurso: 'Alcalde',
+          ejecucion: 'Felipe Mamani',
+        },
+        id_entidad: '2',
+        id_variable: '11',
+      },
+      {
+        dato_registro: {
+          año: '2022',
+          recurso: 'Organización Politica',
+          ejecucion: 'ABCD',
+        },
+        id_entidad: '2',
+        id_variable: '11',
+      },
+      {
+        dato_registro: {
+          año: '2022',
+          recurso: 'Votación',
+          ejecucion: '73%',
+        },
+        id_entidad: '2',
+        id_variable: '11',
+      },
     ]
 
     const entidadVariables = item.map((item) => {

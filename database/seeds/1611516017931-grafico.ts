@@ -30,6 +30,11 @@ export class grafico1611516017931 implements MigrationInterface {
         colorFondoTitulo: '#2BD6E7',
         idTipografico: '10',
       },
+      {
+        titulo: 'Grafico tabla',
+        colorFondoTitulo: '#2BD6E7',
+        idTipografico: '11',
+      },
     ]
 
     const grafico = items.map((item) => {
