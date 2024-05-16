@@ -174,6 +174,30 @@ export class modulo1611497480901 implements MigrationInterface {
           },
         ],
       },
+      // MENU SECCION GESTION DATOS
+      {
+        nombre: 'Gestion Datos',
+        url: '/geationDatos',
+        label: 'Gestio Datos',
+        propiedades: {
+          descripcion: 'Sección de Gestion de Datos',
+          orden: 4,
+        },
+        subMenus: [
+          {
+            nombre: 'cargaDatos',
+            url: '/admin/cargaDatos',
+            label: 'Carga de Datos',
+            propiedades: {
+              icono: 'backup',
+              descripcion: 'Control carga de datos',
+              orden: 1,
+            },
+          }, 
+          
+        ],
+      },
+
     ]
 
     for (const item of items) {

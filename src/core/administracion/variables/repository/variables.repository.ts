@@ -75,7 +75,20 @@ export class VariablesRepository {
     )
     return await query.getManyAndCount()
   }
-
+  
+  async listarVariablesPorIdSubSector(id: string) {
+    return await this.dataSource
+      .getRepository(Variables)
+      .createQueryBuilder('variables')
+      .select([
+        'variables.id',
+        'variables.nombre',
+        'variables.nombreCorto',
+        'variables.estado',
+      ])
+      .where({ estado: Status.ACTIVE, idSubsector: id, esEliminado:false}) 
+      .getMany();
+  }
 
   async buscarPorNombreVariables(nombre: string, transaction?: EntityManager) {
     const repo = transaction

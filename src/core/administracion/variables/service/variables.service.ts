@@ -29,6 +29,10 @@ export class VariablesService extends BaseService {
     return await this.variablesRepositorio.listarTodos(paginacionQueryDto)
   }
 
+  async listarVariablesPorIdSubSector(id: string) {
+    return await this.variablesRepositorio.listarVariablesPorIdSubSector(id)
+  }
+
   async crear(variablesDto: CrearVariablesDto, usuarioAuditoria: string) {
     return await this.variablesRepositorio.crear(variablesDto, usuarioAuditoria)
   }

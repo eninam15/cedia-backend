@@ -84,6 +84,14 @@ import {
       const result = await this.subSectorService.listarSubSectorVariablesItemPorIdSector(idSector)
       return this.successList(result)
     }
+
+    @ApiOperation({ summary: 'API para obtener el listado de sub sectores de un sector' })
+    @Get('list/sector/:id')
+    async listarSubSectorPorIdSector(@Param() params: ParamIdDto) {
+      const { id: idSector } = params
+      const result = await this.subSectorService.listarSubSectorPorIdSector(idSector)
+      return this.successList(result)
+    }
   
     @ApiOperation({ summary: 'API para crear un SubSector' })
     @ApiBody({

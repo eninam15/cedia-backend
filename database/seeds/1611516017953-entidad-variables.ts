@@ -444,6 +444,7 @@ export class entidadVariables1611516017953 implements MigrationInterface {
     const entidadVariables = item.map((item) => {
       return new EntidadVariables({
         datoRegistro: item.dato_registro,
+        esEliminado:false,
         idEntidad: item.id_entidad,
         idVariable: item.id_variable,
         estado: 'ACTIVO',

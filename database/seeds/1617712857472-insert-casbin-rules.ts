@@ -55,6 +55,10 @@ export class insertCasbinRules1617712857472 implements MigrationInterface {
       '/admin/items': {
         [RolEnum.ADMINISTRADOR]: 'read|create|update|delete',
       },
+      /* GESTIONES DATOS */
+      '/admin/cargaDatos': {
+        [RolEnum.TECNICO]: 'read|create|update|delete',
+      },
     }
 
     const backendRoutes: CasbinValue = {
@@ -269,6 +273,19 @@ export class insertCasbinRules1617712857472 implements MigrationInterface {
       },
       '/api/grafico/:id': {
         [RolEnum.ADMINISTRADOR]: 'PATCH',
+      },
+      //EntidadVariable Backend
+      '/api/entidadvariable/todos': {
+        [RolEnum.TECNICO]: 'GET',
+      },
+      '/api/entidadvariable': {
+        [RolEnum.TECNICO]: 'POST',
+      },
+      '/api/entidadvariable/:id': {
+        [RolEnum.TECNICO]: 'PATCH',
+      },
+      '/api/entidadvariable/:id/eliminar': {
+        [RolEnum.TECNICO]: 'PATCH',
       },
 
     }
