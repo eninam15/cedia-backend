@@ -142,6 +142,22 @@ export class SubSectorRepository {
       .getMany();
   }
 
+  async listarSubSectorPorIdSector(id: string) {
+    return await this.dataSource
+      .getRepository(SubSector)
+      .createQueryBuilder('subsector')
+      .select([
+        'subsector.id',
+        'subsector.nombre',
+        'subsector.nombreCorto',
+        'subsector.icono',
+        'subsector.idSector',
+        'subsector.estado',
+      ])
+      .where({ estado: Status.ACTIVE, idSector: id, esEliminado:false}) 
+      .getMany();
+  }
+
   async listarTodosIdSector(id: string, paginacionQueryDto: PaginacionQueryDto) {
     const { limite, saltar, filtro, orden, sentido } = paginacionQueryDto
     const query = this.dataSource

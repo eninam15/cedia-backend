@@ -77,6 +77,20 @@ export class ItemsRepository {
     return await query.getManyAndCount()
   }
 
+  async listarItemPorIdVariable(id: string) {
+    return await this.dataSource
+      .getRepository(Items)
+      .createQueryBuilder('items')
+      .select([
+        'items.id',
+        'items.nombre',
+        'items.esAgrupador',
+        'items.estado',
+      ])
+      .where({ estado: Status.ACTIVE, idVariable: id, esEliminado:false}) 
+      .getMany();
+  }
+
 
   async buscarPorNombreItem(nombre: string, transaction?: EntityManager) {
     const repo = transaction

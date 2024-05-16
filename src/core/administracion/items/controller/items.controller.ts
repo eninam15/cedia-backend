@@ -54,7 +54,14 @@ import { ActualizarItemDto } from '../dto/actualizar-items.dto'
       const result = await this.itemsService.listarTodos(paginacionQueryDto)
       return this.successListRows(result)
     }
-  
+    
+    @ApiOperation({ summary: 'API para obtener el listado de variables de un sub sector' })
+    @Get('list/variable/:id')
+    async listarItemPorIdVariable(@Param() params: ParamIdDto) {
+      const { id: idVariable } = params
+      const result = await this.itemsService.listarItemPorIdVariable(idVariable)
+      return this.successList(result)
+    }
   
     @ApiOperation({ summary: 'API para crear un item' })
     @ApiBody({

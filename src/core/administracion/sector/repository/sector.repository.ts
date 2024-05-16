@@ -36,6 +36,7 @@ export class SectorRepository {
         'sector.estado',
       ])
       .where({ estado: Status.ACTIVE })
+      .andWhere('sector.esEliminado = :esEliminado', { esEliminado: false })
       .getMany()
   }
 

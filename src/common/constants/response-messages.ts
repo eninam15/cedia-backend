@@ -53,6 +53,8 @@ export enum Messages {
   INVALID_VARIABLES = 'La variable no existe o no tiene un estado válido.',
    //Mensajes para Items
    INVALID_ITEMS = 'El Item no existe o no tiene un estado válido.',
+   //Mensaje para entidad variable
+   INVALID_ENTIDAD_VARIABLE = 'Los registros no existe o no tienen un estado válido.',
   // Parámetros
   REPEATED_PARAMETER = 'Parámetro repetido.',
 }

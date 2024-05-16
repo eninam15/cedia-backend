@@ -29,7 +29,9 @@ export class ItemsService extends BaseService {
     return await this.itemRepositorio.listarTodos(paginacionQueryDto)
   }
 
-
+  async listarItemPorIdVariable(id: string) {
+    return await this.itemRepositorio.listarItemPorIdVariable(id)
+  }
 
   async crear(itemDto: CrearItemDto, usuarioAuditoria: string) {
     return await this.itemRepositorio.crear(itemDto, usuarioAuditoria)

@@ -41,6 +41,10 @@ export class SubSectorService extends BaseService {
     return await this.subSectorRepositorio.listarSubSectorVariablesItemPorIdSector(id)
   }
 
+  async listarSubSectorPorIdSector(id: string) {
+    return await this.subSectorRepositorio.listarSubSectorPorIdSector(id)
+  }
+
   async listarTodos(paginacionQueryDto: PaginacionQueryDto) {
     return await this.subSectorRepositorio.listarTodos(paginacionQueryDto)
   }

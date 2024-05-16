@@ -39,6 +39,14 @@ export class EntidadVariables extends AuditoriaEntity {
   })
   datoRegistro?: Record<string, any> | null
 
+  @Column({
+    name: 'es_eliminado',
+    type: 'boolean',
+    nullable: true,
+    comment: 'true si es eliminado, false si no esta eliminado',
+  })
+  esEliminado?: boolean | null
+
   /*------------------Union con entidad--------------------- */
   @Column({
     name: 'id_entidad',

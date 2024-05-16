@@ -53,6 +53,14 @@ import {
       const result = await this.variablesService.listarTodos(paginacionQueryDto)
       return this.successListRows(result)
     }
+
+    @ApiOperation({ summary: 'API para obtener el listado de variables de un sub sector' })
+    @Get('list/subsector/:id')
+    async listarVariablesPorIdSubSector(@Param() params: ParamIdDto) {
+      const { id: idSubSector } = params
+      const result = await this.variablesService.listarVariablesPorIdSubSector(idSubSector)
+      return this.successList(result)
+    }
   
 
   
