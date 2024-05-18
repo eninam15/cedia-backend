@@ -26,7 +26,9 @@ import {
   ApiBearerAuth,
   ApiBody,
   ApiOperation,
+  ApiParam,
   ApiProperty,
+  ApiQuery,
   ApiTags,
 } from '@nestjs/swagger'
 import { Request } from 'express'
@@ -159,14 +161,27 @@ export class SectorController extends BaseController {
   @ApiOperation({
     summary: 'API para obtener datos generales',
   })
+  @ApiParam({ name: 'id', description: 'codigo de entidad' })
+  @ApiQuery({
+    name: 'codigoEntidad2',
+    description: 'Segundo codigo de entidad',
+    required: false,
+  })
+  @ApiQuery({
+    name: 'tipoSector',
+    description: 'Tipo de sector (GENERO, FISCAL)',
+    required: false,
+  })
   @Get('/:id/datos-generales')
   async datosGenerales(
     @Param() params: ParamIdDto,
+    @Query('codigoEntidad2') codigoEntidad2?: string,
     @Query('tipoSector') tipoSector?: string
   ) {
     const { id: codigoEntidad } = params
     const result = await this.sectorService.datosGenerales(
       codigoEntidad,
+      codigoEntidad2,
       tipoSector
     )
     return this.successList(result)

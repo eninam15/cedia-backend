@@ -203,7 +203,11 @@ export class SectorRepository {
       .getMany()
   }
 
-  async datosGenerales(codigoEntidad: string, tipoSector?: string) {
+  async datosGenerales(
+    codigoEntidad: string,
+    codigoEntidad2?: string,
+    tipoSector?: string
+  ) {
     let queryBuilder = this.dataSource
       .getRepository(SubSector)
       .createQueryBuilder('subSector')
@@ -240,7 +244,19 @@ export class SectorRepository {
         'entidadVariables.id',
         'entidadVariables.datoRegistro',
       ])
-      .where('entidad.codigoEntidad = :codigoEntidad', { codigoEntidad })
+
+    if (codigoEntidad2) {
+      queryBuilder = queryBuilder.where(
+        '(entidad.codigoEntidad = :codigoEntidad OR entidad.codigoEntidad = :codigoEntidad2)',
+        { codigoEntidad, codigoEntidad2 }
+      )
+    } else {
+      queryBuilder = queryBuilder.where(
+        'entidad.codigoEntidad = :codigoEntidad',
+        { codigoEntidad }
+      )
+    }
+
     if (tipoSector) {
       queryBuilder = queryBuilder.andWhere('sector.tipoSector = :tipoSector', {
         tipoSector,
@@ -250,6 +266,7 @@ export class SectorRepository {
         tipoSector: TipoSector.GENERAL,
       })
     }
+
     return await queryBuilder.getMany()
   }
 }

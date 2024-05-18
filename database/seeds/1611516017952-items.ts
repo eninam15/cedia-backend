@@ -178,6 +178,55 @@ export class items1611516017952 implements MigrationInterface {
         id_variable: '11',
         es_agrupador: false,
       },
+      /* comparativa */
+      {
+        nombre: 'Enero',
+        color: '#2B3CE7',
+        icono: 'arrow_right_alt',
+        posicion: '1',
+        id_variable: '12',
+        es_agrupador: false,
+      },
+      {
+        nombre: 'Febrero',
+        color: '#2B3CE7',
+        icono: 'arrow_right_alt',
+        posicion: '2',
+        id_variable: '12',
+        es_agrupador: false,
+      },
+      {
+        nombre: 'Marzo',
+        color: '#2B3CE7',
+        icono: 'arrow_right_alt',
+        posicion: '3',
+        id_variable: '12',
+        es_agrupador: false,
+      },
+      {
+        nombre: 'Abrir',
+        color: '#2B3CE7',
+        icono: 'arrow_right_alt',
+        posicion: '4',
+        id_variable: '12',
+        es_agrupador: false,
+      },
+      {
+        nombre: 'Mayo',
+        color: '#2B3CE7',
+        icono: 'arrow_right_alt',
+        posicion: '5',
+        id_variable: '12',
+        es_agrupador: false,
+      },
+      {
+        nombre: 'Junio',
+        color: '#2B3CE7',
+        icono: 'arrow_right_alt',
+        posicion: '6',
+        id_variable: '12',
+        es_agrupador: false,
+      },
     ]
 
     const it = item.map((item) => {
