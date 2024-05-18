@@ -14,7 +14,6 @@ import { SubSectorEstado } from '../constant'
 import { AuditoriaEntity } from '@/common/entity/auditoria.entity'
 import { Sector } from '../../sector/entity/sector.entity'
 import { Variables } from '../../variables/entity/variables.entity'
-import { Grafico } from '../../grafico/entity/grafico.entity'
 
 dotenv.config()
 @Check(UtilService.buildStatusCheck(SubSectorEstado))
@@ -53,6 +52,14 @@ export class SubSector extends AuditoriaEntity {
     comment: 'Icono del subsector',
   })
   icono?: string | null
+
+  @Column({
+    name: 'tipo_dato_general',
+    type: 'boolean',
+    nullable: true,
+    comment: 'true identificador para pertenecer a Datos Generales',
+  })
+  tipoDatoGeneral?: boolean | null
 
   @Column({
     name: 'es_eliminado',

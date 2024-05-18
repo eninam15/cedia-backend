@@ -218,6 +218,7 @@ export class SectorRepository {
         'subSector.id',
         'subSector.nombre',
         'subSector.icono',
+        'subSector.tipoDatoGeneral',
 
         'variables.id',
         'variables.nombre',
