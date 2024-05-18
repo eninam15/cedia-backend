@@ -54,6 +54,14 @@ export class subSector1611516017950 implements MigrationInterface {
         id_sector: '2',
         tipo_dato_general: true,
       },
+
+      {
+        nombre: 'Recursos',
+        nombre_corto: 'RC',
+        icono: '',
+        id_sector: '3',
+        tipo_dato_general: false,
+      },
     ]
 
     const subSector = items.map((item) => {

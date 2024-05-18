@@ -439,12 +439,123 @@ export class entidadVariables1611516017953 implements MigrationInterface {
         id_entidad: '2',
         id_variable: '11',
       },
+
+      /* comparativa */
+      {
+        dato_registro: {
+          año: '2022',
+          recurso: 'Enero',
+          ejecucion: '150',
+        },
+        id_entidad: '8',
+        id_variable: '12',
+      },
+      {
+        dato_registro: {
+          año: '2022',
+          recurso: 'Febrero',
+          ejecucion: '286',
+        },
+        id_entidad: '8',
+        id_variable: '12',
+      },
+      {
+        dato_registro: {
+          año: '2022',
+          recurso: 'Marzo',
+          ejecucion: '368',
+        },
+        id_entidad: '8',
+        id_variable: '12',
+      },
+      {
+        dato_registro: {
+          año: '2022',
+          recurso: 'Abril',
+          ejecucion: '125',
+        },
+        id_entidad: '8',
+        id_variable: '12',
+      },
+      {
+        dato_registro: {
+          año: '2022',
+          recurso: 'Mayo',
+          ejecucion: '985',
+        },
+        id_entidad: '8',
+        id_variable: '12',
+      },
+      {
+        dato_registro: {
+          año: '2022',
+          recurso: 'Junio',
+          ejecucion: '1050',
+        },
+        id_entidad: '8',
+        id_variable: '12',
+      },
+
+      {
+        dato_registro: {
+          año: '2022',
+          recurso: 'Enero',
+          ejecucion: '150',
+        },
+        id_entidad: '6',
+        id_variable: '12',
+      },
+      {
+        dato_registro: {
+          año: '2022',
+          recurso: 'Febrero',
+          ejecucion: '286',
+        },
+        id_entidad: '6',
+        id_variable: '12',
+      },
+      {
+        dato_registro: {
+          año: '2022',
+          recurso: 'Marzo',
+          ejecucion: '368',
+        },
+        id_entidad: '6',
+        id_variable: '12',
+      },
+      {
+        dato_registro: {
+          año: '2022',
+          recurso: 'Abril',
+          ejecucion: '125',
+        },
+        id_entidad: '6',
+        id_variable: '12',
+      },
+      {
+        dato_registro: {
+          año: '2022',
+          recurso: 'Mayo',
+          ejecucion: '985',
+        },
+        id_entidad: '6',
+        id_variable: '12',
+      },
+      {
+        dato_registro: {
+          año: '2022',
+          recurso: 'Junio',
+          ejecucion: '1050',
+        },
+        id_entidad: '6',
+        id_variable: '12',
+      },
     ]
 
     const entidadVariables = item.map((item) => {
       return new EntidadVariables({
         datoRegistro: item.dato_registro,
-        esEliminado:false,
+        esEliminado: false,
         idEntidad: item.id_entidad,
         idVariable: item.id_variable,
         estado: 'ACTIVO',
