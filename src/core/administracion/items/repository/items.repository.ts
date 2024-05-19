@@ -88,6 +88,7 @@ export class ItemsRepository {
         'items.estado',
       ])
       .where({ estado: Status.ACTIVE, idVariable: id, esEliminado:false}) 
+      .orderBy('items.id', 'ASC')
       .getMany();
   }
 
