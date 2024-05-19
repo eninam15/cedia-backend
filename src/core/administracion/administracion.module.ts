@@ -54,6 +54,11 @@ import { TipoGrafico } from './tipo_grafico/entity/tipo_grafico.entity'
 import { TipoGraficoController } from './tipo_grafico/controller/tipo-grafico.controller'
 import { TipoGraficoService } from './tipo_grafico/service/tipo-grafico.service'
 
+//Entidad Variable
+import { EntidadVariableRepository } from './entidad_variables/repository/entidad-variable.repository' 
+import { EntidadVariables } from './entidad_variables/entity/entidad-variables.entity'
+import { EntidadVariableController } from './entidad_variables/controller/entidad-variable.controller'
+import { EntidadVariableService } from './entidad_variables/service/entidad-variable.service'
 @Module({
   imports: [
     TypeOrmModule.forFeature([
@@ -66,6 +71,7 @@ import { TipoGraficoService } from './tipo_grafico/service/tipo-grafico.service'
        Variables,
        Items,
        TipoGrafico,
+       EntidadVariables,
       ]),
     ConfigModule,
   ],
@@ -79,6 +85,7 @@ import { TipoGraficoService } from './tipo_grafico/service/tipo-grafico.service'
     VariablesService,
     ItemsService,
     TipoGraficoService,
+    EntidadVariableService,
   ],
   controllers: [
     CategoriaController,
@@ -90,6 +97,7 @@ import { TipoGraficoService } from './tipo_grafico/service/tipo-grafico.service'
     VariablesController,
     ItemsController,
     TipoGraficoController,
+    EntidadVariableController,
   ],
   providers: [
     ConfigService,
@@ -111,6 +119,8 @@ import { TipoGraficoService } from './tipo_grafico/service/tipo-grafico.service'
     ItemsRepository,
     TipoGraficoService,
     TipoGraficoRepository,
+    EntidadVariableService,
+    EntidadVariableRepository,
 
   ],
 })
