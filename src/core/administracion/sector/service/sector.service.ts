@@ -144,4 +144,11 @@ export class SectorService extends BaseService {
       tipoSector
     )
   }
+
+  async georeferenciaVariable(tipoGobierno: string, tipoSector: string) {
+    return await this.sectorRepositorio.georeferenciaVariable(
+      tipoGobierno,
+      tipoSector
+    )
+  }
 }
