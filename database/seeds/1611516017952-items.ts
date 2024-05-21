@@ -227,6 +227,16 @@ export class items1611516017952 implements MigrationInterface {
         id_variable: '12',
         es_agrupador: false,
       },
+
+      /* GEOREFERENCIA */
+      {
+        nombre: 'Coparticipación tributaria',
+        color: '#2B3CE7',
+        icono: 'arrow_right_alt',
+        posicion: '6',
+        id_variable: '13',
+        es_agrupador: false,
+      },
     ]
 
     const it = item.map((item) => {
