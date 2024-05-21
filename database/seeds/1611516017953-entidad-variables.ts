@@ -391,7 +391,7 @@ export class entidadVariables1611516017953 implements MigrationInterface {
           recurso: 'Censo 2012',
           ejecucion: '16953',
         },
-        id_entidad: '2',
+        id_entidad: '95',
         id_variable: '10',
       },
       {
@@ -400,7 +400,7 @@ export class entidadVariables1611516017953 implements MigrationInterface {
           recurso: 'Población',
           ejecucion: '-7%',
         },
-        id_entidad: '2',
+        id_entidad: '95',
         id_variable: '10',
       },
       {
@@ -409,7 +409,7 @@ export class entidadVariables1611516017953 implements MigrationInterface {
           recurso: 'Superficie (Km2)',
           ejecucion: '1385',
         },
-        id_entidad: '2',
+        id_entidad: '95',
         id_variable: '10',
       },
       {
@@ -418,7 +418,7 @@ export class entidadVariables1611516017953 implements MigrationInterface {
           recurso: 'Alcalde',
           ejecucion: 'Felipe Mamani',
         },
-        id_entidad: '2',
+        id_entidad: '95',
         id_variable: '11',
       },
       {
@@ -427,7 +427,7 @@ export class entidadVariables1611516017953 implements MigrationInterface {
           recurso: 'Organización Politica',
           ejecucion: 'ABCD',
         },
-        id_entidad: '2',
+        id_entidad: '95',
         id_variable: '11',
       },
       {
@@ -436,7 +436,7 @@ export class entidadVariables1611516017953 implements MigrationInterface {
           recurso: 'Votación',
           ejecucion: '73%',
         },
-        id_entidad: '2',
+        id_entidad: '95',
         id_variable: '11',
       },
 
