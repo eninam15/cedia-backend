@@ -186,4 +186,30 @@ export class SectorController extends BaseController {
     )
     return this.successList(result)
   }
+
+  /* georeferencia de variable */
+  @ApiOperation({
+    summary: 'API para obtener datos generales',
+  })
+  @ApiQuery({
+    name: 'tipoGobierno',
+    description: 'tipo de gobierno',
+    required: true,
+  })
+  @ApiQuery({
+    name: 'tipoSector',
+    description: 'Tipo de sector (GENERO, FISCAL)',
+    required: true,
+  })
+  @Get('/georeferenciaVariable')
+  async georeferenciaVariable(
+    @Query('tipoGobierno') tipoGobierno: string,
+    @Query('tipoSector') tipoSector: string
+  ) {
+    const result = await this.sectorService.georeferenciaVariable(
+      tipoGobierno,
+      tipoSector
+    )
+    return this.successList(result)
+  }
 }

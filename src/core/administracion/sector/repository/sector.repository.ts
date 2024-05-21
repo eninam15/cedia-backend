@@ -11,6 +11,7 @@ import { ActualizarSectorDto } from '../dto/actualizar-sector.dto'
 import { PaginacionQueryDto } from '@/common/dto/paginacion-query.dto'
 import { TipoSector } from '../constant'
 import { SubSector } from '../../sub_sector/entity/sub_sector.entity'
+import { Nivel_Gobierno } from '../../nivel_gobierno/entity/nivel_gobierno.entity'
 
 @Injectable()
 export class SectorRepository {
@@ -266,6 +267,50 @@ export class SectorRepository {
         tipoSector: TipoSector.GENERAL,
       })
     }
+
+    return await queryBuilder.getMany()
+  }
+
+  async georeferenciaVariable(tipoGobierno: string, tipoSector: string) {
+    let queryBuilder = this.dataSource
+      .getRepository(Nivel_Gobierno)
+      .createQueryBuilder('nivelGobierno')
+      .innerJoin('nivelGobierno.entidades', 'entidad')
+      .innerJoin('entidad.entidadVariables', 'entidadVariables')
+      .innerJoin('entidadVariables.variables', 'variables')
+      .innerJoin('variables.items', 'items')
+      .innerJoin('variables.subsector', 'subsector')
+      .innerJoin('subsector.sector', 'sector')
+      .select([
+        'nivelGobierno.id',
+        'nivelGobierno.nombre',
+        'nivelGobierno.nombreCorto',
+
+        'entidad.id',
+        'entidad.codigoEntidad',
+        'entidad.nombre',
+
+        'entidadVariables.id',
+        'entidadVariables.datoRegistro',
+
+        'variables.id',
+        'variables.nombre',
+
+        'items.id',
+        'items.nombre',
+        'items.color',
+        'items.icono',
+        'items.esAgrupador',
+
+        'subsector.id',
+        'subsector.nombre',
+
+        'sector.id',
+        'sector.nombre',
+      ])
+
+      .where('nivelGobierno.nombreCorto = :tipoGobierno', { tipoGobierno })
+      .andWhere('sector.tipoSector = :tipoSector', { tipoSector })
 
     return await queryBuilder.getMany()
   }

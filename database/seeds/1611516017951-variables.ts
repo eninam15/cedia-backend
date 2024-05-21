@@ -116,6 +116,17 @@ export class variables1611516017951 implements MigrationInterface {
         id_subsector: '8',
         id_grafico: '5',
       },
+
+      /* GEOREFERENCIA */
+      {
+        nombre: 'Coparticipación tributaria',
+        nombre_corto: 'CP',
+
+        tipo_variable: 'ENTERO',
+        posicion: '1',
+        id_subsector: '2',
+        id_grafico: '5',
+      },
     ]
 
     const variable = items.map((item) => {

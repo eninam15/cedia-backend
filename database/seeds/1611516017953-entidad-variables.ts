@@ -550,6 +550,64 @@ export class entidadVariables1611516017953 implements MigrationInterface {
         id_entidad: '6',
         id_variable: '12',
       },
+      /* GEOREFERENCIA */
+      {
+        dato_registro: {
+          año: '2022',
+          recurso: 'Coparticipación tributariaio',
+          ejecucion: '35',
+        },
+        id_entidad: '1',
+        id_variable: '13',
+      },
+
+      {
+        dato_registro: {
+          año: '2022',
+          recurso: 'Coparticipación tributariaio',
+          ejecucion: '99',
+        },
+        id_entidad: '3',
+        id_variable: '13',
+      },
+      {
+        dato_registro: {
+          año: '2022',
+          recurso: 'Coparticipación tributariaio',
+          ejecucion: '101',
+        },
+        id_entidad: '4',
+        id_variable: '13',
+      },
+      {
+        dato_registro: {
+          año: '2022',
+          recurso: 'Coparticipación tributariaio',
+          ejecucion: '185',
+        },
+        id_entidad: '5',
+        id_variable: '13',
+      },
+
+      {
+        dato_registro: {
+          año: '2022',
+          recurso: 'Coparticipación tributariaio',
+          ejecucion: '201',
+        },
+        id_entidad: '7',
+        id_variable: '13',
+      },
+
+      {
+        dato_registro: {
+          año: '2022',
+          recurso: 'Coparticipación tributariaio',
+          ejecucion: '300',
+        },
+        id_entidad: '9',
+        id_variable: '13',
+      },
     ]
 
     const entidadVariables = item.map((item) => {
