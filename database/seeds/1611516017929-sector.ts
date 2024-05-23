@@ -18,7 +18,7 @@ export class sector1611516017929 implements MigrationInterface {
         color_secundario: '',
       },
       {
-        codigo_sector: '901',
+        codigo_sector: '902',
         nombre: 'Fiscal',
 
         nombre_corto: 'FSC',
@@ -30,7 +30,7 @@ export class sector1611516017929 implements MigrationInterface {
         color_secundario: '',
       },
       {
-        codigo_sector: '901',
+        codigo_sector: '903',
         nombre: 'Genero',
 
         nombre_corto: 'GR',
