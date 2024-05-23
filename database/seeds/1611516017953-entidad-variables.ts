@@ -477,30 +477,12 @@ export class entidadVariables1611516017953 implements MigrationInterface {
         id_entidad: '8',
         id_variable: '12',
       },
-      {
-        dato_registro: {
-          año: '2022',
-          recurso: 'Mayo',
-          ejecucion: '985',
-        },
-        id_entidad: '8',
-        id_variable: '12',
-      },
-      {
-        dato_registro: {
-          año: '2022',
-          recurso: 'Junio',
-          ejecucion: '1050',
-        },
-        id_entidad: '8',
-        id_variable: '12',
-      },
 
       {
         dato_registro: {
           año: '2022',
           recurso: 'Enero',
-          ejecucion: '150',
+          ejecucion: '259',
         },
         id_entidad: '6',
         id_variable: '12',
@@ -509,7 +491,7 @@ export class entidadVariables1611516017953 implements MigrationInterface {
         dato_registro: {
           año: '2022',
           recurso: 'Febrero',
-          ejecucion: '286',
+          ejecucion: '156',
         },
         id_entidad: '6',
         id_variable: '12',
@@ -518,7 +500,7 @@ export class entidadVariables1611516017953 implements MigrationInterface {
         dato_registro: {
           año: '2022',
           recurso: 'Marzo',
-          ejecucion: '368',
+          ejecucion: '685',
         },
         id_entidad: '6',
         id_variable: '12',
@@ -527,29 +509,12 @@ export class entidadVariables1611516017953 implements MigrationInterface {
         dato_registro: {
           año: '2022',
           recurso: 'Abril',
-          ejecucion: '125',
+          ejecucion: '112',
         },
         id_entidad: '6',
         id_variable: '12',
       },
-      {
-        dato_registro: {
-          año: '2022',
-          recurso: 'Mayo',
-          ejecucion: '985',
-        },
-        id_entidad: '6',
-        id_variable: '12',
-      },
-      {
-        dato_registro: {
-          año: '2022',
-          recurso: 'Junio',
-          ejecucion: '1050',
-        },
-        id_entidad: '6',
-        id_variable: '12',
-      },
+
       /* GEOREFERENCIA */
       {
         dato_registro: {

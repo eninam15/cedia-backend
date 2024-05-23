@@ -244,6 +244,9 @@ export class SectorRepository {
 
         'entidadVariables.id',
         'entidadVariables.datoRegistro',
+
+        'entidad.id',
+        'entidad.nombre',
       ])
 
     if (codigoEntidad2) {
