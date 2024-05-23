@@ -100,6 +100,15 @@ export class EntidadRepository {
       .getMany()
   }
 
+  async obtenerCantidadEntidadActivas(): Promise<number> {
+    return await this.dataSource
+      .getRepository(Entidad)
+      .createQueryBuilder('entidad')
+      .where('entidad.estado = :estado', { estado: Status.ACTIVE })
+      .andWhere('entidad.esEliminado = :esEliminado', { esEliminado: false })
+      .getCount();
+  }
+
   async buscarPorNombreEntidad(nombre: string, transaction?: EntityManager) {
     const repo = transaction
       ? transaction.getRepository(Entidad)
@@ -233,5 +242,21 @@ export class EntidadRepository {
         nivelGobierno,
       })
       .getMany()
+  }
+
+  async obtnerEntidadPorCodigoEntidad(codigoEntidad: string) {
+    return await this.dataSource
+      .getRepository(Entidad)
+      .createQueryBuilder('entidad')
+      .select([
+        'entidad.id',
+        'entidad.codigoEntidad',
+        'entidad.codigoDepartamento',
+      ])
+      .where({ estado: Status.ACTIVE })
+      .andWhere('entidad.codigoEntidad = :codigoEntidad', {
+        codigoEntidad,
+      })
+      .getOne()
   }
 }

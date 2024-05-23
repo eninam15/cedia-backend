@@ -86,6 +86,45 @@ export class EntidadVariableRepository {
       .getOne()
   }
 
+  async contarPorIdVariable(idVariable: string): Promise<number> {
+    return await this.dataSource
+      .getRepository(EntidadVariables)
+      .createQueryBuilder('entidad_variables')
+      .where('entidad_variables.idVariable = :idVariable', { idVariable })
+      .andWhere('entidad_variables.estado = :estado', { estado: Status.ACTIVE })
+      .andWhere('entidad_variables.esEliminado = :esEliminado', { esEliminado: false })
+      .getCount();
+  }
+
+  async mostrarUnRegistroPorIdVariable(idVariable: string) {
+    return await this.dataSource
+      .getRepository(EntidadVariables)
+      .createQueryBuilder('entidad_variables')
+      .select([
+        'entidad_variables',
+      ])
+      .where('entidad_variables.idVariable = :idVariable', { idVariable })
+      .andWhere('entidad_variables.estado = :estado', { estado: Status.ACTIVE })
+      .andWhere('entidad_variables.esEliminado = :esEliminado', { esEliminado: false })
+      .getOne()
+  }
+
+  async eliminarPorIdVariable(
+    idVariable: string,
+    usuarioAuditoria: string,
+    transaction?: EntityManager
+  ) {
+    const repo = transaction
+      ? transaction.getRepository(EntidadVariables)
+      : this.dataSource.getRepository(EntidadVariables)
+
+    const datosActualizar = new EntidadVariables({
+      usuarioModificacion: usuarioAuditoria,
+      esEliminado: true,
+    })
+    return await repo.update({ idVariable }, datosActualizar)
+  }
+
   async crear(
     entidadVariableDto: CrearEntidadVariablesDto,
     usuarioAuditoria: string,
@@ -97,7 +136,7 @@ export class EntidadVariableRepository {
     ).save(
       new EntidadVariables({
         datoRegistro: entidadVariableDto?.datoRegistro,
-        idEntidad: entidadVariableDto?.idVariable,
+        idEntidad: entidadVariableDto?.idEntidad,
         idVariable: entidadVariableDto?.idVariable,
         esEliminado: false,
         usuarioCreacion: usuarioAuditoria,

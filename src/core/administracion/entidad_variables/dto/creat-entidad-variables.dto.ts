@@ -22,7 +22,7 @@ export class CrearEntidadVariablesDto {
   @ApiProperty({ example: '23' })
   @IsOptional()
   @IsString()
-  idEntidad?: string
+  idEntidad: string
 
   @ApiProperty({ example: '21' })
   @IsOptional()

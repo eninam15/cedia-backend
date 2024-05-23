@@ -26,13 +26,16 @@ import {
   import { Request } from 'express'
   import { JwtAuthGuard } from '@/core/authentication/guards/jwt-auth.guard'
 import { EntidadVariableService } from '../service/entidad-variable.service'
+import { EntidadService } from '../../entidad/service/entidad.service'
 import { CrearEntidadVariablesDto } from '../dto/creat-entidad-variables.dto'
 import { ActualizarEntidadVariableDto } from '../dto/actualizar-entidad-variable.dto'
   
   @ApiTags('EntidadVariable')
   @Controller('entidadvariable')
   export class EntidadVariableController extends BaseController {
-    constructor(private entidadVariableService: EntidadVariableService) {
+    constructor(private entidadVariableService: EntidadVariableService,
+                private entidadService:EntidadService
+    ) {
       super()
     }
   
@@ -53,6 +56,22 @@ import { ActualizarEntidadVariableDto } from '../dto/actualizar-entidad-variable
       const result = await this.entidadVariableService.listarTodos(paginacionQueryDto)
       return this.successListRows(result)
     }
+
+    @ApiOperation({ summary: 'API para obtener la cantidad de registros de una variable' })
+    @Get('cantidad/variable/:id')
+    async contarPorIdVariable(@Param() params: ParamIdDto) {
+      const { id: idVariable } = params
+      const count = await this.entidadVariableService.contarPorIdVariable(idVariable)
+      return {count}
+    }
+
+    @ApiOperation({ summary: 'API para obtener un registro de entidadVariable de una variable' })
+    @Get('registro/variable/:id')
+    async mostrarUnRegistroPorIdVariable(@Param() params: ParamIdDto) {
+      const { id: idVariable } = params
+      const registro = await this.entidadVariableService.mostrarUnRegistroPorIdVariable(idVariable)
+      return registro
+    }
   
 
     @ApiOperation({ summary: 'API para crear una entidad-variable' })
@@ -67,7 +86,10 @@ import { ActualizarEntidadVariableDto } from '../dto/actualizar-entidad-variable
     @Post()
     async crear(@Req() req: Request, @Body() entidadVariableDto: CrearEntidadVariablesDto) {
       const usuarioAuditoria = this.getUser(req)
-      
+      const registro = await this.entidadService.obtnerEntidadPorCodigoEntidad(entidadVariableDto.idEntidad)
+      if(registro){
+        entidadVariableDto.idEntidad=registro.id
+      }
       const result = await this.entidadVariableService.crear(entidadVariableDto, usuarioAuditoria)
       return this.successCreate(result)
     }
@@ -119,5 +141,24 @@ import { ActualizarEntidadVariableDto } from '../dto/actualizar-entidad-variable
       )
       return this.successUpdate(result)
     }
+
+    // Eliminar entidad variable por id Variable
+    @ApiOperation({ summary: 'Elimina un entidad-variable por id Variable' })
+    @ApiProperty({
+      type: ParamIdDto,
+    })
+    @ApiBearerAuth()
+    @UseGuards(JwtAuthGuard, CasbinGuard)
+    @Patch('/:id/eliminar-idvariable')
+    async eliminarPorIdVariable(@Req() req: Request, @Param() params: ParamIdDto) {
+      const { id: idVariable } = params
+      const usuarioAuditoria = this.getUser(req)
+      const result = await this.entidadVariableService.eliminarPorIdVariable(
+        idVariable,
+        usuarioAuditoria
+      )
+      return this.successUpdate(result)
+    }
+
   }
   

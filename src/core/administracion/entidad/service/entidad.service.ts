@@ -37,6 +37,11 @@ export class EntidadService extends BaseService {
     return await this.entidadRepositorio.crear(entidadDto, usuarioAuditoria)
   }
 
+  async obtenerCantidadEntidadActivas() {
+    const count= await this.entidadRepositorio.obtenerCantidadEntidadActivas()
+    return { count }
+  }
+
   async actualizar(
     idEntidad: string,
     actualizarEntidadDTO: ActualizarEntidadDto,
@@ -142,5 +147,9 @@ export class EntidadService extends BaseService {
       id: entidadActualizado.id,
       estado: entidadActualizado.estado,
     }
+  }
+  async obtnerEntidadPorCodigoEntidad(codigoEntidad: string) {
+    const registro= await this.entidadRepositorio.obtnerEntidadPorCodigoEntidad(codigoEntidad)
+    return registro
   }
 }
