@@ -7,11 +7,11 @@ export class insertCasbinRules1617712857472 implements MigrationInterface {
     const frontendRoutes: CasbinValue = {
       '/admin/usuarios': {
         [RolEnum.ADMINISTRADOR]: 'read|update|create|delete',
-        [RolEnum.TECNICO]: 'read',
+        //[RolEnum.TECNICO]: 'read',
       },
       '/admin/parametros': {
         [RolEnum.ADMINISTRADOR]: 'read|update|create',
-        [RolEnum.TECNICO]: 'read',
+       // [RolEnum.TECNICO]: 'read',
       },
 
       '/admin/modulos': {
@@ -46,15 +46,15 @@ export class insertCasbinRules1617712857472 implements MigrationInterface {
       '/admin/fichas': {
         [RolEnum.ADMINISTRADOR]: 'read|create|update|delete',
       },
-      '/admin/subsector': {
-        [RolEnum.ADMINISTRADOR]: 'read|create|update|delete',
-      },
-      '/admin/variables': {
-        [RolEnum.ADMINISTRADOR]: 'read|create|update|delete',
-      },
-      '/admin/items': {
-        [RolEnum.ADMINISTRADOR]: 'read|create|update|delete',
-      },
+      // '/admin/subsector': {
+      //   [RolEnum.ADMINISTRADOR]: 'read|create|update|delete',
+      // },
+      // '/admin/variables': {
+      //   [RolEnum.ADMINISTRADOR]: 'read|create|update|delete',
+      // },
+      // '/admin/items': {
+      //   [RolEnum.ADMINISTRADOR]: 'read|create|update|delete',
+      // },
       /* GESTIONES DATOS */
       '/admin/cargaDatos': {
         [RolEnum.TECNICO]: 'read|create|update|delete',
