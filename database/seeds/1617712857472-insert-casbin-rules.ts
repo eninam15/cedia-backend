@@ -184,6 +184,9 @@ export class insertCasbinRules1617712857472 implements MigrationInterface {
       '/api/entidad/:id/eliminar': {
         [RolEnum.ADMINISTRADOR]: 'PATCH',
       },
+      '/api/entidad/cantidad': {
+        [RolEnum.TECNICO]: 'GET',
+      },
       //Sector Backend
       '/api/sector/todos': {
         [RolEnum.ADMINISTRADOR]: 'GET',
@@ -285,6 +288,9 @@ export class insertCasbinRules1617712857472 implements MigrationInterface {
         [RolEnum.TECNICO]: 'PATCH',
       },
       '/api/entidadvariable/:id/eliminar': {
+        [RolEnum.TECNICO]: 'PATCH',
+      },
+      '/api/entidadvariable/:id/eliminar-idvariable': {
         [RolEnum.TECNICO]: 'PATCH',
       },
 

@@ -29,6 +29,16 @@ export class EntidadVariableService extends BaseService {
     return await this.entidadVariableRepositorio.listarTodos(paginacionQueryDto)
   }
 
+  async contarPorIdVariable(idVariable: string) {
+    const count= await this.entidadVariableRepositorio.contarPorIdVariable(idVariable)
+    return { count }
+  }
+
+  async mostrarUnRegistroPorIdVariable(idVariable: string) {
+    const registro= await this.entidadVariableRepositorio.mostrarUnRegistroPorIdVariable(idVariable)
+    return registro
+  }
+
   
 
   async crear(entidadVariableDto: CrearEntidadVariablesDto, usuarioAuditoria: string) {
@@ -45,6 +55,24 @@ export class EntidadVariableService extends BaseService {
       actualizarEntidadVariableDTO,
       usuarioAuditoria
     )
+  }
+
+  async eliminarPorIdVariable(idVariable: string, usuarioAuditoria: string) {
+    const entidadVariable = await this.entidadVariableRepositorio.mostrarUnRegistroPorIdVariable(idVariable)
+
+    if (!entidadVariable) {
+      throw new NotFoundException(Messages.INVALID_CARGA_ENTIDAD_VARIABLE)
+    }
+
+    await this.entidadVariableRepositorio.eliminarPorIdVariable(
+      idVariable,
+      usuarioAuditoria
+    )
+
+    return {
+      id: entidadVariable.id,
+      estado: entidadVariable.estado,
+    }
   }
 
 

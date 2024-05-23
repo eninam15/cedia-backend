@@ -63,6 +63,23 @@ export class EntidadController extends BaseController {
     return this.successList(result)
   }
 
+  @ApiOperation({ summary: 'API para obtener la cantidad de entidades activas' })
+  @ApiBearerAuth()
+  @Get('cantidad')
+  async obtenerCantidadEntidadActivas() {
+    console.log('Llegoggg')
+    const count = await this.entidadService.obtenerCantidadEntidadActivas()
+    console.log(count)
+    return {count}
+  }
+  
+  @ApiOperation({ summary: 'API para obtener un registro de entidad por codigoEntidad' })
+    @Get('codigoentidad/:codigoEntidad')
+    async obtnerEntidadPorCodigoEntidad(@Param('codigoEntidad') codigoEntidad: string) {
+      console.log(codigoEntidad)
+      const registro = await this.entidadService.obtnerEntidadPorCodigoEntidad(codigoEntidad)
+      return registro
+    }
   @ApiOperation({ summary: 'API para crear una entidad' })
   @ApiBody({
     type: CrearEntidadDto,
