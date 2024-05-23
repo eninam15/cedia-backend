@@ -79,6 +79,17 @@ export class UsuarioController extends BaseController {
     return this.success(result)
   }
 
+  @ApiOperation({ summary: 'API para obtener un usuario' })
+    @Get('usuario/:id')
+    async mostrarUnUsuario(@Param() params: ParamIdDto) {
+      const { id: idUsuario } = params
+      const result = await this.usuarioService.buscarUsuarioPerfil(
+        idUsuario,
+        ''
+      )
+      return this.success(result)
+    }
+
   //create user
   @ApiOperation({ summary: 'API para crear un nuevo usuario' })
   @ApiBearerAuth()
