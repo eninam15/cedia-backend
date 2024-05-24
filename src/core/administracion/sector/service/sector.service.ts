@@ -136,12 +136,14 @@ export class SectorService extends BaseService {
   async datosGenerales(
     codigoEntidad: string,
     codigoEntidad2?: string,
-    tipoSector?: string
+    tipoSector?: string,
+    tipoSector2?: string
   ) {
     return await this.sectorRepositorio.datosGenerales(
       codigoEntidad,
       codigoEntidad2,
-      tipoSector
+      tipoSector,
+      tipoSector2
     )
   }
 
