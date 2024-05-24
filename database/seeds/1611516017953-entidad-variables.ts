@@ -12,7 +12,7 @@ export class entidadVariables1611516017953 implements MigrationInterface {
           recurso: 'Coparticipacion tributaria',
           ejecucion: '10',
         },
-        id_entidad: '95',
+        id_entidad: '100',
         id_variable: '8',
       },
       {
@@ -21,7 +21,7 @@ export class entidadVariables1611516017953 implements MigrationInterface {
           recurso: 'Coparticipacion tributaria',
           ejecucion: '20',
         },
-        id_entidad: '95',
+        id_entidad: '100',
         id_variable: '8',
       },
       {
@@ -30,7 +30,7 @@ export class entidadVariables1611516017953 implements MigrationInterface {
           recurso: 'Coparticipacion tributaria',
           ejecucion: '25',
         },
-        id_entidad: '95',
+        id_entidad: '100',
         id_variable: '8',
       },
       {
@@ -39,7 +39,7 @@ export class entidadVariables1611516017953 implements MigrationInterface {
           recurso: 'Cuenta Especial del Dialogo Nacional 2000 (HIPC II)',
           ejecucion: '10',
         },
-        id_entidad: '95',
+        id_entidad: '100',
         id_variable: '8',
       },
       {
@@ -48,7 +48,7 @@ export class entidadVariables1611516017953 implements MigrationInterface {
           recurso: 'Cuenta Especial del Dialogo Nacional 2000 (HIPC II)',
           ejecucion: '14',
         },
-        id_entidad: '95',
+        id_entidad: '100',
         id_variable: '8',
       },
       {
@@ -57,7 +57,7 @@ export class entidadVariables1611516017953 implements MigrationInterface {
           recurso: 'Impuesto a la Participacion en Juegos (IPJ)',
           ejecucion: '20',
         },
-        id_entidad: '95',
+        id_entidad: '100',
         id_variable: '8',
       },
       {
@@ -66,7 +66,7 @@ export class entidadVariables1611516017953 implements MigrationInterface {
           recurso: 'Impuesto a la Participacion en Juegos (IPJ)',
           ejecucion: '30',
         },
-        id_entidad: '95',
+        id_entidad: '100',
         id_variable: '8',
       },
       {
@@ -75,7 +75,7 @@ export class entidadVariables1611516017953 implements MigrationInterface {
           recurso: 'Alquileres, intereses y otras rentas de la propiedad',
           ejecucion: '15',
         },
-        id_entidad: '95',
+        id_entidad: '100',
         id_variable: '8',
       },
       {
@@ -84,7 +84,7 @@ export class entidadVariables1611516017953 implements MigrationInterface {
           recurso: 'Impuestos Municipales',
           ejecucion: '35',
         },
-        id_entidad: '95',
+        id_entidad: '100',
         id_variable: '8',
       },
       {
@@ -93,7 +93,7 @@ export class entidadVariables1611516017953 implements MigrationInterface {
           recurso: 'Impuestos Municipales',
           ejecucion: '45',
         },
-        id_entidad: '95',
+        id_entidad: '100',
         id_variable: '8',
       },
       {
@@ -102,7 +102,7 @@ export class entidadVariables1611516017953 implements MigrationInterface {
           recurso: 'Patentes Municipales',
           ejecucion: '10',
         },
-        id_entidad: '95',
+        id_entidad: '100',
         id_variable: '8',
       },
       {
@@ -111,7 +111,7 @@ export class entidadVariables1611516017953 implements MigrationInterface {
           recurso: 'Derechos, multas',
           ejecucion: '10',
         },
-        id_entidad: '95',
+        id_entidad: '100',
         id_variable: '8',
       },
       {
@@ -120,7 +120,7 @@ export class entidadVariables1611516017953 implements MigrationInterface {
           recurso: 'Derechos, multas',
           ejecucion: '15',
         },
-        id_entidad: '95',
+        id_entidad: '100',
         id_variable: '8',
       },
       {
@@ -129,7 +129,7 @@ export class entidadVariables1611516017953 implements MigrationInterface {
           recurso: 'Derechos, multas',
           ejecucion: '5',
         },
-        id_entidad: '95',
+        id_entidad: '100',
         id_variable: '8',
       },
       {
@@ -138,7 +138,7 @@ export class entidadVariables1611516017953 implements MigrationInterface {
           recurso: 'Impuesto Directo a los Hidrocarburos (IDH)',
           ejecucion: '10',
         },
-        id_entidad: '95',
+        id_entidad: '100',
         id_variable: '8',
       },
       {
@@ -147,7 +147,7 @@ export class entidadVariables1611516017953 implements MigrationInterface {
           recurso: 'Impuesto Directo a los Hidrocarburos (IDH)',
           ejecucion: '15',
         },
-        id_entidad: '95',
+        id_entidad: '100',
         id_variable: '8',
       },
       {
@@ -156,7 +156,7 @@ export class entidadVariables1611516017953 implements MigrationInterface {
           recurso: 'Impuesto Directo a los Hidrocarburos (IDH)',
           ejecucion: '7',
         },
-        id_entidad: '95',
+        id_entidad: '100',
         id_variable: '8',
       },
       {
@@ -165,7 +165,7 @@ export class entidadVariables1611516017953 implements MigrationInterface {
           recurso: 'Venta de Bienes y Servicios de las Adm. Pubs.',
           ejecucion: '30',
         },
-        id_entidad: '95',
+        id_entidad: '100',
         id_variable: '8',
       },
       {
@@ -174,7 +174,7 @@ export class entidadVariables1611516017953 implements MigrationInterface {
           recurso: 'Venta de Bienes y Servicios de las Adm. Pubs.',
           ejecucion: '10',
         },
-        id_entidad: '95',
+        id_entidad: '100',
         id_variable: '8',
       },
       {
@@ -183,7 +183,7 @@ export class entidadVariables1611516017953 implements MigrationInterface {
           recurso: 'Venta de Bienes y Servicios de las Adm. Pubs.',
           ejecucion: '90',
         },
-        id_entidad: '95',
+        id_entidad: '100',
         id_variable: '8',
       },
       /* gasto sectorial */
@@ -193,7 +193,7 @@ export class entidadVariables1611516017953 implements MigrationInterface {
           recurso: 'ADMINISTRACION GENERAL',
           ejecucion: '48',
         },
-        id_entidad: '95',
+        id_entidad: '100',
         id_variable: '6',
       },
       {
@@ -202,7 +202,7 @@ export class entidadVariables1611516017953 implements MigrationInterface {
           recurso: 'AGROPECUARIO',
           ejecucion: '10',
         },
-        id_entidad: '95',
+        id_entidad: '100',
         id_variable: '6',
       },
       {
@@ -211,7 +211,7 @@ export class entidadVariables1611516017953 implements MigrationInterface {
           recurso: 'CULTURA',
           ejecucion: '5',
         },
-        id_entidad: '95',
+        id_entidad: '100',
         id_variable: '6',
       },
       {
@@ -220,7 +220,7 @@ export class entidadVariables1611516017953 implements MigrationInterface {
           recurso: 'DEPORTES',
           ejecucion: '3',
         },
-        id_entidad: '95',
+        id_entidad: '100',
         id_variable: '6',
       },
 
@@ -231,7 +231,7 @@ export class entidadVariables1611516017953 implements MigrationInterface {
           recurso: 'Coparticipación tributaria',
           ejecucion: '25',
         },
-        id_entidad: '95',
+        id_entidad: '100',
         id_variable: '4',
       },
       {
@@ -240,7 +240,7 @@ export class entidadVariables1611516017953 implements MigrationInterface {
           recurso: 'Patentes Forestales',
           ejecucion: '10',
         },
-        id_entidad: '95',
+        id_entidad: '100',
         id_variable: '4',
       },
       {
@@ -249,7 +249,7 @@ export class entidadVariables1611516017953 implements MigrationInterface {
           recurso: 'Alquileres, intereses y otras rentas de la propiedad',
           ejecucion: '18',
         },
-        id_entidad: '95',
+        id_entidad: '100',
         id_variable: '4',
       },
       {
@@ -258,7 +258,7 @@ export class entidadVariables1611516017953 implements MigrationInterface {
           recurso: 'Impuestos Municipales',
           ejecucion: '35',
         },
-        id_entidad: '95',
+        id_entidad: '100',
         id_variable: '4',
       },
 
@@ -269,7 +269,7 @@ export class entidadVariables1611516017953 implements MigrationInterface {
           recurso: 'Coparticipacion tributaria',
           ejecucion: '120',
         },
-        id_entidad: '95',
+        id_entidad: '100',
         id_variable: '7',
       },
       {
@@ -278,7 +278,7 @@ export class entidadVariables1611516017953 implements MigrationInterface {
           recurso: 'Coparticipacion tributaria',
           ejecucion: '132',
         },
-        id_entidad: '95',
+        id_entidad: '100',
         id_variable: '7',
       },
       {
@@ -287,7 +287,7 @@ export class entidadVariables1611516017953 implements MigrationInterface {
           recurso: 'Coparticipacion tributaria',
           ejecucion: '101',
         },
-        id_entidad: '95',
+        id_entidad: '100',
         id_variable: '7',
       },
 
@@ -297,7 +297,7 @@ export class entidadVariables1611516017953 implements MigrationInterface {
           recurso: 'Impuesto a la Participacion en Juegos (IPJ)',
           ejecucion: '220',
         },
-        id_entidad: '95',
+        id_entidad: '100',
         id_variable: '7',
       },
       {
@@ -306,7 +306,7 @@ export class entidadVariables1611516017953 implements MigrationInterface {
           recurso: 'Impuesto a la Participacion en Juegos (IPJ)',
           ejecucion: '182',
         },
-        id_entidad: '95',
+        id_entidad: '100',
         id_variable: '7',
       },
       {
@@ -315,7 +315,7 @@ export class entidadVariables1611516017953 implements MigrationInterface {
           recurso: 'Impuesto a la Participacion en Juegos (IPJ)',
           ejecucion: '191',
         },
-        id_entidad: '95',
+        id_entidad: '100',
         id_variable: '7',
       },
       {
@@ -324,7 +324,7 @@ export class entidadVariables1611516017953 implements MigrationInterface {
           recurso: 'Impuestos Municipales',
           ejecucion: '150',
         },
-        id_entidad: '95',
+        id_entidad: '100',
         id_variable: '7',
       },
       {
@@ -333,7 +333,7 @@ export class entidadVariables1611516017953 implements MigrationInterface {
           recurso: 'Impuestos Municipales',
           ejecucion: '232',
         },
-        id_entidad: '95',
+        id_entidad: '100',
         id_variable: '7',
       },
       {
@@ -342,7 +342,7 @@ export class entidadVariables1611516017953 implements MigrationInterface {
           recurso: 'Impuestos Municipales',
           ejecucion: '201',
         },
-        id_entidad: '95',
+        id_entidad: '100',
         id_variable: '7',
       },
 
@@ -353,7 +353,7 @@ export class entidadVariables1611516017953 implements MigrationInterface {
           recurso: 'ADMINISTRACION GENERAL',
           ejecucion: '48',
         },
-        id_entidad: '95',
+        id_entidad: '100',
         id_variable: '5',
       },
       {
@@ -362,7 +362,7 @@ export class entidadVariables1611516017953 implements MigrationInterface {
           recurso: 'AGROPECUARIO',
           ejecucion: '10',
         },
-        id_entidad: '95',
+        id_entidad: '100',
         id_variable: '5',
       },
       {
@@ -371,7 +371,7 @@ export class entidadVariables1611516017953 implements MigrationInterface {
           recurso: 'CULTURA',
           ejecucion: '5',
         },
-        id_entidad: '95',
+        id_entidad: '100',
         id_variable: '5',
       },
       {
@@ -380,7 +380,7 @@ export class entidadVariables1611516017953 implements MigrationInterface {
           recurso: 'DEPORTES',
           ejecucion: '3',
         },
-        id_entidad: '95',
+        id_entidad: '100',
         id_variable: '5',
       },
 
@@ -391,7 +391,7 @@ export class entidadVariables1611516017953 implements MigrationInterface {
           recurso: 'Censo 2012',
           ejecucion: '16953',
         },
-        id_entidad: '95',
+        id_entidad: '100',
         id_variable: '10',
       },
       {
@@ -400,7 +400,7 @@ export class entidadVariables1611516017953 implements MigrationInterface {
           recurso: 'Población',
           ejecucion: '-7%',
         },
-        id_entidad: '95',
+        id_entidad: '100',
         id_variable: '10',
       },
       {
@@ -409,7 +409,7 @@ export class entidadVariables1611516017953 implements MigrationInterface {
           recurso: 'Superficie (Km2)',
           ejecucion: '1385',
         },
-        id_entidad: '95',
+        id_entidad: '100',
         id_variable: '10',
       },
       {
@@ -418,7 +418,7 @@ export class entidadVariables1611516017953 implements MigrationInterface {
           recurso: 'Alcalde',
           ejecucion: 'Felipe Mamani',
         },
-        id_entidad: '95',
+        id_entidad: '100',
         id_variable: '11',
       },
       {
@@ -427,7 +427,7 @@ export class entidadVariables1611516017953 implements MigrationInterface {
           recurso: 'Organización Politica',
           ejecucion: 'ABCD',
         },
-        id_entidad: '95',
+        id_entidad: '100',
         id_variable: '11',
       },
       {
@@ -436,7 +436,7 @@ export class entidadVariables1611516017953 implements MigrationInterface {
           recurso: 'Votación',
           ejecucion: '73%',
         },
-        id_entidad: '95',
+        id_entidad: '100',
         id_variable: '11',
       },
 
