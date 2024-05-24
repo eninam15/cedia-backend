@@ -74,6 +74,7 @@ export class EntidadRepository {
       query.andWhere(
         new Brackets((qb) => {
           qb.orWhere('entidad.nombre ilike :filtro', { filtro: `%${filtro}%` })
+          qb.orWhere('entidad.codigoEntidad ilike :filtro', { filtro: `%${filtro}%` })
         })
       )
     }

@@ -9,10 +9,10 @@ export class insertCasbinRules1617712857472 implements MigrationInterface {
         [RolEnum.ADMINISTRADOR]: 'read|update|create|delete',
         //[RolEnum.TECNICO]: 'read',
       },
-      '/admin/parametros': {
-        [RolEnum.ADMINISTRADOR]: 'read|update|create',
+     // '/admin/parametros': {
+     //   [RolEnum.ADMINISTRADOR]: 'read|update|create',
        // [RolEnum.TECNICO]: 'read',
-      },
+     // },
 
       '/admin/modulos': {
         [RolEnum.ADMINISTRADOR]: 'read|update|create',
