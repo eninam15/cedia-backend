@@ -172,17 +172,24 @@ export class SectorController extends BaseController {
     description: 'Tipo de sector (GENERO, FISCAL)',
     required: false,
   })
+  @ApiQuery({
+    name: 'tipoSector2',
+    description: 'Tipo de sector2 (GENERO, FISCAL)',
+    required: false,
+  })
   @Get('/:id/datos-generales')
   async datosGenerales(
     @Param() params: ParamIdDto,
     @Query('codigoEntidad2') codigoEntidad2?: string,
-    @Query('tipoSector') tipoSector?: string
+    @Query('tipoSector') tipoSector?: string,
+    @Query('tipoSector2') tipoSector2?: string
   ) {
     const { id: codigoEntidad } = params
     const result = await this.sectorService.datosGenerales(
       codigoEntidad,
       codigoEntidad2,
-      tipoSector
+      tipoSector,
+      tipoSector2
     )
     return this.successList(result)
   }

@@ -208,7 +208,8 @@ export class SectorRepository {
   async datosGenerales(
     codigoEntidad: string,
     codigoEntidad2?: string,
-    tipoSector?: string
+    tipoSector?: string,
+    tipoSector2?: string
   ) {
     let queryBuilder = this.dataSource
       .getRepository(SubSector)
@@ -245,6 +246,9 @@ export class SectorRepository {
 
         'entidadVariables.id',
         'entidadVariables.datoRegistro',
+
+        'entidad.id',
+        'entidad.nombre',
       ])
 
     if (codigoEntidad2) {
@@ -266,6 +270,11 @@ export class SectorRepository {
     } else {
       queryBuilder = queryBuilder.andWhere('sector.tipoSector != :tipoSector', {
         tipoSector: TipoSector.GENERAL,
+      })
+    }
+    if (tipoSector2) {
+      queryBuilder = queryBuilder.andWhere('sector.tipoSector = :tipoSector2', {
+        tipoSector2,
       })
     }
 
