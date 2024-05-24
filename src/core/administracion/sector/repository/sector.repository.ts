@@ -80,6 +80,7 @@ export class SectorRepository {
       query.andWhere(
         new Brackets((qb) => {
           qb.orWhere('sector.nombre ilike :filtro', { filtro: `%${filtro}%` })
+          qb.orWhere('sector.codigoSector ilike :filtro', { filtro: `%${filtro}%` })
         })
       )
     }

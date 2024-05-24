@@ -72,7 +72,7 @@ export class modulo1611497480901 implements MigrationInterface {
           {
             nombre: 'sector',
             url: '/admin/fichas',
-            label: 'Sector (Ficha)',
+            label: 'Ficha',
             propiedades: {
               icono: 'create_new_folder',
               descripcion: 'Vista de Fichas',
