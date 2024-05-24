@@ -33,13 +33,13 @@ export class grafico1611516017931 implements MigrationInterface {
         titulo: 'Grafico barra vertical',
         colorFondoTitulo: '#2BD6E7',
         ancho:'100',
-        idTipografico: '10',
+        idTipografico: '6',
       },
       {
         titulo: 'Grafico tabla',
         colorFondoTitulo: '#2BD6E7',
         ancho:'50',
-        idTipografico: '11',
+        idTipografico: '6',
       },
     ]
 
