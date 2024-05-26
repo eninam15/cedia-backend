@@ -240,6 +240,7 @@ export class SectorRepository {
 
         'graficos.id',
         'graficos.titulo',
+        'graficos.ancho',
 
         'tipoGrafico.id',
         'tipoGrafico.descripcion',
