@@ -48,7 +48,6 @@ export class sector1611516017929 implements MigrationInterface {
         codigoSector: item.codigo_sector,
         nombre: item.nombre,
         nombreCorto: item.nombre_corto,
-        tipoSector: item.tipo_sector,
         colorPrimario: item.color_primario,
         colorSecundario: item.color_secundario,
         fechaInicio: item.fecha_inicio,

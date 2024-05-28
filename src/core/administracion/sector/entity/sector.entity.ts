@@ -51,14 +51,6 @@ export class Sector extends AuditoriaEntity {
   })
   nombreCorto?: string | null
 
-  @Column({
-    name: 'tipo_sector',
-    length: 200,
-    type: 'varchar',
-    nullable: true,
-    comment: 'tipo del sector ',
-  })
-  tipoSector?: string | null
 
   @Column({
     name: 'color_primario',
