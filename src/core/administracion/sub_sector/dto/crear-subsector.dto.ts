@@ -6,7 +6,7 @@ import {
   ValidateNested,
   IsString,
 } from '@/common/validation'
-import { IsNumber, IsOptional } from 'class-validator'
+import { IsNumber, IsOptional,Validate } from 'class-validator'
 
 import { Type } from 'class-transformer'
 
@@ -20,6 +20,12 @@ export class CrearSubSectorDto {
   @IsOptional()
   @IsString()
   nombreCorto?: string
+
+  @ApiProperty({ example: 'FSCFG' })
+  @IsNotEmpty()
+  @IsString()
+  codigoSubSector: string
+
 
   @ApiProperty({ example: 'edit' })
   @IsOptional()

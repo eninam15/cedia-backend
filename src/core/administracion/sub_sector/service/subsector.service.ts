@@ -50,6 +50,11 @@ export class SubSectorService extends BaseService {
   }
 
   async crear(subSectorDto: CrearSubSectorDto, usuarioAuditoria: string) {
+    const subsector=await this.subSectorRepositorio.buscarPorCodigoSubSector(subSectorDto.codigoSubSector)
+    if (subsector)
+      {
+        throw new NotFoundException(Messages.CODIGO_SUB_SECTOR_REPETIDO)
+      }
     return await this.subSectorRepositorio.crear(subSectorDto, usuarioAuditoria)
   }
 
@@ -58,6 +63,22 @@ export class SubSectorService extends BaseService {
     actualizarSubSectorDTO: ActualizarSubSectorDto,
     usuarioAuditoria: string
   ) {
+    const codigoSubSector=actualizarSubSectorDTO.codigoSubSector
+    if (codigoSubSector)
+      {
+        const subsector=await this.subSectorRepositorio.buscarPorCodigoSubSectorDiferenteId(
+                                                        codigoSubSector,
+                                                        idSubSector)
+          if (subsector)
+          {
+           throw new NotFoundException(Messages.CODIGO_SUB_SECTOR_REPETIDO)
+          }
+      }
+      else {
+        throw new NotFoundException(Messages.CODIGO_SUB_SECTOR_VACIO)
+      }
+    
+    
     return await this.subSectorRepositorio.actualizar(
       idSubSector,
       actualizarSubSectorDTO,

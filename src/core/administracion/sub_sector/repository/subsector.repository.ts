@@ -19,6 +19,7 @@ export class SubSectorRepository {
         'subsector.id',
         'subsector.nombre',
         'subsector.nombreCorto',
+        'subsector.codigoSubSector',
         'subsector.icono',
         'subsector.idSector',
         'subsector.idSector',
@@ -39,6 +40,7 @@ export class SubSectorRepository {
         'subsector.id',
         'subsector.nombre',
         'subsector.nombreCorto',
+        'subsector.codigoSubSector',
         'subsector.icono',
         'subsector.idSector',
         'subsector.idSector',
@@ -96,6 +98,23 @@ export class SubSectorRepository {
       .getOne()
   }
 
+  async buscarPorCodigoSubSector(codigoSubSector: string) {
+    return await this.dataSource
+      .getRepository(SubSector)
+      .createQueryBuilder('subsector')
+      .where({ codigoSubSector: codigoSubSector })
+      .getOne()
+  }
+
+  async buscarPorCodigoSubSectorDiferenteId(codigoSubSector: string,id:string) {
+    return await this.dataSource
+      .getRepository(SubSector)
+      .createQueryBuilder('subsector')
+      .where('subsector.codigoSubSector = :codigoSubSector', { codigoSubSector })
+      .andWhere('subsector.id != :id', { id })
+      .getOne()
+  }
+
   async listarPorIdSector(id: string) {
     return await this.dataSource
       .getRepository(SubSector)
@@ -107,6 +126,7 @@ export class SubSectorRepository {
         'subsector.id',
         'subsector.nombre',
         'subsector.nombreCorto',
+        'subsector.codigoSubSector',
         'subsector.icono',
         'subsector.idSector',
         'subsector.estado',
@@ -168,6 +188,7 @@ export class SubSectorRepository {
         'subsector.id',
         'subsector.nombre',
         'subsector.nombreCorto',
+        'subsector.codigoSubSector',
         'subsector.icono',
         'subsector.idSector',
         'subsector.idSector',
@@ -220,6 +241,7 @@ export class SubSectorRepository {
       new SubSector({
         nombre: subsectorDto?.nombre,
         nombreCorto: subsectorDto?.nombreCorto,
+        codigoSubSector:subsectorDto.codigoSubSector,
         icono: subsectorDto?.icono,
         idSector: subsectorDto?.idSector,
         esEliminado: false,
@@ -242,6 +264,7 @@ export class SubSectorRepository {
       estado: subsectorDto.estado || undefined,
       nombre: subsectorDto.nombre || undefined,
       nombreCorto: subsectorDto.nombreCorto || undefined,
+      codigoSubSector:subsectorDto.codigoSubSector,
       icono: subsectorDto.icono || undefined,
       idSector: subsectorDto.idSector || undefined,
       usuarioModificacion: usuarioAuditoria,
