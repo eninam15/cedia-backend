@@ -198,6 +198,7 @@ export class SectorRepository {
         'sector.id',
         'sector.codigoSector',
         'sector.nombre',
+        'sector.nombreCorto',
         'sector.tipoSector',
       ])
       .where({ estado: Status.ACTIVE })
@@ -265,7 +266,7 @@ export class SectorRepository {
     }
 
     if (tipoSector) {
-      queryBuilder = queryBuilder.andWhere('sector.tipoSector = :tipoSector', {
+      queryBuilder = queryBuilder.andWhere('sector.id = :tipoSector', {
         tipoSector,
       })
     } else {
@@ -274,7 +275,7 @@ export class SectorRepository {
       })
     }
     if (tipoSector2) {
-      queryBuilder = queryBuilder.andWhere('sector.tipoSector = :tipoSector2', {
+      queryBuilder = queryBuilder.andWhere('sector.id = :tipoSector2', {
         tipoSector2,
       })
     }
