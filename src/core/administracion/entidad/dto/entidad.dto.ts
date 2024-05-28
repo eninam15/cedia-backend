@@ -13,9 +13,9 @@ import { Type } from 'class-transformer'
 
 export class CrearEntidadDto {
   @ApiProperty({ example: '1011' })
-  @IsOptional()
+  @IsNotEmpty()
   @IsString()
-  codigoEntidad?: string
+  codigoEntidad: string
 
   @ApiProperty({ example: '1, o chuquisaca' })
   @IsOptional()

@@ -1,5 +1,5 @@
 import { ApiProperty } from '@nestjs/swagger'
-import { IsOptional } from 'class-validator'
+import { IsNotEmpty, IsOptional } from 'class-validator'
 
 export class ActualizarSectorDto {
   @ApiProperty()
@@ -7,7 +7,7 @@ export class ActualizarSectorDto {
   estado?: string | null
 
   @ApiProperty()
-  @IsOptional()
+  @IsNotEmpty()
   codigoSector?: string
 
   @ApiProperty()

@@ -34,6 +34,10 @@ export class EntidadService extends BaseService {
   }
 
   async crear(entidadDto: CrearEntidadDto, usuarioAuditoria: string) {
+    const entidad = await this.entidadRepositorio.buscarPorCodigoEntidad(entidadDto.codigoEntidad)
+    if (entidad){
+      throw new NotFoundException(Messages.CODIGO_ENTIDAD_REPETIDO)
+    }
     return await this.entidadRepositorio.crear(entidadDto, usuarioAuditoria)
   }
 
@@ -47,6 +51,17 @@ export class EntidadService extends BaseService {
     actualizarEntidadDTO: ActualizarEntidadDto,
     usuarioAuditoria: string
   ) {
+    const codigoEntidad=actualizarEntidadDTO.codigoEntidad
+    if (codigoEntidad){
+      const entidad=await this.entidadRepositorio.buscarPorCodigoEntidadDiferenteID(
+        codigoEntidad,
+        idEntidad)
+        if (entidad){
+          throw new NotFoundException(Messages.CODIGO_ENTIDAD_REPETIDO)
+        }
+    }else{
+      throw new NotFoundException(Messages.CODIGO_ENTIDAD_VACIO)
+    }
     return await this.entidadRepositorio.actualizar(
       idEntidad,
       actualizarEntidadDTO,

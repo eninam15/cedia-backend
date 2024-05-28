@@ -113,6 +113,22 @@ export class SectorRepository {
       .getOne()
   }
 
+  async buscarPorCodigoSector(codigoSector: string) {
+    return await this.dataSource
+      .getRepository(Sector)
+      .createQueryBuilder('sector')
+      .where({ codigoSector: codigoSector })
+      .getOne()
+  }
+  async buscarPorCodigoSectorDiferenteID(codigoSector: string,id:string) {
+    return await this.dataSource
+      .getRepository(Sector)
+      .createQueryBuilder('sector')
+      .where('sector.codigoSector = :codigoSector', { codigoSector })
+      .andWhere('sector.id != :id', { id })
+      .getOne()
+  }
+
   /*async crear(entidadDto: CrearEntidadDto, usuarioAuditoria: string) {
 
     const entidad = new Entidad()

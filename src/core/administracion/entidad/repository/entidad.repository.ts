@@ -128,6 +128,22 @@ export class EntidadRepository {
       .getOne()
   }
 
+  async buscarPorCodigoEntidad(codigoEntidad: string) {
+    return await this.dataSource
+      .getRepository(Entidad)
+      .createQueryBuilder('entidad')
+      .where({ codigoEntidad: codigoEntidad })
+      .getOne()
+  }
+  async buscarPorCodigoEntidadDiferenteID(codigoEntidad: string, id : string) {
+    return await this.dataSource
+      .getRepository(Entidad)
+      .createQueryBuilder('entidad')
+      .where('entidad.codigoEntidad = :codigoEntidad', { codigoEntidad })
+      .andWhere('entidad.id != :id', { id })
+      .getOne()
+  }
+
   /*async crear(entidadDto: CrearEntidadDto, usuarioAuditoria: string) {
 
     const entidad = new Entidad()
