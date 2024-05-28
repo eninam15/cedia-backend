@@ -11,6 +11,7 @@ export class subSector1611516017950 implements MigrationInterface {
         icono: '',
         id_sector: '1',
         tipo_dato_general: false,
+        codigo_subsector:'A1234'
       },
       {
         nombre: 'Recursos',
@@ -18,6 +19,7 @@ export class subSector1611516017950 implements MigrationInterface {
         icono: '',
         id_sector: '2',
         tipo_dato_general: false,
+        codigo_subsector:'B1234'
       },
       {
         nombre: 'Gastos',
@@ -25,6 +27,7 @@ export class subSector1611516017950 implements MigrationInterface {
         icono: '',
         id_sector: '2',
         tipo_dato_general: false,
+        codigo_subsector:'C1234'
       },
       {
         nombre: 'Saldos',
@@ -32,6 +35,7 @@ export class subSector1611516017950 implements MigrationInterface {
         icono: '',
         id_sector: '2',
         tipo_dato_general: false,
+        codigo_subsector:'D1234'
       },
       {
         nombre: 'Series Historicas',
@@ -39,6 +43,7 @@ export class subSector1611516017950 implements MigrationInterface {
         icono: '',
         id_sector: '2',
         tipo_dato_general: false,
+        codigo_subsector:'E1234'
       },
       {
         nombre: 'Datos Generales',
@@ -46,6 +51,7 @@ export class subSector1611516017950 implements MigrationInterface {
         icono: 'thunderstorm',
         id_sector: '2',
         tipo_dato_general: true,
+        codigo_subsector:'F1234'
       },
       {
         nombre: 'Composición del Gobierno',
@@ -53,6 +59,7 @@ export class subSector1611516017950 implements MigrationInterface {
         icono: 'escalator_warning',
         id_sector: '2',
         tipo_dato_general: true,
+        codigo_subsector:'G1234'
       },
 
       {
@@ -61,6 +68,7 @@ export class subSector1611516017950 implements MigrationInterface {
         icono: '',
         id_sector: '3',
         tipo_dato_general: false,
+        codigo_subsector:'H1234'
       },
     ]
 
@@ -71,6 +79,7 @@ export class subSector1611516017950 implements MigrationInterface {
         icono: item.icono,
         idSector: item.id_sector,
         tipoDatoGeneral: item.tipo_dato_general,
+        codigoSubSector:item.codigo_subsector,
         esEliminado: false,
         estado: 'ACTIVO',
         transaccion: 'SEEDS',

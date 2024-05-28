@@ -45,6 +45,15 @@ export class SubSector extends AuditoriaEntity {
   nombreCorto?: string | null
 
   @Column({
+    name: 'codigo_subsecto',
+    length: 5,
+    type: 'varchar',
+    unique:true,
+    comment: 'Codigo del subsector',
+  })
+  codigoSubSector: string
+
+  @Column({
     name: 'icono',
     length: 300,
     type: 'varchar',

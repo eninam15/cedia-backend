@@ -49,6 +49,8 @@ export enum Messages {
   INVALID_SECTOR = 'El sector no existe o no tiene un estado válido.',
   //Mensajes para SubSector
   INVALID_SUB_SECTOR = 'El sub sector no existe o no tiene un estado válido.',
+  CODIGO_SUB_SECTOR_REPETIDO = 'El código sub sector ya existe registrado, este debe se único',
+  CODIGO_SUB_SECTOR_VACIO = 'El código sub sector debe tener un valor',
   //Mensajes para Variables
   INVALID_VARIABLES = 'La variable no existe o no tiene un estado válido.',
    //Mensajes para Items
