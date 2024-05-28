@@ -28,6 +28,8 @@ export enum Messages {
   NO_PERMISSION_USER = 'El usuario no tiene roles asignados.',
   INVALID_USER = 'El usuario no existe o no tiene un estado válido.',
   INVALID_ENTIDAD = 'La entidad no existe o no tiene un estado válido.',
+  CODIGO_ENTIDAD_REPETIDO = 'El código entidad ya existe registrado, este debe se único.',
+  CODIGO_ENTIDAD_VACIO = 'El código entidad debe tener un valor',
   INVALID_CREDENTIALS = 'Credenciales incorrectas.',
   INACTIVE_USER = 'El usuario está inactivo.',
   PENDING_USER = 'El usuario está pendiente de activación. Revisa tu correo electrónico.',
@@ -47,6 +49,8 @@ export enum Messages {
 
   //Mensajes para tabla Sector
   INVALID_SECTOR = 'El sector no existe o no tiene un estado válido.',
+  CODIGO_SECTOR_REPETIDO = 'El código de ficha ya existe registrado, este debe se único',
+  CODIGO_SECTOR_VACIO = 'El código  de ficha debe tener un valor',
   //Mensajes para SubSector
   INVALID_SUB_SECTOR = 'El sub sector no existe o no tiene un estado válido.',
   CODIGO_SUB_SECTOR_REPETIDO = 'El código sub sector ya existe registrado, este debe se único',

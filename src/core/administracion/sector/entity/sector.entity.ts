@@ -26,9 +26,9 @@ export class Sector extends AuditoriaEntity {
 
   @Column({
     name: 'codigo_sector',
-    length: 200,
+    length: 5,
     type: 'varchar',
-    nullable: true,
+    unique: true,
     comment: 'Codigo del sector ',
   })
   codigoSector?: string | null

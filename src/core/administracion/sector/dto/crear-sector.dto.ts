@@ -13,9 +13,9 @@ import { Type } from 'class-transformer'
 
 export class CrearSectorDto {
   @ApiProperty({ example: '1011' })
-  @IsOptional()
+  @IsNotEmpty()
   @IsString()
-  codigoSector?: string
+  codigoSector: string
 
   @ApiProperty({ example: 'Fichas departamental' })
   @IsOptional()
