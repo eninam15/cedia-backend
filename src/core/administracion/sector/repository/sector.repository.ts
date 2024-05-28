@@ -21,15 +21,11 @@ export class SectorRepository {
     return await this.dataSource
       .getRepository(Sector)
       .createQueryBuilder('sector')
-      //.innerJoin('entidad.categoria', 'categoria')
-      //.innerJoin('entidad.nivelGobierno', 'nivelGobierno')
-      //.innerJoin('entidad.tipoEntidad', 'tipoEntidad')
       .select([
         'sector.id',
         'sector.codigoSector',
         'sector.nombre',
         'sector.nombreCorto',
-        'sector.tipoSector',
         'sector.colorPrimario',
         'sector.fechaInicio',
         'sector.fechaFin',
@@ -46,15 +42,11 @@ export class SectorRepository {
     const query = this.dataSource
       .getRepository(Sector)
       .createQueryBuilder('sector')
-      //.innerJoin('entidad.categoria', 'categoria')
-      //.innerJoin('entidad.nivelGobierno', 'nivelGobierno')
-      //   .innerJoin('entidad.tipoEntidad', 'tipoEntidad')
       .select([
         'sector.id',
         'sector.codigoSector',
         'sector.nombre',
         'sector.nombreCorto',
-        'sector.tipoSector',
         'sector.colorPrimario',
         'sector.fechaInicio',
         'sector.fechaFin',
@@ -158,7 +150,6 @@ export class SectorRepository {
         codigoSector: sectorDto?.codigoSector,
         nombre: sectorDto?.nombre,
         nombreCorto: sectorDto?.nombreCorto,
-        tipoSector: sectorDto?.tipoSector,
         colorPrimario: sectorDto?.colorPrimario,
         colorSecundario: sectorDto?.colorSecundario,
         esEliminado: false,
@@ -195,7 +186,6 @@ export class SectorRepository {
       codigoSector: sectorDto.codigoSector || undefined,
       nombre: sectorDto.nombre || undefined,
       nombreCorto: sectorDto.nombreCorto || undefined,
-      tipoSector: sectorDto.tipoSector || undefined,
       colorPrimario: sectorDto.colorPrimario,
       usuarioModificacion: usuarioAuditoria,
       fechaInicio: sectorDto.fechaInicio || undefined,
@@ -215,7 +205,7 @@ export class SectorRepository {
         'sector.codigoSector',
         'sector.nombre',
         'sector.nombreCorto',
-        'sector.tipoSector',
+       // 'sector.tipoSector',
       ])
       .where({ estado: Status.ACTIVE })
 

@@ -18,9 +18,6 @@ export class ActualizarSectorDto {
   @IsOptional()
   nombreCorto?: string | null
 
-  @ApiProperty()
-  @IsOptional()
-  tipoSector?: string | null
 
   @ApiProperty()
   @IsOptional()

@@ -27,10 +27,6 @@ export class CrearSectorDto {
   @IsString()
   nombreCorto?: string
 
-  @ApiProperty({ example: 'GENERAL,NORMAL' })
-  @IsOptional()
-  @IsString()
-  tipoSector?: string
 
   @ApiProperty({ example: '#1FCB97' })
   @IsOptional()
