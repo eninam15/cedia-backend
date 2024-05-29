@@ -24,6 +24,10 @@ export class ActualizarSubSectorDto {
 
   @ApiProperty()
   @IsOptional()
+  tipoDatoGeneral?: boolean | null
+
+  @ApiProperty()
+  @IsOptional()
   esEliminado?: boolean | null
   
   @ApiProperty()
