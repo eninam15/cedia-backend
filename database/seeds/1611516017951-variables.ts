@@ -127,6 +127,16 @@ export class variables1611516017951 implements MigrationInterface {
         id_subsector: '2',
         id_grafico: '5',
       },
+
+      {
+        nombre: 'Niñez',
+        nombre_corto: 'NI',
+
+        tipo_variable: 'ENTERO',
+        posicion: '10',
+        id_subsector: '5',
+        id_grafico: '5',
+      },
     ]
 
     const variable = items.map((item) => {

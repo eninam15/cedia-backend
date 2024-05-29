@@ -189,36 +189,10 @@ export class entidadVariables1611516017953 implements MigrationInterface {
       /* gasto sectorial */
       {
         dato_registro: {
-          año: '2022',
-          recurso: 'ADMINISTRACION GENERAL',
-          ejecucion: '48',
-        },
-        id_entidad: '100',
-        id_variable: '6',
-      },
-      {
-        dato_registro: {
-          año: '2022',
-          recurso: 'AGROPECUARIO',
-          ejecucion: '10',
-        },
-        id_entidad: '100',
-        id_variable: '6',
-      },
-      {
-        dato_registro: {
-          año: '2022',
-          recurso: 'CULTURA',
-          ejecucion: '5',
-        },
-        id_entidad: '100',
-        id_variable: '6',
-      },
-      {
-        dato_registro: {
-          año: '2022',
-          recurso: 'DEPORTES',
-          ejecucion: '3',
+          ADMINISTRACIONGENERAL: '48',
+          AGROPECUARIO: '10',
+          CULTURA: '5',
+          DEPORTES: '3',
         },
         id_entidad: '100',
         id_variable: '6',
@@ -227,36 +201,10 @@ export class entidadVariables1611516017953 implements MigrationInterface {
       /* Composicion 2022 */
       {
         dato_registro: {
-          año: '2022',
-          recurso: 'Coparticipación tributaria',
-          ejecucion: '25',
-        },
-        id_entidad: '100',
-        id_variable: '4',
-      },
-      {
-        dato_registro: {
-          año: '2022',
-          recurso: 'Patentes Forestales',
-          ejecucion: '10',
-        },
-        id_entidad: '100',
-        id_variable: '4',
-      },
-      {
-        dato_registro: {
-          año: '2022',
-          recurso: 'Alquileres, intereses y otras rentas de la propiedad',
-          ejecucion: '18',
-        },
-        id_entidad: '100',
-        id_variable: '4',
-      },
-      {
-        dato_registro: {
-          año: '2022',
-          recurso: 'Impuestos Municipales',
-          ejecucion: '35',
+          Coparticipacióntributaria: '25',
+          PatentesForestales: '10',
+          Alquileresintereses: '18',
+          ImpuestosMunicipales: '35',
         },
         id_entidad: '100',
         id_variable: '4',
@@ -349,36 +297,10 @@ export class entidadVariables1611516017953 implements MigrationInterface {
       /* ejecucion gasto total */
       {
         dato_registro: {
-          año: '2022',
-          recurso: 'ADMINISTRACION GENERAL',
-          ejecucion: '48',
-        },
-        id_entidad: '100',
-        id_variable: '5',
-      },
-      {
-        dato_registro: {
-          año: '2022',
-          recurso: 'AGROPECUARIO',
-          ejecucion: '10',
-        },
-        id_entidad: '100',
-        id_variable: '5',
-      },
-      {
-        dato_registro: {
-          año: '2022',
-          recurso: 'CULTURA',
-          ejecucion: '5',
-        },
-        id_entidad: '100',
-        id_variable: '5',
-      },
-      {
-        dato_registro: {
-          año: '2022',
-          recurso: 'DEPORTES',
-          ejecucion: '3',
+          ADMINISTRACIONGENERAL: '48',
+          AGROPECUARIO: '10',
+          CULTURA: '5',
+          DEPORTES: '3',
         },
         id_entidad: '100',
         id_variable: '5',
@@ -572,6 +494,15 @@ export class entidadVariables1611516017953 implements MigrationInterface {
         },
         id_entidad: '9',
         id_variable: '13',
+      },
+
+      {
+        dato_registro: {
+          mujer: '14944',
+          hombre: '15547',
+        },
+        id_entidad: '10',
+        id_variable: '14',
       },
     ]
 

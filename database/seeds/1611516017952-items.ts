@@ -6,7 +6,7 @@ export class items1611516017952 implements MigrationInterface {
   public async up(queryRunner: QueryRunner): Promise<void> {
     const item = [
       {
-        nombre: 'año',
+        nombre: 'Coparticipacióntributaria',
         color: '#2B3CE7',
         icono: 'calendar',
         posicion: '1',
@@ -14,7 +14,7 @@ export class items1611516017952 implements MigrationInterface {
         es_agrupador: false,
       },
       {
-        nombre: 'recurso',
+        nombre: 'PatentesForestales',
         color: '#2BE79A',
         icono: 'money',
         posicion: '2',
@@ -22,7 +22,7 @@ export class items1611516017952 implements MigrationInterface {
         es_agrupador: false,
       },
       {
-        nombre: 'ejecucion',
+        nombre: 'Alquileresintereses',
         color: '#E72B5B',
         icono: 'porcentaje',
         posicion: '3',
@@ -30,7 +30,15 @@ export class items1611516017952 implements MigrationInterface {
         es_agrupador: false,
       },
       {
-        nombre: 'año',
+        nombre: 'ImpuestosMunicipales',
+        color: '#E72B5B',
+        icono: 'porcentaje',
+        posicion: '3',
+        id_variable: '4',
+        es_agrupador: false,
+      },
+      {
+        nombre: 'ADMINISTRACIONGENERAL',
         color: '#2B3CE7',
         icono: 'calendar',
         posicion: '1',
@@ -38,7 +46,7 @@ export class items1611516017952 implements MigrationInterface {
         es_agrupador: false,
       },
       {
-        nombre: 'recurso',
+        nombre: 'AGROPECUARIO',
         color: '#2BE79A',
         icono: 'money',
         posicion: '2',
@@ -46,7 +54,15 @@ export class items1611516017952 implements MigrationInterface {
         es_agrupador: false,
       },
       {
-        nombre: 'ejecucion',
+        nombre: 'CULTURA',
+        color: '#E72B5B',
+        icono: 'porcentaje',
+        posicion: '3',
+        id_variable: '6',
+        es_agrupador: false,
+      },
+      {
+        nombre: 'DEPORTES',
         color: '#E72B5B',
         icono: 'porcentaje',
         posicion: '3',
@@ -102,7 +118,7 @@ export class items1611516017952 implements MigrationInterface {
         es_agrupador: false,
       },
       {
-        nombre: 'año',
+        nombre: 'ADMINISTRACIONGENERAL',
         color: '#2B3CE7',
         icono: 'calendar',
         posicion: '1',
@@ -110,7 +126,7 @@ export class items1611516017952 implements MigrationInterface {
         es_agrupador: false,
       },
       {
-        nombre: 'recurso',
+        nombre: 'AGROPECUARIO',
         color: '#2BE79A',
         icono: 'money',
         posicion: '2',
@@ -118,7 +134,15 @@ export class items1611516017952 implements MigrationInterface {
         es_agrupador: false,
       },
       {
-        nombre: 'ejecucion',
+        nombre: 'CULTURA',
+        color: '#E72B5B',
+        icono: 'porcentaje',
+        posicion: '3',
+        id_variable: '5',
+        es_agrupador: false,
+      },
+      {
+        nombre: 'DEPORTES',
         color: '#E72B5B',
         icono: 'porcentaje',
         posicion: '3',
@@ -235,6 +259,24 @@ export class items1611516017952 implements MigrationInterface {
         icono: 'arrow_right_alt',
         posicion: '6',
         id_variable: '13',
+        es_agrupador: false,
+      },
+
+      {
+        nombre: 'hombre',
+        color: '#0bc9b1',
+        icono: 'man_2',
+        posicion: '6',
+        id_variable: '14',
+        es_agrupador: false,
+      },
+
+      {
+        nombre: 'mujer',
+        color: '#09ad99',
+        icono: 'woman_2',
+        posicion: '6',
+        id_variable: '14',
         es_agrupador: false,
       },
     ]
