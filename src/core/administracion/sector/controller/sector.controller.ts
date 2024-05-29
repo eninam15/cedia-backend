@@ -219,4 +219,16 @@ export class SectorController extends BaseController {
     )
     return this.successList(result)
   }
+
+  /* reporte general por ficha */
+  @ApiOperation({
+    summary: 'API para obtener datos de una ficha',
+  })
+  @ApiParam({ name: 'id', description: 'id de ficha' })
+  @Get('/reporte/:id')
+  async reporteGeneralel(@Param() params: ParamIdDto) {
+    const { id: idFicha } = params
+    const result = await this.sectorService.reporteGeneralel(idFicha)
+    return this.successList(result)
+  }
 }

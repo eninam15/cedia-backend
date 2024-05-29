@@ -333,4 +333,50 @@ export class SectorRepository {
 
     return await queryBuilder.getMany()
   }
+
+  /* reporte general */
+  async reporteGeneralel(idFicha: string) {
+    let queryBuilder = this.dataSource
+      .getRepository(SubSector)
+      .createQueryBuilder('subSector')
+      .innerJoin('subSector.sector', 'sector')
+      .innerJoin('subSector.variables', 'variables')
+      .innerJoin('variables.items', 'items')
+      .innerJoin('variables.graficos', 'graficos')
+      .innerJoin('graficos.tipoGrafico', 'tipoGrafico')
+      .innerJoin('variables.entidadVariables', 'entidadVariables')
+      .innerJoin('entidadVariables.entidad', 'entidad')
+      .select([
+        'subSector.id',
+        'subSector.nombre',
+        'subSector.icono',
+        'subSector.tipoDatoGeneral',
+
+        'variables.id',
+        'variables.nombre',
+        'variables.nombreCorto',
+        'variables.posicion',
+
+        'items.id',
+        'items.nombre',
+        'items.color',
+        'items.icono',
+        'items.esAgrupador',
+
+        'graficos.id',
+        'graficos.titulo',
+        'graficos.ancho',
+
+        'tipoGrafico.id',
+        'tipoGrafico.descripcion',
+
+        'entidadVariables.id',
+        'entidadVariables.datoRegistro',
+
+        'entidad.id',
+        'entidad.nombre',
+      ])
+      .where('sector.id = :idFicha', { idFicha })
+    return await queryBuilder.getMany()
+  }
 }
