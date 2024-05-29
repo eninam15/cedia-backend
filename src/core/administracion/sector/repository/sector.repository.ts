@@ -112,7 +112,7 @@ export class SectorRepository {
       .where({ codigoSector: codigoSector })
       .getOne()
   }
-  async buscarPorCodigoSectorDiferenteID(codigoSector: string,id:string) {
+  async buscarPorCodigoSectorDiferenteID(codigoSector: string, id: string) {
     return await this.dataSource
       .getRepository(Sector)
       .createQueryBuilder('sector')
@@ -205,7 +205,7 @@ export class SectorRepository {
         'sector.codigoSector',
         'sector.nombre',
         'sector.nombreCorto',
-       // 'sector.tipoSector',
+        // 'sector.tipoSector',
       ])
       .where({ estado: Status.ACTIVE })
 
@@ -275,11 +275,12 @@ export class SectorRepository {
       queryBuilder = queryBuilder.andWhere('sector.id = :tipoSector', {
         tipoSector,
       })
-    } else {
-      queryBuilder = queryBuilder.andWhere('sector.tipoSector != :tipoSector', {
-        tipoSector: TipoSector.GENERAL,
-      })
     }
+    //else {
+    //   queryBuilder = queryBuilder.andWhere('sector.tipoSector != :tipoSector', {
+    //     tipoSector: TipoSector.GENERAL,
+    //   })
+    // }
     if (tipoSector2) {
       queryBuilder = queryBuilder.andWhere('sector.id = :tipoSector2', {
         tipoSector2,

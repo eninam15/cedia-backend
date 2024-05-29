@@ -365,36 +365,10 @@ export class entidadVariables1611516017953 implements MigrationInterface {
       /* comparativa */
       {
         dato_registro: {
-          año: '2022',
-          recurso: 'Enero',
-          ejecucion: '150',
-        },
-        id_entidad: '8',
-        id_variable: '12',
-      },
-      {
-        dato_registro: {
-          año: '2022',
-          recurso: 'Febrero',
-          ejecucion: '286',
-        },
-        id_entidad: '8',
-        id_variable: '12',
-      },
-      {
-        dato_registro: {
-          año: '2022',
-          recurso: 'Marzo',
-          ejecucion: '368',
-        },
-        id_entidad: '8',
-        id_variable: '12',
-      },
-      {
-        dato_registro: {
-          año: '2022',
-          recurso: 'Abril',
-          ejecucion: '125',
+          Enero: '150',
+          Febrero: '286',
+          Marzo: '386',
+          Abril: '125',
         },
         id_entidad: '8',
         id_variable: '12',
@@ -402,36 +376,10 @@ export class entidadVariables1611516017953 implements MigrationInterface {
 
       {
         dato_registro: {
-          año: '2022',
-          recurso: 'Enero',
-          ejecucion: '259',
-        },
-        id_entidad: '6',
-        id_variable: '12',
-      },
-      {
-        dato_registro: {
-          año: '2022',
-          recurso: 'Febrero',
-          ejecucion: '156',
-        },
-        id_entidad: '6',
-        id_variable: '12',
-      },
-      {
-        dato_registro: {
-          año: '2022',
-          recurso: 'Marzo',
-          ejecucion: '685',
-        },
-        id_entidad: '6',
-        id_variable: '12',
-      },
-      {
-        dato_registro: {
-          año: '2022',
-          recurso: 'Abril',
-          ejecucion: '112',
+          Enero: '156',
+          Febrero: '305',
+          Marzo: '125',
+          Abril: '689',
         },
         id_entidad: '6',
         id_variable: '12',
