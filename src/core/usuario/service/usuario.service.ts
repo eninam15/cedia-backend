@@ -81,11 +81,11 @@ export class UsuarioService extends BaseService {
 
     // Constrastación SEGIP
     const { persona, roles } = usuarioDto
-    const contrastaSegip = await this.segipServices.contrastar(persona)
+    // const contrastaSegip = await this.segipServices.contrastar(persona)
 
-    if (!contrastaSegip?.finalizado) {
-      throw new PreconditionFailedException(contrastaSegip?.mensaje)
-    }
+    // if (!contrastaSegip?.finalizado) {
+    //   throw new PreconditionFailedException(contrastaSegip?.mensaje)
+    // }
 
     const contrasena = TextService.generateShortRandomText()
     const datosCorreo = {
@@ -811,10 +811,10 @@ export class UsuarioService extends BaseService {
       if (persona) {
         //contrastación SEGIP
 
-        const contrastaSegip = await this.segipServices.contrastar(persona)
-        if (!contrastaSegip?.finalizado) {
-          throw new PreconditionFailedException(contrastaSegip?.mensaje)
-        }
+        // const contrastaSegip = await this.segipServices.contrastar(persona)
+        // if (!contrastaSegip?.finalizado) {
+        //   throw new PreconditionFailedException(contrastaSegip?.mensaje)
+        // }
 
         const personaResult = await this.personaRepositorio.buscarPersonaId(
           usuario.idPersona,
