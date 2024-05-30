@@ -80,21 +80,21 @@ export class subSector1611516017950 implements MigrationInterface {
       },
     ]
 
-    const subSector = items.map((item) => {
-      return new SubSector({
-        nombre: item.nombre,
-        nombreCorto: item.nombre_corto,
-        icono: item.icono,
-        idSector: item.id_sector,
-        tipoDatoGeneral: item.tipo_dato_general,
-        codigoSubSector: item.codigo_subsector,
-        esEliminado: false,
-        estado: 'ACTIVO',
-        transaccion: 'SEEDS',
-        usuarioCreacion: USUARIO_SISTEMA,
-      })
-    })
-    await queryRunner.manager.save(subSector)
+    // const subSector = items.map((item) => {
+    //   return new SubSector({
+    //     nombre: item.nombre,
+    //     nombreCorto: item.nombre_corto,
+    //     icono: item.icono,
+    //     idSector: item.id_sector,
+    //     tipoDatoGeneral: item.tipo_dato_general,
+    //     codigoSubSector: item.codigo_subsector,
+    //     esEliminado: false,
+    //     estado: 'ACTIVO',
+    //     transaccion: 'SEEDS',
+    //     usuarioCreacion: USUARIO_SISTEMA,
+    //   })
+    // })
+    // await queryRunner.manager.save(subSector)
   }
 
   /* eslint-disable */

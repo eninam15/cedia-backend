@@ -139,20 +139,20 @@ export class variables1611516017951 implements MigrationInterface {
       },
     ]
 
-    const variable = items.map((item) => {
-      return new Variables({
-        nombre: item.nombre,
-        nombreCorto: item.nombre_corto,
-        esEliminado: false,
-        posicion: item.posicion,
-        idSubsector: item.id_subsector,
-        idGrafico: item.id_grafico,
-        estado: 'ACTIVO',
-        transaccion: 'SEEDS',
-        usuarioCreacion: USUARIO_SISTEMA,
-      })
-    })
-    await queryRunner.manager.save(variable)
+    // const variable = items.map((item) => {
+    //   return new Variables({
+    //     nombre: item.nombre,
+    //     nombreCorto: item.nombre_corto,
+    //     esEliminado: false,
+    //     posicion: item.posicion,
+    //     idSubsector: item.id_subsector,
+    //     idGrafico: item.id_grafico,
+    //     estado: 'ACTIVO',
+    //     transaccion: 'SEEDS',
+    //     usuarioCreacion: USUARIO_SISTEMA,
+    //   })
+    // })
+    // await queryRunner.manager.save(variable)
   }
 
   /* eslint-disable */
