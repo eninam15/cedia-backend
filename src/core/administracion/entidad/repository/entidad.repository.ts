@@ -236,6 +236,32 @@ export class EntidadRepository {
       .getMany()
   }
 
+  async listarTodosCodigoEntidad() {
+    return await this.dataSource
+      .getRepository(Entidad)
+      .createQueryBuilder('entidad')
+      .select([
+        'entidad.id',
+        'entidad.codigoEntidad'
+      ])
+      .where({ estado: Status.ACTIVE })
+      .andWhere('entidad.esEliminado = :esEliminado', { esEliminado: false })
+      .getMany()
+  }
+
+  async listarCodigoEntidadDeArray(arrayEntidad: string[]) {
+    return await this.dataSource
+      .getRepository(Entidad)
+      .createQueryBuilder('entidad')
+      .select(['entidad.id', 
+               'entidad.codigoEntidad',
+               'entidad.nombre'])
+      .where({ estado: Status.ACTIVE })
+      .andWhere('entidad.esEliminado = :esEliminado', { esEliminado: false })
+      .andWhere('entidad.codigoEntidad IN (:...arrayEntidad)', { arrayEntidad })
+      .getMany();
+  }
+
   async listarEntidadNivelGobierno(nivelGobierno: string) {
     return await this.dataSource
       .getRepository(Entidad)
