@@ -265,21 +265,21 @@ export class items1611516017952 implements MigrationInterface {
       },
     ]
 
-    const it = item.map((item) => {
-      return new Items({
-        nombre: item.nombre,
-        color: item.color,
-        icono: item.icono,
-        posicion: item.posicion,
-        esEliminado: false,
-        esAgrupador: item.es_agrupador,
-        idVariable: item.id_variable,
-        estado: 'ACTIVO',
-        transaccion: 'SEEDS',
-        usuarioCreacion: USUARIO_SISTEMA,
-      })
-    })
-    await queryRunner.manager.save(it)
+    // const it = item.map((item) => {
+    //   return new Items({
+    //     nombre: item.nombre,
+    //     color: item.color,
+    //     icono: item.icono,
+    //     posicion: item.posicion,
+    //     esEliminado: false,
+    //     esAgrupador: item.es_agrupador,
+    //     idVariable: item.id_variable,
+    //     estado: 'ACTIVO',
+    //     transaccion: 'SEEDS',
+    //     usuarioCreacion: USUARIO_SISTEMA,
+    //   })
+    // })
+    // await queryRunner.manager.save(it)
   }
 
   /* eslint-disable */
