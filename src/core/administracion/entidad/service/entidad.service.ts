@@ -129,6 +129,14 @@ export class EntidadService extends BaseService {
     return await this.entidadRepositorio.listarEntidadesMapa()
   }
 
+  async listarTodosCodigoEntidad() {
+    return await this.entidadRepositorio.listarTodosCodigoEntidad()
+  }
+
+  async listarCodigoEntidadDeArray(arrayEntidad: string[]) {
+    return await this.entidadRepositorio.listarCodigoEntidadDeArray(arrayEntidad)
+  }
+
   async listarEntidadNivelGobierno(nivelGobierno: string) {
     return await this.entidadRepositorio.listarEntidadNivelGobierno(
       nivelGobierno

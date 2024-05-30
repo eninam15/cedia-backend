@@ -177,6 +177,25 @@ export class EntidadController extends BaseController {
     return this.successList(result)
   }
 
+  @ApiOperation({
+    summary: 'API para obtener el listado de codigos de entidades',
+  })
+  @Get('codigos-entidad')
+  async listarTodosCodigoEntidad() {
+    const result = await this.entidadService.listarTodosCodigoEntidad()
+    return this.successList(result)
+  }
+
+  @ApiOperation({
+    summary: 'API para obtener el listado de entidades de un array',
+  })
+  @Get('conjunto-entidades/:arrayEntidades')
+  async listarCodigoEntidadDeArray(@Param('arrayEntidades') arrayEntidades: string) {
+    const arrayEntidadesArray = arrayEntidades.split(',').map(String);
+    const result = await this.entidadService.listarCodigoEntidadDeArray(arrayEntidadesArray)
+    return this.successList(result)
+  }
+
   @ApiOperation({ summary: 'API para obtener entidades de tipo de gobierno' })
   @Get('/:nivelGobierno')
   async listarEntidadNivelGobierno(
