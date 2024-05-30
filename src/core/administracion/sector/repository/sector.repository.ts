@@ -329,7 +329,7 @@ export class SectorRepository {
       ])
 
       .where('nivelGobierno.nombreCorto = :tipoGobierno', { tipoGobierno })
-      .andWhere('sector.tipoSector = :tipoSector', { tipoSector })
+      .andWhere('sector.id = :tipoSector', { tipoSector })
 
     return await queryBuilder.getMany()
   }
