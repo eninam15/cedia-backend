@@ -43,22 +43,22 @@ export class sector1611516017929 implements MigrationInterface {
       },
     ]
 
-    const sector = items.map((item) => {
-      return new Sector({
-        codigoSector: item.codigo_sector,
-        nombre: item.nombre,
-        nombreCorto: item.nombre_corto,
-        colorPrimario: item.color_primario,
-        colorSecundario: item.color_secundario,
-        fechaInicio: item.fecha_inicio,
-        fechaFin: item.fecha_fin,
-        esEliminado: false,
-        estado: 'ACTIVO',
-        transaccion: 'SEEDS',
-        usuarioCreacion: USUARIO_SISTEMA,
-      })
-    })
-    await queryRunner.manager.save(sector)
+    // const sector = items.map((item) => {
+    //   return new Sector({
+    //     codigoSector: item.codigo_sector,
+    //     nombre: item.nombre,
+    //     nombreCorto: item.nombre_corto,
+    //     colorPrimario: item.color_primario,
+    //     colorSecundario: item.color_secundario,
+    //     fechaInicio: item.fecha_inicio,
+    //     fechaFin: item.fecha_fin,
+    //     esEliminado: false,
+    //     estado: 'ACTIVO',
+    //     transaccion: 'SEEDS',
+    //     usuarioCreacion: USUARIO_SISTEMA,
+    //   })
+    // })
+    // await queryRunner.manager.save(sector)
   }
 
   /* eslint-disable */
