@@ -29,6 +29,10 @@ export class EntidadService extends BaseService {
     return await this.entidadRepositorio.listarTodos(paginacionQueryDto)
   }
 
+  async listarTodosDescendente(paginacionQueryDto: PaginacionQueryDto) {
+    return await this.entidadRepositorio.listarTodosDescendente(paginacionQueryDto)
+  }
+
   async listarDepartamentos() {
     return await this.entidadRepositorio.listarDepartamentos()
   }
