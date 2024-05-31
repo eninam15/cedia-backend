@@ -54,6 +54,17 @@ export class EntidadController extends BaseController {
     return this.successListRows(result)
   }
 
+
+  @ApiOperation({
+    summary: 'API para obtener el listado de todas las entidades en orden descendente',
+  })
+  @ApiBearerAuth()
+  @Get('todos-descendente')
+  async listarTodosDescendente(@Query() paginacionQueryDto: PaginacionQueryDto) {
+    const result = await this.entidadService.listarTodosDescendente(paginacionQueryDto)
+    return this.successListRows(result)
+  }
+
   @ApiOperation({
     summary: 'API para obtener el listado de entidades que son departamento',
   })
@@ -67,16 +78,13 @@ export class EntidadController extends BaseController {
   @ApiBearerAuth()
   @Get('cantidad')
   async obtenerCantidadEntidadActivas() {
-    console.log('Llegoggg')
     const count = await this.entidadService.obtenerCantidadEntidadActivas()
-    console.log(count)
     return {count}
   }
   
   @ApiOperation({ summary: 'API para obtener un registro de entidad por codigoEntidad' })
     @Get('codigoentidad/:codigoEntidad')
     async obtnerEntidadPorCodigoEntidad(@Param('codigoEntidad') codigoEntidad: string) {
-      console.log(codigoEntidad)
       const registro = await this.entidadService.obtnerEntidadPorCodigoEntidad(codigoEntidad)
       return registro
     }
