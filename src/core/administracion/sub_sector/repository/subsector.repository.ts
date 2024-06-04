@@ -1,7 +1,7 @@
 import { Brackets, DataSource, EntityManager } from 'typeorm'
 import { Status } from '@/common/constants'
 import { Injectable } from '@nestjs/common'
-import { SubSector } from '../entity/sub_sector.entity'
+import { SubSector,VistasVisualizadas } from '../entity/sub_sector.entity'
 import { CrearSubSectorDto } from '../dto/crear-subsector.dto'
 import { ActualizarSubSectorDto } from '../dto/actualizar-subsector.dto'
 import { PaginacionQueryDto } from '@/common/dto/paginacion-query.dto'
@@ -22,6 +22,7 @@ export class SubSectorRepository {
         'subsector.codigoSubSector',
         'subsector.icono',
         'subsector.tipoDatoGeneral',
+        'subsector.vistasVisualizadas',
         'subsector.idSector',
         'subsector.idSector',
         'subsector.estado',
@@ -43,7 +44,7 @@ export class SubSectorRepository {
         'subsector.nombreCorto',
         'subsector.codigoSubSector',
         'subsector.icono',
-        'subsector.tipoDatoGeneral',
+        'subsector.vistasVisualizadas',
         'subsector.idSector',
         'subsector.idSector',
         'subsector.estado',
@@ -130,7 +131,7 @@ export class SubSectorRepository {
         'subsector.nombreCorto',
         'subsector.codigoSubSector',
         'subsector.icono',
-        'subsector.tipoDatoGeneral',
+        'subsector.vistasVisualizadas',
         'subsector.idSector',
         'subsector.estado',
         'sector',
@@ -154,7 +155,7 @@ export class SubSectorRepository {
         'subsector.nombre',
         'subsector.nombreCorto',
         'subsector.icono',
-        'subsector.tipoDatoGeneral',
+        'subsector.vistasVisualizadas',
         'subsector.idSector',
         'subsector.estado',
         'sector',
@@ -175,7 +176,7 @@ export class SubSectorRepository {
         'subsector.nombre',
         'subsector.nombreCorto',
         'subsector.icono',
-        'subsector.tipoDatoGeneral',
+        'subsector.vistasVisualizadas',
         'subsector.idSector',
         'subsector.estado',
       ])
@@ -195,7 +196,7 @@ export class SubSectorRepository {
         'subsector.nombreCorto',
         'subsector.codigoSubSector',
         'subsector.icono',
-        'subsector.tipoDatoGeneral',
+        'subsector.vistasVisualizadas',
         'subsector.idSector',
         'subsector.idSector',
         'subsector.estado',
@@ -240,6 +241,14 @@ export class SubSectorRepository {
     usuarioAuditoria: string,
     transaction?: EntityManager
   ) {
+    const vistasVisualizadas: VistasVisualizadas = {
+      general: subsectorDto.vistasVisualizadas.general,
+      sectorial: subsectorDto.vistasVisualizadas.sectorial,
+      comparativa: subsectorDto.vistasVisualizadas.comparativa,
+      cruce_variable: subsectorDto.vistasVisualizadas.cruce_variable,
+      georreferenciacion: subsectorDto.vistasVisualizadas.georreferenciacion,
+    }
+
     return await (
       transaction?.getRepository(SubSector) ??
       this.dataSource.getRepository(SubSector)
@@ -249,7 +258,8 @@ export class SubSectorRepository {
         nombreCorto: subsectorDto?.nombreCorto,
         codigoSubSector:subsectorDto.codigoSubSector,
         icono: subsectorDto?.icono,
-        tipoDatoGeneral:subsectorDto.tipoDatoGeneral,
+        //tipoDatoGeneral:subsectorDto.tipoDatoGeneral,
+        vistasVisualizadas:vistasVisualizadas,
         idSector: subsectorDto?.idSector,
         esEliminado: false,
         usuarioCreacion: usuarioAuditoria,
@@ -273,7 +283,8 @@ export class SubSectorRepository {
       nombreCorto: subsectorDto.nombreCorto || undefined,
       codigoSubSector:subsectorDto.codigoSubSector,
       icono: subsectorDto.icono || undefined,
-      tipoDatoGeneral:subsectorDto.tipoDatoGeneral,
+      //tipoDatoGeneral:subsectorDto.tipoDatoGeneral,
+      vistasVisualizadas:subsectorDto.vistasVisualizadas,
       idSector: subsectorDto.idSector || undefined,
       usuarioModificacion: usuarioAuditoria,
       esEliminado: subsectorDto.esEliminado || undefined,

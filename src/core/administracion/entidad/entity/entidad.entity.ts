@@ -84,19 +84,19 @@ export class Entidad extends AuditoriaEntity {
   @Column({
     name: 'id_categoria',
     type: 'bigint',
-    nullable: false,
-    comment: 'clave foránea que referencia la tabla de categoria',
+    nullable: true,
+    comment: 'clave  que referencia la tabla de categoria',
   })
-  idCategoria: string
+  idCategoria: string | null
 
   @ManyToOne(() => Categoria_Entidad, (categoria) => categoria.entidades, {
-    nullable: false,
+    nullable: true,
   })
-  @JoinColumn({
-    name: 'id_categoria',
-    referencedColumnName: 'id',
-  })
-  categoria: Categoria_Entidad
+   @JoinColumn({
+     name: 'id_categoria',
+     referencedColumnName: 'id',
+   })
+  categoria: Categoria_Entidad | null
   /*----------------Union con Nivel de gobierno------------------ */
   @Column({
     name: 'id_nivelgobierno',
