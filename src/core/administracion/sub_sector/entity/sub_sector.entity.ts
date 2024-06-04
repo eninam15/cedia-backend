@@ -18,12 +18,11 @@ import { Variables } from '../../variables/entity/variables.entity'
 dotenv.config()
 
 export type VistasVisualizadas = {
-  general?: boolean
-  sectorial?: boolean
-  comparativa?: boolean
-  cruce_variable?:boolean
-  georreferenciacion?:boolean
-  reporte?:boolean
+  datosGenerales?: boolean
+  datosSectoriales?: boolean
+  comparativaGGAA?: boolean
+  cruceDeVariables?:boolean
+  georeferenciaDeVariables?:boolean
 }
 @Check(UtilService.buildStatusCheck(SubSectorEstado))
 @Entity({ name: 'sub_sector', schema: process.env.DB_SCHEMA_ADMINISTRACION })
@@ -71,13 +70,6 @@ export class SubSector extends AuditoriaEntity {
   })
   icono?: string | null
 
-  // @Column({
-  //   name: 'tipo_dato_general',
-  //   type: 'boolean',
-  //   nullable: true,
-  //   comment: 'true identificador para pertenecer a Datos Generales',
-  // })
-  // tipoDatoGeneral?: boolean | null
   @Column({
     type: 'jsonb',
     comment: 'Propiedades que definen donde sera visualizado el sub sector',

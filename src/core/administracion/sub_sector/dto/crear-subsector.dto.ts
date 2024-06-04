@@ -14,32 +14,28 @@ export class VistasVisualizadasDto {
   @ApiProperty({ example: 'false' })
   @IsOptional()
   @IsBoolean()
-  general?: boolean
+  datosGenerales?: boolean
 
   @ApiProperty({ example: 'false' })
   @IsOptional()
   @IsBoolean()
-  sectorial?: boolean
+  datosSectoriales?: boolean
 
   @ApiProperty({ example: 'false' })
   @IsOptional()
   @IsBoolean()
-  comparativa?: boolean
+  comparativaGGAA?: boolean
 
   @ApiProperty({ example: 'false' })
   @IsOptional()
   @IsBoolean()
-  cruce_variable?: boolean
+  cruceDeVariables?: boolean
 
   @ApiProperty({ example: 'false' })
   @IsOptional()
   @IsBoolean()
-  georreferenciacion?: boolean
+  georeferenciaDeVariables?: boolean
 
-  @ApiProperty({ example: 'false' })
-  @IsOptional()
-  @IsBoolean()
-  reporte?: boolean
 }
 export class CrearSubSectorDto {
   @ApiProperty({ example: 'Sub sector fiscal' })

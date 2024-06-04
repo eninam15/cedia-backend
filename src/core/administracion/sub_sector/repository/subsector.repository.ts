@@ -242,12 +242,11 @@ export class SubSectorRepository {
     transaction?: EntityManager
   ) {
     const vistasVisualizadas: VistasVisualizadas = {
-      general: subsectorDto.vistasVisualizadas.general,
-      sectorial: subsectorDto.vistasVisualizadas.sectorial,
-      comparativa: subsectorDto.vistasVisualizadas.comparativa,
-      cruce_variable: subsectorDto.vistasVisualizadas.cruce_variable,
-      georreferenciacion: subsectorDto.vistasVisualizadas.georreferenciacion,
-      reporte:subsectorDto.vistasVisualizadas.reporte,
+      datosGenerales: subsectorDto.vistasVisualizadas.datosGenerales,
+      datosSectoriales: subsectorDto.vistasVisualizadas.datosSectoriales,
+      comparativaGGAA: subsectorDto.vistasVisualizadas.comparativaGGAA,
+      cruceDeVariables: subsectorDto.vistasVisualizadas.cruceDeVariables,
+      georeferenciaDeVariables: subsectorDto.vistasVisualizadas.georeferenciaDeVariables,
     }
 
     return await (
