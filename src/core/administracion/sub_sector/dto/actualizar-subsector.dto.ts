@@ -28,10 +28,6 @@ export class ActualizarSubSectorDto {
   @IsOptional()
   icono?: string | null
 
-  // @ApiProperty()
-  // @IsOptional()
-  // tipoDatoGeneral?: boolean | null
-
   @ApiProperty()
   @ValidateNested()
   @Type(() => VistasVisualizadasDto)
