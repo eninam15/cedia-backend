@@ -35,6 +35,11 @@ export class VistasVisualizadasDto {
   @IsOptional()
   @IsBoolean()
   georreferenciacion?: boolean
+
+  @ApiProperty({ example: 'false' })
+  @IsOptional()
+  @IsBoolean()
+  reporte?: boolean
 }
 export class CrearSubSectorDto {
   @ApiProperty({ example: 'Sub sector fiscal' })
@@ -58,10 +63,6 @@ export class CrearSubSectorDto {
   @IsString()
   icono?: string
 
-  // @ApiProperty({ example: 'true' })
-  // @IsOptional()
-  // @IsBoolean()
-  // tipoDatoGeneral?: boolean
 
   @ApiProperty()
   @ValidateNested()

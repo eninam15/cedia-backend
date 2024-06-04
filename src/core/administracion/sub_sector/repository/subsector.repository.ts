@@ -247,6 +247,7 @@ export class SubSectorRepository {
       comparativa: subsectorDto.vistasVisualizadas.comparativa,
       cruce_variable: subsectorDto.vistasVisualizadas.cruce_variable,
       georreferenciacion: subsectorDto.vistasVisualizadas.georreferenciacion,
+      reporte:subsectorDto.vistasVisualizadas.reporte,
     }
 
     return await (

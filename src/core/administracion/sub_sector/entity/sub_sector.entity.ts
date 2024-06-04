@@ -23,6 +23,7 @@ export type VistasVisualizadas = {
   comparativa?: boolean
   cruce_variable?:boolean
   georreferenciacion?:boolean
+  reporte?:boolean
 }
 @Check(UtilService.buildStatusCheck(SubSectorEstado))
 @Entity({ name: 'sub_sector', schema: process.env.DB_SCHEMA_ADMINISTRACION })
@@ -79,7 +80,7 @@ export class SubSector extends AuditoriaEntity {
   // tipoDatoGeneral?: boolean | null
   @Column({
     type: 'jsonb',
-    comment: 'Propiedades que definen donde sera visualizado el sector',
+    comment: 'Propiedades que definen donde sera visualizado el sub sector',
   })
   vistasVisualizadas: VistasVisualizadas
 
