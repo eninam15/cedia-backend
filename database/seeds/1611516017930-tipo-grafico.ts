@@ -6,22 +6,22 @@ export class tipoGrafico1611516017930 implements MigrationInterface {
   public async up(queryRunner: QueryRunner): Promise<void> {
     const items = [
       {
-        descripcion: 'bar',
+        descripcion: 'Barra',
       },
       {
-        descripcion: 'bar_horizontal',
+        descripcion: 'Barra_Horizontal',
       },
       {
-        descripcion: 'line',
+        descripcion: 'Línea',
       },
       {
-        descripcion: 'pie',
+        descripcion: 'Tarta',
       },
       {
-        descripcion: 'bar_vertical',
+        descripcion: 'Barra_Vertical',
       },
       {
-        descripcion: 'scatter',
+        descripcion: 'Dispersión',
       },
     ]
 

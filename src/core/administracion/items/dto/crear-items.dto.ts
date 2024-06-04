@@ -17,6 +17,11 @@ export class CrearItemDto {
   @IsString()
   nombre?: string
 
+  @ApiProperty({ example: 'GADM' })
+  @IsOptional()
+  @IsString()
+  nombreCorto?: string
+
   @ApiProperty({ example: 'color de la variable #E72B5B' })
   @IsOptional()
   @IsString()

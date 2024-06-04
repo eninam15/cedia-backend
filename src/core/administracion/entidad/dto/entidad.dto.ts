@@ -45,7 +45,7 @@ export class CrearEntidadDto {
   @ApiProperty({ example: 'id de la tabla categoria' })
   @IsOptional()
   @IsString()
-  idCategoria?: string
+  idCategoria?: string | null
 
   @ApiProperty({ example: 'id de la tabla nivel_gobierno' })
   @IsOptional()

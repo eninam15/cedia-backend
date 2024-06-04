@@ -1,5 +1,11 @@
 import { ApiProperty } from '@nestjs/swagger'
 import { IsNotEmpty, IsOptional } from 'class-validator'
+import { VistasVisualizadasDto } from './crear-subsector.dto'
+import { Type } from 'class-transformer'
+import {
+  ValidateNested,
+  IsString,
+} from '@/common/validation'
 
 export class ActualizarSubSectorDto {
   @ApiProperty()
@@ -22,9 +28,14 @@ export class ActualizarSubSectorDto {
   @IsOptional()
   icono?: string | null
 
+  // @ApiProperty()
+  // @IsOptional()
+  // tipoDatoGeneral?: boolean | null
+
   @ApiProperty()
-  @IsOptional()
-  tipoDatoGeneral?: boolean | null
+  @ValidateNested()
+  @Type(() => VistasVisualizadasDto)
+  vistasVisualizadas?: VistasVisualizadasDto
 
   @ApiProperty()
   @IsOptional()

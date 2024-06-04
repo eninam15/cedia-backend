@@ -13,6 +13,10 @@ export class ActualizarItemDto {
 
   @ApiProperty()
   @IsOptional()
+  nombreCorto?: string | null
+
+  @ApiProperty()
+  @IsOptional()
   color?: string | null
 
   @ApiProperty()

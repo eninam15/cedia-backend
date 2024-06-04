@@ -19,6 +19,7 @@ export class ItemsRepository {
       .select([
         'items.id',
         'items.nombre',
+        'items.nombreCorto',
         'items.color',
         'items.icono',
         'items.posicion',
@@ -39,6 +40,7 @@ export class ItemsRepository {
       .select([
         'items.id',
         'items.nombre',
+        'items.nombreCorto',
         'items.color',
         'items.icono',
         'items.posicion',
@@ -84,6 +86,7 @@ export class ItemsRepository {
       .select([
         'items.id',
         'items.nombre',
+        'items.nombreCorto',
         'items.esAgrupador',
         'items.estado',
       ])
@@ -123,6 +126,7 @@ export class ItemsRepository {
     ).save(
       new Items({
         nombre: itemDto?.nombre,
+        nombreCorto: itemDto?.nombreCorto,
         color: itemDto?.color,
         icono: itemDto?.icono,
         posicion: itemDto?.posicion,
@@ -147,6 +151,7 @@ export class ItemsRepository {
     const datosActualizar = new Items({
       estado: itemDto.estado || undefined,
       nombre: itemDto.nombre || undefined,
+      nombreCorto: itemDto.nombreCorto || undefined,
       color: itemDto.color || undefined,
       icono: itemDto.icono || undefined,
       posicion: itemDto.posicion || undefined,

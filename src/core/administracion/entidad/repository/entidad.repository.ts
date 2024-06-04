@@ -15,9 +15,8 @@ export class EntidadRepository {
     return await this.dataSource
       .getRepository(Entidad)
       .createQueryBuilder('entidad')
-      .innerJoin('entidad.categoria', 'categoria')
       .innerJoin('entidad.nivelGobierno', 'nivelGobierno')
-      //.innerJoin('entidad.tipoEntidad', 'tipoEntidad')
+      .leftJoin('entidad.categoria', 'categoria')
       .select([
         'entidad.id',
         'entidad.codigoEntidad',
@@ -39,9 +38,8 @@ export class EntidadRepository {
     const query = this.dataSource
       .getRepository(Entidad)
       .createQueryBuilder('entidad')
-      .innerJoin('entidad.categoria', 'categoria')
       .innerJoin('entidad.nivelGobierno', 'nivelGobierno')
-      //   .innerJoin('entidad.tipoEntidad', 'tipoEntidad')
+      .leftJoin('entidad.categoria', 'categoria')
       .select([
         'entidad.id',
         'entidad.codigoEntidad',
@@ -92,8 +90,8 @@ export class EntidadRepository {
     const query = this.dataSource
       .getRepository(Entidad)
       .createQueryBuilder('entidad')
-      .innerJoin('entidad.categoria', 'categoria')
       .innerJoin('entidad.nivelGobierno', 'nivelGobierno')
+      .leftJoin('entidad.categoria', 'categoria')
       .select([
         'entidad.id',
         'entidad.codigoEntidad',
@@ -195,22 +193,7 @@ export class EntidadRepository {
       .getOne()
   }
 
-  /*async crear(entidadDto: CrearEntidadDto, usuarioAuditoria: string) {
-
-    const entidad = new Entidad()
-    entidad.codigoEntidad = entidadDto.codigoEntidad?
-    entidad.codigoDepartamento = entidadDto.codigoDepartamento?
-    entidad.nombre = entidadDto.nombre?
-    entidad.coordenadasGeograficas = entidadDto.coordenadasGeografica?
-    entidad.nombreGam = entidadDto.nombreGam?
-    entidad.idCategoria = entidadDto.idCategoria?
-    entidad.idNivelGobierno = entidadDto.idNivelGobierno?
-    entidad.idTipoEntidad = entidadDto.idTipoEntidad?
-
-   
-
-    return await this.dataSource.getRepository(Entidad).save(entidad)
-  }*/
+  
   async crear(
     entidadDto: CrearEntidadDto,
     usuarioAuditoria: string,
@@ -226,20 +209,10 @@ export class EntidadRepository {
         nombre: entidadDto?.nombre,
         coordenadasGeograficas: entidadDto?.coordenadasGeograficas,
         nombreGam: entidadDto?.nombreGam,
-        idCategoria: entidadDto?.idCategoria,
+        idCategoria: entidadDto.idCategoria ? entidadDto.idCategoria:null,
         idNivelGobierno: entidadDto?.idNivelGobierno,
         esEliminado: false,
         usuarioCreacion: usuarioAuditoria,
-        /*
-        nombres: personaDto?.nombres,
-        primerApellido: personaDto?.primerApellido,
-        segundoApellido: personaDto?.segundoApellido,
-        nroDocumento: personaDto?.nroDocumento,
-        fechaNacimiento: personaDto?.fechaNacimiento,
-        tipoDocumento: personaDto.tipoDocumento,
-        telefono: personaDto?.telefono,
-        usuarioCreacion: usuarioAuditoria,
-        uuidCiudadano: personaDto.uuidCiudadano,*/
       })
     )
   }
@@ -262,7 +235,7 @@ export class EntidadRepository {
       nombreGam: entidadDto.nombreGam || undefined,
       coordenadasGeograficas: entidadDto.coordenadasGeograficas,
       usuarioModificacion: usuarioAuditoria,
-      idCategoria: entidadDto.idCategoria || undefined,
+      idCategoria: entidadDto.idCategoria ? entidadDto.idCategoria:null,
       idNivelGobierno: entidadDto.idNivelGobierno || undefined,
       esEliminado: entidadDto.esEliminado || undefined,
     })
@@ -273,8 +246,8 @@ export class EntidadRepository {
     return await this.dataSource
       .getRepository(Entidad)
       .createQueryBuilder('entidad')
-      .innerJoin('entidad.categoria', 'categoria')
       .innerJoin('entidad.nivelGobierno', 'nivelGobierno')
+      .leftJoin('entidad.categoria', 'categoria')
       .select([
         'entidad.id',
         'entidad.codigoEntidad',
@@ -317,8 +290,8 @@ export class EntidadRepository {
     return await this.dataSource
       .getRepository(Entidad)
       .createQueryBuilder('entidad')
-      .innerJoin('entidad.categoria', 'categoria')
       .innerJoin('entidad.nivelGobierno', 'nivelGobierno')
+      .leftJoin('entidad.categoria', 'categoria')
       .select([
         'entidad.id',
         'entidad.codigoEntidad',

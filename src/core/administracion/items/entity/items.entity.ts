@@ -36,6 +36,15 @@ export class Items extends AuditoriaEntity {
   nombre: string
 
   @Column({
+    name: 'nombre_corto',
+    length: 100,
+    type: 'varchar',
+    nullable: true,
+    comment: 'Nombre corto del items',
+  })
+  nombreCorto: string
+
+  @Column({
     name: 'color',
     length: 300,
     type: 'varchar',
