@@ -216,7 +216,8 @@ export class SectorRepository {
     codigoEntidad: string,
     codigoEntidad2?: string,
     tipoSector?: string,
-    tipoSector2?: string
+    tipoSector2?: string,
+    vista?: string
   ) {
     let queryBuilder = this.dataSource
       .getRepository(SubSector)
@@ -232,7 +233,6 @@ export class SectorRepository {
         'subSector.id',
         'subSector.nombre',
         'subSector.icono',
-        'subSector.tipoDatoGeneral',
 
         'variables.id',
         'variables.nombre',
@@ -241,6 +241,7 @@ export class SectorRepository {
 
         'items.id',
         'items.nombre',
+        'items.nombreCorto',
         'items.color',
         'items.icono',
         'items.esAgrupador',
@@ -258,14 +259,15 @@ export class SectorRepository {
         'entidad.id',
         'entidad.nombre',
       ])
+      .where(`subSector.vistasVisualizadas ->> :vista = 'true'`, { vista }) // Filtra por la vista especificada
 
     if (codigoEntidad2) {
-      queryBuilder = queryBuilder.where(
+      queryBuilder = queryBuilder.andWhere(
         '(entidad.codigoEntidad = :codigoEntidad OR entidad.codigoEntidad = :codigoEntidad2)',
         { codigoEntidad, codigoEntidad2 }
       )
     } else {
-      queryBuilder = queryBuilder.where(
+      queryBuilder = queryBuilder.andWhere(
         'entidad.codigoEntidad = :codigoEntidad',
         { codigoEntidad }
       )
@@ -276,11 +278,7 @@ export class SectorRepository {
         tipoSector,
       })
     }
-    //else {
-    //   queryBuilder = queryBuilder.andWhere('sector.tipoSector != :tipoSector', {
-    //     tipoSector: TipoSector.GENERAL,
-    //   })
-    // }
+
     if (tipoSector2) {
       queryBuilder = queryBuilder.andWhere('sector.id = :tipoSector2', {
         tipoSector2,
