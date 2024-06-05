@@ -109,6 +109,22 @@ export class EntidadVariableRepository {
       .getOne()
   }
 
+  async mostrarRegistrosPorIdVariable(idVariable: string) {
+    return await this.dataSource
+      .getRepository(EntidadVariables)
+      .createQueryBuilder('entidad_variables')
+      .innerJoin('entidad_variables.entidad', 'entidad')
+      .select([
+        'entidad_variables.id',
+        'entidad_variables.datoRegistro',
+        'entidad.codigoEntidad'
+      ])
+      .where('entidad_variables.idVariable = :idVariable', { idVariable })
+      .andWhere('entidad_variables.estado = :estado', { estado: Status.ACTIVE })
+      .andWhere('entidad_variables.esEliminado = :esEliminado', { esEliminado: false })
+      .getMany()
+  }
+
   async eliminarPorIdVariable(
     idVariable: string,
     usuarioAuditoria: string,
