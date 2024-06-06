@@ -213,7 +213,7 @@ export class SectorRepository {
   }
 
   async datosGenerales(
-    codigoEntidad: string,
+    codigoEntidad?: string,
     codigoEntidad2?: string,
     tipoSector?: string,
     tipoSector2?: string,
@@ -257,16 +257,24 @@ export class SectorRepository {
         'entidadVariables.datoRegistro',
 
         'entidad.id',
+        'entidad.codigoEntidad',
+        'entidad.codigoDepartamento',
         'entidad.nombre',
       ])
-      .where(`subSector.vistasVisualizadas ->> :vista = 'true'`, { vista }) // Filtra por la vista especificada
 
-    if (codigoEntidad2) {
+    if (vista) {
+      queryBuilder = queryBuilder.where(
+        `subSector.vistasVisualizadas ->> :vista = 'true'`,
+        { vista }
+      )
+    }
+
+    if (codigoEntidad && codigoEntidad2) {
       queryBuilder = queryBuilder.andWhere(
         '(entidad.codigoEntidad = :codigoEntidad OR entidad.codigoEntidad = :codigoEntidad2)',
         { codigoEntidad, codigoEntidad2 }
       )
-    } else {
+    } else if (codigoEntidad) {
       queryBuilder = queryBuilder.andWhere(
         'entidad.codigoEntidad = :codigoEntidad',
         { codigoEntidad }

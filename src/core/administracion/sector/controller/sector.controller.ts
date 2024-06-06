@@ -161,7 +161,11 @@ export class SectorController extends BaseController {
   @ApiOperation({
     summary: 'API para obtener datos generales',
   })
-  @ApiParam({ name: 'id', description: 'codigo de entidad' })
+  @ApiQuery({
+    name: 'codigoEntidad',
+    description: 'Codigo entidad',
+    required: false,
+  })
   @ApiQuery({
     name: 'codigoEntidad2',
     description: 'Segundo codigo de entidad',
@@ -182,15 +186,14 @@ export class SectorController extends BaseController {
     description: 'Vista (general,sectorial...)',
     required: false,
   })
-  @Get('/:id/datos-generales')
+  @Get('/datos-generales')
   async datosGenerales(
-    @Param() params: ParamIdDto,
+    @Query('codigoEntidad') codigoEntidad?: string,
     @Query('codigoEntidad2') codigoEntidad2?: string,
     @Query('tipoSector') tipoSector?: string,
     @Query('tipoSector2') tipoSector2?: string,
     @Query('vista') vista?: string
   ) {
-    const { id: codigoEntidad } = params
     const result = await this.sectorService.datosGenerales(
       codigoEntidad,
       codigoEntidad2,

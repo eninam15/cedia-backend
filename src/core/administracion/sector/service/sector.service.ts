@@ -153,7 +153,7 @@ export class SectorService extends BaseService {
   }
 
   async datosGenerales(
-    codigoEntidad: string,
+    codigoEntidad?: string,
     codigoEntidad2?: string,
     tipoSector?: string,
     tipoSector2?: string,
