@@ -39,6 +39,10 @@ export class EntidadVariableService extends BaseService {
     return registro
   }
 
+  async mostrarRegistrosPorIdVariable(idVariable: string) {
+    return await this.entidadVariableRepositorio.mostrarRegistrosPorIdVariable(idVariable)
+  }
+
   
 
   async crear(entidadVariableDto: CrearEntidadVariablesDto, usuarioAuditoria: string) {

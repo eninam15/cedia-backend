@@ -72,6 +72,14 @@ import { ActualizarEntidadVariableDto } from '../dto/actualizar-entidad-variable
       const registro = await this.entidadVariableService.mostrarUnRegistroPorIdVariable(idVariable)
       return registro
     }
+
+    @ApiOperation({ summary: 'API para obtener registros de entidadVariable de una variable' })
+    @Get('list/variable/:id')
+    async mostrarRegistrosPorIdVariable(@Param() params: ParamIdDto) {
+      const { id: idVariable } = params
+      const result = await this.entidadVariableService.mostrarRegistrosPorIdVariable(idVariable)
+      return this.successList(result)
+    }
   
 
     @ApiOperation({ summary: 'API para crear una entidad-variable' })
