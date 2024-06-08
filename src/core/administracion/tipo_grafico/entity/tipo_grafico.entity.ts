@@ -28,12 +28,22 @@ export class TipoGrafico extends AuditoriaEntity {
 
   @Column({
     name: 'descripcion',
-    length: 300,
+    length: 100,
     type: 'varchar',
     nullable: true,
     comment: 'descripcion del tipo grafico',
   })
   descripcion: string
+
+  @Column({
+    name: 'nombre',
+    length: 100,
+    type: 'varchar',
+    nullable: true,
+    comment: 'nombre del tipo grafico',
+  })
+  nombre: string
+
 
   @OneToMany(() => Grafico, (grafico) => grafico.tipoGrafico)
   graficos: Grafico[]

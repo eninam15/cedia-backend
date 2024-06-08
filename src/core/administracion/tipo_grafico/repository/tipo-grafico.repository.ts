@@ -15,6 +15,7 @@ export class TipoGraficoRepository {
       .select([
         'tipografico.id',
         'tipografico.descripcion',
+        'tipografico.nombre',
       ])
       .where({ estado: Status.ACTIVE })
       .getMany()
@@ -28,6 +29,7 @@ export class TipoGraficoRepository {
       .select([
         'tipografico.id',
         'tipografico.descripcion',
+        'tipografico.nombre',
       ])
       .take(limite)
       .skip(saltar)

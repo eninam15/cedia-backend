@@ -6,28 +6,39 @@ export class tipoGrafico1611516017930 implements MigrationInterface {
   public async up(queryRunner: QueryRunner): Promise<void> {
     const items = [
       {
-        descripcion: 'Barra',
+        descripcion: 'Texto',
+        nombre:'DATOS GENERALES'
       },
       {
-        descripcion: 'Barra_Horizontal',
+        descripcion: 'PictorialBar',
+        nombre:'GRAFICO DE PERSONAS Datos Generales'
       },
       {
-        descripcion: 'Línea',
+        descripcion: 'BarStackedColumnChart',
+        nombre:'Gráfico de Barras Apiladas (DEPENDENCIA FISCAL)'
       },
       {
-        descripcion: 'Tarta',
+        descripcion: 'BarWorldPopulation',
+        nombre:'Gráfico de Barras - HORIZONTAL (DISTRIBUCION DE GASTO SECTORIAL)'
       },
       {
-        descripcion: 'Barra_Vertical',
+        descripcion: 'FunnelCustomized',
+        nombre:'Gráfico de Coparativa (Población empadronada)'
       },
       {
-        descripcion: 'Dispersión',
+        descripcion: 'LineStacketChart',
+        nombre:'Gráfico LINEAL (CUENTAS FISCALES)'
+      },
+      {
+        descripcion: 'PieDoughnutChart',
+        nombre:'Gráfico de Pastel (RECURSOS PROPIOS)'
       },
     ]
 
     const tipoGrafico = items.map((item) => {
       return new TipoGrafico({
         descripcion: item.descripcion,
+        nombre:item.nombre,
         estado: 'ACTIVO',
         transaccion: 'SEEDS',
         usuarioCreacion: USUARIO_SISTEMA,
