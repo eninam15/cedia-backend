@@ -9,10 +9,18 @@ import {
 import { IsBoolean, IsNumber, IsOptional } from 'class-validator'
 import { Type } from 'class-transformer'
 
+export class DynamicObject {
+  [key: string]: any; 
+}
 export class CrearEntidadVariablesDto {
   @ApiProperty({ example: '{"municipios":"34","recurso":"100234"}' })
   @IsOptional()
   datoRegistro?: Record<string, any> | null
+  
+  @ApiProperty()
+  @ValidateNested()
+  @Type(() => DynamicObject)
+  datosJson: DynamicObject[]
 
   @ApiProperty({ example: 'true' })
   @IsOptional()
