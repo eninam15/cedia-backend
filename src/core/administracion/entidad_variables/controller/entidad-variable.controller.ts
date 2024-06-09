@@ -93,13 +93,25 @@ import { ActualizarEntidadVariableDto } from '../dto/actualizar-entidad-variable
     @UseGuards(JwtAuthGuard)
     @Post()
     async crear(@Req() req: Request, @Body() entidadVariableDto: CrearEntidadVariablesDto) {
+      let resultado:any
       const usuarioAuditoria = this.getUser(req)
-      const registro = await this.entidadService.obtnerEntidadPorCodigoEntidad(entidadVariableDto.idEntidad)
-      if(registro){
-        entidadVariableDto.idEntidad=registro.id
-      }
-      const result = await this.entidadVariableService.crear(entidadVariableDto, usuarioAuditoria)
-      return this.successCreate(result)
+      const datosJson = entidadVariableDto.datosJson
+      
+        for (const objeto of datosJson) {
+          entidadVariableDto.idEntidad = objeto.ENTIDAD
+          // Excluimos el campo ENTIDAD del json
+          const { ENTIDAD, ...resto } = objeto
+          entidadVariableDto.datoRegistro = resto
+    
+          const registro = await this.entidadService.obtnerEntidadPorCodigoEntidad(entidadVariableDto.idEntidad)
+          if (registro) {
+            entidadVariableDto.idEntidad = registro.id
+          }
+    
+          const result = await this.entidadVariableService.crear(entidadVariableDto, usuarioAuditoria)
+          resultado = result
+        }
+      return this.successCreate(resultado)
     }
   
     @ApiOperation({ summary: 'API para actualizar una entidad-variable' })
