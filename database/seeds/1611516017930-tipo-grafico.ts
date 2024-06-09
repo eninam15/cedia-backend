@@ -7,38 +7,43 @@ export class tipoGrafico1611516017930 implements MigrationInterface {
     const items = [
       {
         descripcion: 'Texto',
-        nombre:'DATOS GENERALES'
+        nombre: 'DATOS GENERALES',
       },
       {
         descripcion: 'PictorialBar',
-        nombre:'GRAFICO DE PERSONAS Datos Generales'
+        nombre: 'GRAFICO DE PERSONAS Datos Generales',
       },
       {
         descripcion: 'BarStackedColumnChart',
-        nombre:'Gráfico de Barras Apiladas (DEPENDENCIA FISCAL)'
+        nombre: 'Gráfico de Barras Apiladas (DEPENDENCIA FISCAL)',
       },
       {
         descripcion: 'BarWorldPopulation',
-        nombre:'Gráfico de Barras - HORIZONTAL (DISTRIBUCION DE GASTO SECTORIAL)'
+        nombre:
+          'Gráfico de Barras - HORIZONTAL (DISTRIBUCION DE GASTO SECTORIAL)',
       },
       {
         descripcion: 'FunnelCustomized',
-        nombre:'Gráfico de Coparativa (Población empadronada)'
+        nombre: 'Gráfico de Coparativa (Población empadronada)',
       },
       {
         descripcion: 'LineStacketChart',
-        nombre:'Gráfico LINEAL (CUENTAS FISCALES)'
+        nombre: 'Gráfico LINEAL (CUENTAS FISCALES)',
       },
+      // {
+      //   descripcion: 'PieDoughnutChart',
+      //   nombre:'Gráfico de Pastel (RECURSOS PROPIOS)'
+      // },
       {
-        descripcion: 'PieDoughnutChart',
-        nombre:'Gráfico de Pastel (RECURSOS PROPIOS)'
+        descripcion: 'ScatterType',
+        nombre: 'Gráfico burbujas (CRUCE DE VARIABLE)',
       },
     ]
 
     const tipoGrafico = items.map((item) => {
       return new TipoGrafico({
         descripcion: item.descripcion,
-        nombre:item.nombre,
+        nombre: item.nombre,
         estado: 'ACTIVO',
         transaccion: 'SEEDS',
         usuarioCreacion: USUARIO_SISTEMA,
