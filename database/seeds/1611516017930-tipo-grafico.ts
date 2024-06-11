@@ -7,38 +7,43 @@ export class tipoGrafico1611516017930 implements MigrationInterface {
     const items = [
       {
         descripcion: 'Texto',
-        nombre:'DATOS GENERALES'
+        nombre: 'DATOS GENERALES',
       },
-      {
-        descripcion: 'PictorialBar',
-        nombre:'GRAFICO DE PERSONAS Datos Generales'
-      },
+
       {
         descripcion: 'BarStackedColumnChart',
-        nombre:'Gráfico de Barras Apiladas (DEPENDENCIA FISCAL)'
-      },
-      {
-        descripcion: 'BarWorldPopulation',
-        nombre:'Gráfico de Barras - HORIZONTAL (DISTRIBUCION DE GASTO SECTORIAL)'
-      },
-      {
-        descripcion: 'FunnelCustomized',
-        nombre:'Gráfico de Coparativa (Población empadronada)'
-      },
-      {
-        descripcion: 'LineStacketChart',
-        nombre:'Gráfico LINEAL (CUENTAS FISCALES)'
+        nombre: 'Gráfico de Barras Apiladas (DEPENDENCIA FISCAL)',
       },
       {
         descripcion: 'PieDoughnutChart',
-        nombre:'Gráfico de Pastel (RECURSOS PROPIOS)'
+        nombre: 'Gráfico  Pastel (RECURSOS PROPIOS)',
+      },
+      {
+        descripcion: 'BarWorldPopulation',
+        nombre: 'Gráfico de Barras - HORIZONTAL (DISTRIBUCION DE GASTO)',
+      },
+      {
+        descripcion: 'LineStacketChart',
+        nombre: 'Gráfico LINEAL (CUENTAS FISCALES)',
+      },
+      {
+        descripcion: 'FunnelCustomized',
+        nombre: 'Gráfico de Comparativa (POBLACION)',
+      },
+      {
+        descripcion: 'SunburstDrinkFlavors',
+        nombre: 'Gráfico Resplandor',
+      },
+      {
+        descripcion: 'ScatterChart',
+        nombre: 'Gráfico dispersión',
       },
     ]
 
     const tipoGrafico = items.map((item) => {
       return new TipoGrafico({
         descripcion: item.descripcion,
-        nombre:item.nombre,
+        nombre: item.nombre,
         estado: 'ACTIVO',
         transaccion: 'SEEDS',
         usuarioCreacion: USUARIO_SISTEMA,
