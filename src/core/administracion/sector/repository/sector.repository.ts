@@ -233,6 +233,12 @@ export class SectorRepository {
         'subSector.id',
         'subSector.nombre',
         'subSector.icono',
+        'subSector.vistasVisualizadas',
+
+        'sector.nombre',
+        'sector.nombreCorto',
+        'sector.colorPrimario',
+        'sector.colorSecundario',
 
         'variables.id',
         'variables.nombre',
@@ -356,7 +362,12 @@ export class SectorRepository {
         'subSector.id',
         'subSector.nombre',
         'subSector.icono',
-        'subSector.tipoDatoGeneral',
+        'subSector.vistasVisualizadas',
+
+        'sector.nombre',
+        'sector.nombreCorto',
+        'sector.colorPrimario',
+        'sector.colorSecundario',
 
         'variables.id',
         'variables.nombre',
