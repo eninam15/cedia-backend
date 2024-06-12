@@ -15,13 +15,18 @@ export class tipoGrafico1611516017930 implements MigrationInterface {
         nombre: 'Gráfico de Barras Apiladas (DEPENDENCIA FISCAL)',
       },
       {
-        descripcion: 'PieDoughnutChart',
-        nombre: 'Gráfico  Pastel (RECURSOS PROPIOS)',
-      },
-      {
         descripcion: 'BarWorldPopulation',
         nombre: 'Gráfico de Barras - HORIZONTAL (DISTRIBUCION DE GASTO)',
       },
+      {
+        descripcion: 'BarBasic',
+        nombre: 'Gráfico de Barras Básico',
+      },
+      {
+        descripcion: 'PieDoughnutChart',
+        nombre: 'Gráfico  Pastel (RECURSOS PROPIOS)',
+      },
+
       {
         descripcion: 'LineStacketChart',
         nombre: 'Gráfico LINEAL (CUENTAS FISCALES)',
@@ -30,14 +35,16 @@ export class tipoGrafico1611516017930 implements MigrationInterface {
         descripcion: 'FunnelCustomized',
         nombre: 'Gráfico de Comparativa (POBLACION)',
       },
-      {
-        descripcion: 'SunburstDrinkFlavors',
-        nombre: 'Gráfico Resplandor',
-      },
+
       {
         descripcion: 'ScatterChart',
         nombre: 'Gráfico dispersión',
       },
+
+      // {
+      //   descripcion: 'MapaChart',
+      //   nombre: 'Gráfico mapa (GEOREFERENCIA)',
+      // },
     ]
 
     const tipoGrafico = items.map((item) => {

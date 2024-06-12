@@ -268,34 +268,26 @@ export class SectorRepository {
         'entidad.nombre',
       ])
 
+    // Condición de filtro por vista
     if (vista) {
-      queryBuilder = queryBuilder.where(
+      queryBuilder = queryBuilder.andWhere(
         `subSector.vistasVisualizadas ->> :vista = 'true'`,
         { vista }
       )
     }
 
-    if (codigoEntidad && codigoEntidad2) {
+    // Condición de filtro por código de entidad
+    if (codigoEntidad || codigoEntidad2) {
       queryBuilder = queryBuilder.andWhere(
-        '(entidad.codigoEntidad = :codigoEntidad OR entidad.codigoEntidad = :codigoEntidad2)',
-        { codigoEntidad, codigoEntidad2 }
-      )
-    } else if (codigoEntidad) {
-      queryBuilder = queryBuilder.andWhere(
-        'entidad.codigoEntidad = :codigoEntidad',
-        { codigoEntidad }
+        `entidad.codigoEntidad IN (:...codigoEntidad)`,
+        { codigoEntidad: [codigoEntidad, codigoEntidad2].filter(Boolean) }
       )
     }
 
-    if (tipoSector) {
-      queryBuilder = queryBuilder.andWhere('sector.id = :tipoSector', {
-        tipoSector,
-      })
-    }
-
-    if (tipoSector2) {
-      queryBuilder = queryBuilder.andWhere('sector.id = :tipoSector2', {
-        tipoSector2,
+    // Condición de filtro por tipo de sector
+    if (tipoSector || tipoSector2) {
+      queryBuilder = queryBuilder.andWhere(`sector.id IN (:...tipoSector)`, {
+        tipoSector: [tipoSector, tipoSector2].filter(Boolean),
       })
     }
 
