@@ -11,6 +11,7 @@ import { INestApplication, ValidationPipe } from '@nestjs/common'
 import { TypeormStore } from 'connect-typeorm'
 import { Session } from '@/core/authentication/entity/session.entity'
 import dotenv from 'dotenv'
+import bodyParser from 'body-parser'
 
 import {
   SWAGGER_API_CURRENT_VERSION,
@@ -75,6 +76,9 @@ const bootstrap = async () => {
   app.use(passport.session())
   app.use(cookieParser())
   app.use(express.static('public'))
+
+  app.use(bodyParser.json({ limit: '50mb' }));
+  app.use(bodyParser.urlencoded({ limit: '50mb', extended: true }));
 
   app.enableCors({
     origin: true,
