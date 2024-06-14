@@ -79,36 +79,8 @@ export class modulo1611497480901 implements MigrationInterface {
               orden: 3,
             },
           },
-          {
-            nombre: 'subsector',
-            url: '/admin/subsector',
-            label: 'Sub Sector',
-            propiedades: {
-              icono: 'create_new_folder',
-              descripcion: 'Vista de Sub sectores',
-              orden: 4,
-            },
-          },
-          {
-            nombre: 'variables',
-            url: '/admin/variables',
-            label: 'Variables',
-            propiedades: {
-              icono: 'create_new_folder',
-              descripcion: 'Vista de Variables',
-              orden: 5,
-            },
-          },
-          {
-            nombre: 'items',
-            url: '/admin/items',
-            label: 'Items',
-            propiedades: {
-              icono: 'create_new_folder',
-              descripcion: 'Vista de Items',
-              orden: 6,
-            },
-          },
+          
+
         ],
       },
 
