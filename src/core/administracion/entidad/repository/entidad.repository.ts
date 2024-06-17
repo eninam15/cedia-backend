@@ -72,7 +72,9 @@ export class EntidadRepository {
       query.andWhere(
         new Brackets((qb) => {
           qb.orWhere('entidad.nombre ilike :filtro', { filtro: `%${filtro}%` })
-          qb.orWhere('entidad.codigoEntidad ilike :filtro', { filtro: `%${filtro}%` })
+          qb.orWhere('entidad.codigoEntidad ilike :filtro', {
+            filtro: `%${filtro}%`,
+          })
         })
       )
     }
@@ -123,7 +125,9 @@ export class EntidadRepository {
       query.andWhere(
         new Brackets((qb) => {
           qb.orWhere('entidad.nombre ilike :filtro', { filtro: `%${filtro}%` })
-          qb.orWhere('entidad.codigoEntidad ilike :filtro', { filtro: `%${filtro}%` })
+          qb.orWhere('entidad.codigoEntidad ilike :filtro', {
+            filtro: `%${filtro}%`,
+          })
         })
       )
     }
@@ -156,7 +160,7 @@ export class EntidadRepository {
       .createQueryBuilder('entidad')
       .where('entidad.estado = :estado', { estado: Status.ACTIVE })
       .andWhere('entidad.esEliminado = :esEliminado', { esEliminado: false })
-      .getCount();
+      .getCount()
   }
 
   async buscarPorNombreEntidad(nombre: string, transaction?: EntityManager) {
@@ -184,7 +188,7 @@ export class EntidadRepository {
       .where({ codigoEntidad: codigoEntidad })
       .getOne()
   }
-  async buscarPorCodigoEntidadDiferenteID(codigoEntidad: string, id : string) {
+  async buscarPorCodigoEntidadDiferenteID(codigoEntidad: string, id: string) {
     return await this.dataSource
       .getRepository(Entidad)
       .createQueryBuilder('entidad')
@@ -193,7 +197,6 @@ export class EntidadRepository {
       .getOne()
   }
 
-  
   async crear(
     entidadDto: CrearEntidadDto,
     usuarioAuditoria: string,
@@ -209,7 +212,7 @@ export class EntidadRepository {
         nombre: entidadDto?.nombre,
         coordenadasGeograficas: entidadDto?.coordenadasGeograficas,
         nombreGam: entidadDto?.nombreGam,
-        idCategoria: entidadDto.idCategoria ? entidadDto.idCategoria:null,
+        idCategoria: entidadDto.idCategoria ? entidadDto.idCategoria : null,
         idNivelGobierno: entidadDto?.idNivelGobierno,
         esEliminado: false,
         usuarioCreacion: usuarioAuditoria,
@@ -235,7 +238,7 @@ export class EntidadRepository {
       nombreGam: entidadDto.nombreGam || undefined,
       coordenadasGeograficas: entidadDto.coordenadasGeograficas,
       usuarioModificacion: usuarioAuditoria,
-      idCategoria: entidadDto.idCategoria ? entidadDto.idCategoria:null,
+      idCategoria: entidadDto.idCategoria ? entidadDto.idCategoria : null,
       idNivelGobierno: entidadDto.idNivelGobierno || undefined,
       esEliminado: entidadDto.esEliminado || undefined,
     })
@@ -253,6 +256,7 @@ export class EntidadRepository {
         'entidad.codigoEntidad',
         'entidad.codigoDepartamento',
         'entidad.nombre',
+        'entidad.nombreGam',
         'nivelGobierno.id',
         'nivelGobierno.nombreCorto',
       ])
@@ -264,10 +268,7 @@ export class EntidadRepository {
     return await this.dataSource
       .getRepository(Entidad)
       .createQueryBuilder('entidad')
-      .select([
-        'entidad.id',
-        'entidad.codigoEntidad'
-      ])
+      .select(['entidad.id', 'entidad.codigoEntidad'])
       .where({ estado: Status.ACTIVE })
       .andWhere('entidad.esEliminado = :esEliminado', { esEliminado: false })
       .getMany()
@@ -277,13 +278,11 @@ export class EntidadRepository {
     return await this.dataSource
       .getRepository(Entidad)
       .createQueryBuilder('entidad')
-      .select(['entidad.id', 
-               'entidad.codigoEntidad',
-               'entidad.nombre'])
+      .select(['entidad.id', 'entidad.codigoEntidad', 'entidad.nombre'])
       .where({ estado: Status.ACTIVE })
       .andWhere('entidad.esEliminado = :esEliminado', { esEliminado: false })
       .andWhere('entidad.codigoEntidad IN (:...arrayEntidad)', { arrayEntidad })
-      .getMany();
+      .getMany()
   }
 
   async listarEntidadNivelGobierno(nivelGobierno: string) {
