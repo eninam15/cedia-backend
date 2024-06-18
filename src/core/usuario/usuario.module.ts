@@ -14,6 +14,7 @@ import { Usuario } from './entity/usuario.entity'
 import { Persona } from './entity/persona.entity'
 import { UsuarioRol } from '../authorization/entity/usuario-rol.entity'
 import { Rol } from '../authorization/entity/rol.entity'
+import { MailerModule } from '../external-services/mailer/mailer.module'
 
 @Module({
   providers: [
@@ -30,6 +31,7 @@ import { Rol } from '../authorization/entity/rol.entity'
     IopModule,
     ConfigModule,
     AuthorizationModule,
+    MailerModule,
   ],
   controllers: [UsuarioController],
 })

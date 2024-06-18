@@ -40,13 +40,16 @@ import { ConfigService } from '@nestjs/config'
 import { Request } from 'express'
 import { CasbinGuard } from '@/core/authorization/guards/casbin.guard'
 import { JwtAuthGuard } from '@/core/authentication/guards/jwt-auth.guard'
+import { CorreoDto } from '@/core/external-services/mailer/dto/correo.dto'
+import { MailerService } from '@/core/external-services/mailer/mailer.service'
 
 @Controller('usuarios')
 @ApiTags('Usuarios')
 export class UsuarioController extends BaseController {
   constructor(
     private usuarioService: UsuarioService,
-    private configService: ConfigService
+    private configService: ConfigService,
+    private mailerService: MailerService
   ) {
     super()
   }
@@ -88,6 +91,26 @@ export class UsuarioController extends BaseController {
         ''
       )
       return this.success(result)
+    }
+
+
+    @ApiOperation({ summary: 'API para enviar correo' })
+    @ApiBody({
+      type: CorreoDto,
+      description: 'Esta API permite enviar correo',
+      required: true,
+    })
+    @ApiBearerAuth()
+    @UseGuards(JwtAuthGuard, CasbinGuard)
+    @Post('enviar-correo')
+    async enviarCorreo(@Req() req: Request, @Body() correoDto: CorreoDto) {
+      const { email, subject, content } = correoDto
+      const result = await this.mailerService.enviarCorreo(
+        email,
+        subject,
+        content
+      )
+      return this.successCreate(result)
     }
 
   //create user

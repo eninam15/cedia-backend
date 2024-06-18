@@ -17,7 +17,7 @@ export const SetRequestTimeout = (tiempoMaximoEsperaEnSegundos: number) => {
 }
 
 const TIEMPO_ESPERA_POR_DEFECTO = Number(
-  process.env.REQUEST_TIMEOUT_IN_SECONDS || '30'
+  process.env.REQUEST_TIMEOUT_IN_SECONDS || '120'
 )
 
 @Injectable()
