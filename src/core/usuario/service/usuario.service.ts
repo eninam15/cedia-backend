@@ -32,6 +32,7 @@ import { AuthorizationService } from '@/core/authorization/controller/authorizat
 import { UsuarioRolRepository } from '@/core/authorization/repository/usuario-rol.repository'
 import { MensajeriaService } from '@/core/external-services/mensajeria/mensajeria.service'
 import { SegipService } from '@/core/external-services/iop/segip/segip.service'
+import { MailerService } from '@/core/external-services/mailer/mailer.service'
 
 @Injectable()
 export class UsuarioService extends BaseService {
@@ -45,6 +46,7 @@ export class UsuarioService extends BaseService {
     @Inject(PersonaRepository)
     private personaRepositorio: PersonaRepository,
     private readonly mensajeriaService: MensajeriaService,
+    private readonly mailerService: MailerService,
     private readonly authorizationService: AuthorizationService,
     private readonly segipServices: SegipService,
     private configService: ConfigService
@@ -625,12 +627,12 @@ export class UsuarioService extends BaseService {
       contrasena
     )
 
-    const result = await this.mensajeriaService.sendEmail(
+    const result = await this.mailerService.enviarCorreo(
       datosCorreo.correo,
       datosCorreo.asunto,
       template
     )
-    return result.finalizado
+    return result
   }
 
   verificarPermisos(usuarioAuditoria: string, id: string) {
