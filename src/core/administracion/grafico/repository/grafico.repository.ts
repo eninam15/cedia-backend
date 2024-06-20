@@ -8,9 +8,6 @@ import { ActualizarGraficoDto } from '../dto/actualizar-grafico.dto'
 
 import { PaginacionQueryDto } from '@/common/dto/paginacion-query.dto'
 
-import { SubSector } from '../../sub_sector/entity/sub_sector.entity'
-import { TipoSector } from '../../sector/constant'
-
 @Injectable()
 export class GraficoRepository {
   constructor(private dataSource: DataSource) {}

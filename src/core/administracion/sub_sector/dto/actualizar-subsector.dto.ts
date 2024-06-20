@@ -3,8 +3,7 @@ import { IsNotEmpty, IsOptional } from 'class-validator'
 import { VistasVisualizadasDto } from './crear-subsector.dto'
 import { Type } from 'class-transformer'
 import {
-  ValidateNested,
-  IsString,
+  ValidateNested
 } from '@/common/validation'
 
 export class ActualizarSubSectorDto {

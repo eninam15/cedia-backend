@@ -3,11 +3,9 @@ import {
   Inject,
   Injectable,
   NotFoundException,
-  PreconditionFailedException,
 } from '@nestjs/common'
 import { EntidadVariableRepository } from '../repository/entidad-variable.repository'
 import { Messages } from '@/common/constants/response-messages'
-import { Status } from '@/common/constants'
 import { PaginacionQueryDto } from '@/common/dto/paginacion-query.dto'
 import { CrearEntidadVariablesDto } from '../dto/creat-entidad-variables.dto'
 import { ActualizarEntidadVariableDto } from '../dto/actualizar-entidad-variable.dto'

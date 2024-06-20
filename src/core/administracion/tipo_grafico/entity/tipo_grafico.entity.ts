@@ -4,15 +4,12 @@ import {
   Check,
   Column,
   Entity,
-  JoinColumn,
-  ManyToOne,
   OneToMany,
   PrimaryGeneratedColumn,
 } from 'typeorm'
 import dotenv from 'dotenv'
 import { TipoGraficoEstado } from '../constant'
 import { AuditoriaEntity } from '@/common/entity/auditoria.entity'
-import { Sector } from '../../sector/entity/sector.entity'
 import { Grafico } from '../../grafico/entity/grafico.entity'
 
 dotenv.config()

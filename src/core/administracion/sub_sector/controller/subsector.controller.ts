@@ -7,20 +7,13 @@ import {
     Post,
     Query,
     Req,
-    UseGuards,
-    PreconditionFailedException,
+    UseGuards
   } from '@nestjs/common'
   
-  //import { EntidadService } from '../service/entidad.service'
-  //import { SectorService } from '../service/sector.service'
   import { SubSectorService } from '../service/subsector.service'
   import { BaseController } from '@/common/base'
   import { CasbinGuard } from '../guards/casbin.guard'
-  //import { CrearEntidadDto } from '../dto/entidad.dto'
-  //import { CrearSectorDto } from '../dto/crear-sector.dto'
   import { CrearSubSectorDto } from '../dto/crear-subsector.dto'
-  //import { ActualizarEntidadDto } from '../dto/actualizar-entidad.dto'
-  //import { ActualizarSectorDto } from '../dto/actualizar-sector.dto'
   import { ActualizarSubSectorDto } from '../dto/actualizar-subsector.dto'
   import { ParamIdDto } from '@/common/dto/params-id.dto'
   import { PaginacionQueryDto } from '@/common/dto/paginacion-query.dto'

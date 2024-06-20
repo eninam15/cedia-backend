@@ -9,7 +9,6 @@ import { CrearSectorDto } from '../dto/crear-sector.dto'
 import { ActualizarSectorDto } from '../dto/actualizar-sector.dto'
 //import { CrearCategoriaEntidadDto } from '../dto/crear-categoria-entidad.dto'
 import { PaginacionQueryDto } from '@/common/dto/paginacion-query.dto'
-import { TipoSector } from '../constant'
 import { SubSector } from '../../sub_sector/entity/sub_sector.entity'
 import { Nivel_Gobierno } from '../../nivel_gobierno/entity/nivel_gobierno.entity'
 
@@ -295,7 +294,7 @@ export class SectorRepository {
   }
 
   async georeferenciaVariable(tipoGobierno: string, tipoSector: string) {
-    let queryBuilder = this.dataSource
+    const queryBuilder = this.dataSource
       .getRepository(Nivel_Gobierno)
       .createQueryBuilder('nivelGobierno')
       .innerJoin('nivelGobierno.entidades', 'entidad')
@@ -340,7 +339,7 @@ export class SectorRepository {
 
   /* reporte general */
   async reporteGeneralel(idFicha: string) {
-    let queryBuilder = this.dataSource
+    const queryBuilder = this.dataSource
       .getRepository(SubSector)
       .createQueryBuilder('subSector')
       .innerJoin('subSector.sector', 'sector')

@@ -12,10 +12,8 @@ import {
 import dotenv from 'dotenv'
 import { GraficoEstado } from '../constant'
 import { AuditoriaEntity } from '@/common/entity/auditoria.entity'
-import { Sector } from '../../sector/entity/sector.entity'
 import { Variables } from '../../variables/entity/variables.entity'
 import { TipoGrafico } from '../../tipo_grafico/entity/tipo_grafico.entity'
-import { SubSector } from '../../sub_sector/entity/sub_sector.entity'
 
 dotenv.config()
 @Check(UtilService.buildStatusCheck(GraficoEstado))

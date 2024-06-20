@@ -82,7 +82,7 @@ export class UsuarioService extends BaseService {
     }
 
     // Constrastación SEGIP
-    const { persona, roles } = usuarioDto
+    const { roles } = usuarioDto
     // const contrastaSegip = await this.segipServices.contrastar(persona)
 
     // if (!contrastaSegip?.finalizado) {

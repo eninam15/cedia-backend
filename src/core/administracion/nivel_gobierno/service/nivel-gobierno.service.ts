@@ -1,8 +1,6 @@
 import { BaseService } from '@/common/base'
-import { Inject, Injectable, NotFoundException } from '@nestjs/common'
+import { Inject, Injectable } from '@nestjs/common'
 import { NivelGobiernoRepository } from '../repository/nivel-gobierno.repository'
-import { Messages } from '@/common/constants/response-messages'
-import { Status } from '@/common/constants'
 import { PaginacionQueryDto } from '@/common/dto/paginacion-query.dto'
 
 @Injectable()

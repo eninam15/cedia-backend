@@ -1,32 +1,21 @@
 import {
-    Body,
     Controller,
     Get,
-    Param,
-    Patch,
-    Post,
     Query,
-    Req,
     UseGuards,
-    PreconditionFailedException,
   } from '@nestjs/common'
   
 
   import { TipoGraficoService } from '../service/tipo-grafico.service'
   import { BaseController } from '@/common/base'
-  import { CasbinGuard } from '../guards/casbin.guard'
 
-  import { ParamIdDto } from '@/common/dto/params-id.dto'
   import { PaginacionQueryDto } from '@/common/dto/paginacion-query.dto'
   
   import {
     ApiBearerAuth,
-    ApiBody,
     ApiOperation,
-    ApiProperty,
     ApiTags,
   } from '@nestjs/swagger'
-  import { Request } from 'express'
   import { JwtAuthGuard } from '@/core/authentication/guards/jwt-auth.guard'
   
   @ApiTags('TipoGrafico')

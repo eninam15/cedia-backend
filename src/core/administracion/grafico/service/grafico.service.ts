@@ -1,13 +1,9 @@
 import { BaseService } from '@/common/base'
 import {
   Inject,
-  Injectable,
-  NotFoundException,
-  PreconditionFailedException,
+  Injectable
 } from '@nestjs/common'
 import { GraficoRepository} from '../repository/grafico.repository'
-import { Messages } from '@/common/constants/response-messages'
-import { Status } from '@/common/constants'
 import { PaginacionQueryDto } from '@/common/dto/paginacion-query.dto'
 import { CrearGraficoDto } from '../dto/crear-grafico.dto'
 import { ActualizarGraficoDto } from '../dto/actualizar-grafico.dto'

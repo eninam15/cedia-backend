@@ -7,8 +7,7 @@ import {
   Post,
   Query,
   Req,
-  UseGuards,
-  PreconditionFailedException,
+  UseGuards
 } from '@nestjs/common'
 
 //import { EntidadService } from '../service/entidad.service'
