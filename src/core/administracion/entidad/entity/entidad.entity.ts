@@ -4,7 +4,6 @@ import {
   Check,
   Column,
   Entity,
-  Index,
   JoinColumn,
   ManyToOne,
   OneToMany,
@@ -15,7 +14,6 @@ import { Nivel_Gobierno } from '../../nivel_gobierno/entity/nivel_gobierno.entit
 import dotenv from 'dotenv'
 import { EntidadEstado } from '../constant'
 import { AuditoriaEntity } from '@/common/entity/auditoria.entity'
-import { UsuarioRol } from '@/core/authorization/entity/usuario-rol.entity'
 import { EntidadVariables } from '../../entidad_variables/entity/entidad-variables.entity'
 
 dotenv.config()

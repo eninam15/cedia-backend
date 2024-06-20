@@ -8,7 +8,6 @@ import {
     Query,
     Req,
     UseGuards,
-    PreconditionFailedException,
   } from '@nestjs/common'
   
   import { VariablesService } from '../service/variables.service'

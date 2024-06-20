@@ -1,15 +1,9 @@
 import { ApiProperty } from '@nestjs/swagger'
 import {
-  CorreoLista,
-  IsEmail,
   IsNotEmpty,
-  ValidateNested,
   IsString,
 } from '@/common/validation'
-import { IsNumber, IsOptional } from 'class-validator'
-
-//import { PersonaDto } from './persona.dto'
-import { Type } from 'class-transformer'
+import { IsOptional } from 'class-validator'
 
 export class CrearSectorDto {
   @ApiProperty({ example: '1011' })

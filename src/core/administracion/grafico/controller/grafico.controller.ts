@@ -7,13 +7,11 @@ import {
     Post,
     Query,
     Req,
-    UseGuards,
-    PreconditionFailedException,
+    UseGuards
   } from '@nestjs/common'
   
   import { GraficoService } from '../service/grafico.service'
   import { BaseController } from '@/common/base'
-  import { CasbinGuard } from '../guards/casbin.guard'
   import { ParamIdDto } from '@/common/dto/params-id.dto'
   import { PaginacionQueryDto } from '@/common/dto/paginacion-query.dto'
   

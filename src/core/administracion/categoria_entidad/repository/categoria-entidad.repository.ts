@@ -2,7 +2,6 @@ import { Brackets, DataSource, EntityManager } from 'typeorm'
 import { Status } from '@/common/constants'
 import { Injectable } from '@nestjs/common'
 import { Categoria_Entidad } from '../entity/categoria_entidad.entity'
-import { CrearCategoriaEntidadDto } from '../dto/crear-categoria-entidad.dto'
 import { PaginacionQueryDto } from '@/common/dto/paginacion-query.dto'
 
 @Injectable()

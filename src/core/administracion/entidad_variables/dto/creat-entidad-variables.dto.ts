@@ -1,12 +1,9 @@
 import { ApiProperty } from '@nestjs/swagger'
 import {
-  CorreoLista,
-  IsEmail,
-  IsNotEmpty,
   ValidateNested,
   IsString,
 } from '@/common/validation'
-import { IsBoolean, IsNumber, IsOptional } from 'class-validator'
+import { IsBoolean, IsOptional } from 'class-validator'
 import { Type } from 'class-transformer'
 
 export class DynamicObject {

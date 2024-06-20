@@ -1,9 +1,7 @@
 import { BaseService } from '@/common/base'
 import {
   Inject,
-  Injectable,
-  NotFoundException,
-  PreconditionFailedException,
+  Injectable
 } from '@nestjs/common'
 
 import { TipoGraficoRepository } from '../repository/tipo-grafico.repository'

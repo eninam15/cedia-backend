@@ -1,7 +1,7 @@
 import { Module } from '@nestjs/common'
 import { ConfigModule, ConfigService } from '@nestjs/config'
 import { TypeOrmModule } from '@nestjs/typeorm'
-import { Usuario } from '../usuario/entity/usuario.entity'
+
 //Categoria Entidad
 import { CategoriaEntidadRepository} from './categoria_entidad/repository/categoria-entidad.repository'
 import { Categoria_Entidad} from './categoria_entidad/entity/categoria_entidad.entity'

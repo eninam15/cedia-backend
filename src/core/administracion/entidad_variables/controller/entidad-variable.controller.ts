@@ -8,7 +8,6 @@ import {
     Query,
     Req,
     UseGuards,
-    PreconditionFailedException,
   } from '@nestjs/common'
   
   import { BaseController } from '@/common/base'
@@ -98,9 +97,10 @@ import { ActualizarEntidadVariableDto } from '../dto/actualizar-entidad-variable
       const datosJson = entidadVariableDto.datosJson
       
         for (const objeto of datosJson) {
-          entidadVariableDto.idEntidad = objeto.ENTIDAD
           // Excluimos el campo ENTIDAD del json
           const { ENTIDAD, ...resto } = objeto
+
+          entidadVariableDto.idEntidad = ENTIDAD /*Codigo de entidad (al principo, luego se carga el id) */
           entidadVariableDto.datoRegistro = resto
     
           const registro = await this.entidadService.obtnerEntidadPorCodigoEntidad(entidadVariableDto.idEntidad)
