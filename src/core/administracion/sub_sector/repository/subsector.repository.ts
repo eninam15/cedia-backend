@@ -1,7 +1,7 @@
 import { Brackets, DataSource, EntityManager } from 'typeorm'
 import { Status } from '@/common/constants'
 import { Injectable } from '@nestjs/common'
-import { SubSector,VistasVisualizadas } from '../entity/sub_sector.entity'
+import { SubSector, VistasVisualizadas } from '../entity/sub_sector.entity'
 import { CrearSubSectorDto } from '../dto/crear-subsector.dto'
 import { ActualizarSubSectorDto } from '../dto/actualizar-subsector.dto'
 import { PaginacionQueryDto } from '@/common/dto/paginacion-query.dto'
@@ -21,7 +21,6 @@ export class SubSectorRepository {
         'subsector.nombreCorto',
         'subsector.codigoSubSector',
         'subsector.icono',
-        'subsector.tipoDatoGeneral',
         'subsector.vistasVisualizadas',
         'subsector.idSector',
         'subsector.idSector',
@@ -109,11 +108,16 @@ export class SubSectorRepository {
       .getOne()
   }
 
-  async buscarPorCodigoSubSectorDiferenteId(codigoSubSector: string,id:string) {
+  async buscarPorCodigoSubSectorDiferenteId(
+    codigoSubSector: string,
+    id: string
+  ) {
     return await this.dataSource
       .getRepository(SubSector)
       .createQueryBuilder('subsector')
-      .where('subsector.codigoSubSector = :codigoSubSector', { codigoSubSector })
+      .where('subsector.codigoSubSector = :codigoSubSector', {
+        codigoSubSector,
+      })
       .andWhere('subsector.id != :id', { id })
       .getOne()
   }
@@ -138,9 +142,9 @@ export class SubSectorRepository {
         'variables',
         'graficos',
       ])
-      .where({ estado: Status.ACTIVE, idSector: id, esEliminado:false}) 
-      //.andWhere('variables.esEliminado = :esEliminado', { esEliminado: false }) 
-      .getMany();
+      .where({ estado: Status.ACTIVE, idSector: id, esEliminado: false })
+      //.andWhere('variables.esEliminado = :esEliminado', { esEliminado: false })
+      .getMany()
   }
 
   async listarSubSectorVariablesItemPorIdSector(id: string) {
@@ -162,9 +166,9 @@ export class SubSectorRepository {
         'variables',
         'items',
       ])
-      .where({ estado: Status.ACTIVE, idSector: id, esEliminado:false}) 
-      //.andWhere('variables.esEliminado = :esEliminado', { esEliminado: false }) 
-      .getMany();
+      .where({ estado: Status.ACTIVE, idSector: id, esEliminado: false })
+      //.andWhere('variables.esEliminado = :esEliminado', { esEliminado: false })
+      .getMany()
   }
 
   async listarSubSectorPorIdSector(id: string) {
@@ -180,11 +184,14 @@ export class SubSectorRepository {
         'subsector.idSector',
         'subsector.estado',
       ])
-      .where({ estado: Status.ACTIVE, idSector: id, esEliminado:false}) 
-      .getMany();
+      .where({ estado: Status.ACTIVE, idSector: id, esEliminado: false })
+      .getMany()
   }
 
-  async listarTodosIdSector(id: string, paginacionQueryDto: PaginacionQueryDto) {
+  async listarTodosIdSector(
+    id: string,
+    paginacionQueryDto: PaginacionQueryDto
+  ) {
     const { limite, saltar, filtro, orden, sentido } = paginacionQueryDto
     const query = this.dataSource
       .getRepository(SubSector)
@@ -229,12 +236,11 @@ export class SubSectorRepository {
 
     query.andWhere(
       new Brackets((qb) => {
-        qb.orWhere({ esEliminado: false, idSector: id})
+        qb.orWhere({ esEliminado: false, idSector: id })
       })
     )
     return await query.getManyAndCount()
   }
-  
 
   async crear(
     subsectorDto: CrearSubSectorDto,
@@ -246,7 +252,8 @@ export class SubSectorRepository {
       datosSectoriales: subsectorDto.vistasVisualizadas.datosSectoriales,
       comparativaGGAA: subsectorDto.vistasVisualizadas.comparativaGGAA,
       cruceDeVariables: subsectorDto.vistasVisualizadas.cruceDeVariables,
-      georeferenciaDeVariables: subsectorDto.vistasVisualizadas.georeferenciaDeVariables,
+      georeferenciaDeVariables:
+        subsectorDto.vistasVisualizadas.georeferenciaDeVariables,
     }
 
     return await (
@@ -256,10 +263,10 @@ export class SubSectorRepository {
       new SubSector({
         nombre: subsectorDto?.nombre,
         nombreCorto: subsectorDto?.nombreCorto,
-        codigoSubSector:subsectorDto.codigoSubSector,
+        codigoSubSector: subsectorDto.codigoSubSector,
         icono: subsectorDto?.icono,
         //tipoDatoGeneral:subsectorDto.tipoDatoGeneral,
-        vistasVisualizadas:vistasVisualizadas,
+        vistasVisualizadas: vistasVisualizadas,
         idSector: subsectorDto?.idSector,
         esEliminado: false,
         usuarioCreacion: usuarioAuditoria,
@@ -281,10 +288,10 @@ export class SubSectorRepository {
       estado: subsectorDto.estado || undefined,
       nombre: subsectorDto.nombre || undefined,
       nombreCorto: subsectorDto.nombreCorto || undefined,
-      codigoSubSector:subsectorDto.codigoSubSector,
+      codigoSubSector: subsectorDto.codigoSubSector,
       icono: subsectorDto.icono || undefined,
       //tipoDatoGeneral:subsectorDto.tipoDatoGeneral,
-      vistasVisualizadas:subsectorDto.vistasVisualizadas,
+      vistasVisualizadas: subsectorDto.vistasVisualizadas,
       idSector: subsectorDto.idSector || undefined,
       usuarioModificacion: usuarioAuditoria,
       esEliminado: subsectorDto.esEliminado || undefined,
