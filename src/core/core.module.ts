@@ -1,0 +1,18 @@
+import { Module } from '@nestjs/common'
+import { AuthenticationModule } from './authentication/authentication.module'
+import { AuthorizationModule } from './authorization/authorization.module'
+import { ConfigCoreModule } from './config/config.module'
+import { ExternalServicesModule } from './external-services/external.module'
+import { AdministracionModule} from './administracion/administracion.module'
+
+@Module({
+  imports: [
+    ConfigCoreModule,
+    ExternalServicesModule,
+    AuthorizationModule,
+    AuthenticationModule,
+    AdministracionModule,
+  ],
+  exports: [ExternalServicesModule],
+})
+export class CoreModule {}

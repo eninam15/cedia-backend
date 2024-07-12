@@ -1,93 +1,94 @@
-# cedia-backend
+# Backend Centro de Datos - NestJS
 
+<p>
+  <a href="./">
+    <img src="https://img.shields.io/badge/version-v1.9.1-blue" alt="Versión">
+  </a>
+  <a href="./LICENSE">
+      <img src="https://img.shields.io/static/v1?label=license&message=LPG%20-%20Bolivia&color=green" alt="Licencia: LPG - Bolivia" />
+  </a>
+</p>
 
+## Recomendaciones
 
-## Getting started
+Para usar este proyecto como base de un nuevo proyecto, debe seguir los siguientes pasos:
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
-
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
-
-## Add your files
-
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/ee/gitlab-basics/add-file.html#add-a-file-using-the-command-line) or push an existing Git repository with the following command:
+- Crear nuevo proyecto en [Gitlab](https://gitlab.com/centro-datos) y clonarlo en local
+- Añadir este proyecto como otro origen, ejecutar dentro del nuevo proyecto:
 
 ```
-cd existing_repo
-git remote add origin https://gitlab.com/centro-datos/cedia-backend.git
-git branch -M main
-git push -uf origin main
+git remote add origin git@gitlab.com:centro-datos/cedia-backend.git
 ```
 
-## Integrate with your tools
+## Tecnologías
 
-- [ ] [Set up project integrations](https://gitlab.com/centro-datos/cedia-backend/-/settings/integrations)
+| Nombre      | Descripción                                                       | Sitio Web                  |
+| ----------- | ----------------------------------------------------------------- | -------------------------- |
+| NestJS      | Framework de Node.js con TypeScript para aplicaciones escalables. | https://nestjs.com         |
+| Jest        | Framework de prueba de JavaScript de fácil uso.                   | https://jestjs.io          |
+| Passport.js | Middleware de autenticación para Node.js.                         | http://www.passportjs.org  |
+| OpenAPI     | Estándar de descripción de API para documentación.                | https://www.openapis.org   |
+| TypeORM     | ORM para TypeScript y JavaScript para bases de datos.             | https://typeorm.io         |
+| PinoJs      | Registro eficiente para aplicaciones Node.js.                     | https://getpino.io         |
+| Casbin      | Biblioteca de control de acceso flexible.                         | https://casbin.org         |
+| PostgreSQL  | Sistema de gestión de bases de datos relacional.                  | https://www.postgresql.org |
+| Docker      | Plataforma de contenedorización para empaquetar aplicaciones.     | https://www.docker.com     |
 
-## Collaborate with your team
+## Funcionalidades
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/ee/user/project/merge_requests/merge_when_pipeline_succeeds.html)
+- Autenticación JWT
+- Refresh Token
+- Autorización (Roles, Módulos, Usuarios, Permisos)
+- Paramétricas
+- Proveedores de:
+  - Logger
+  - Reportes
+  - Manejo de errores
 
-## Test and Deploy
+## Documentación
 
-Use the built-in continuous integration in GitLab.
+Documentación relacionada con el proyecto:
 
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/index.html)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+1. [Instalación y Configuración](INSTALL.md)
+2. [Arquitectura](/docs/arquitectura.md)
+3. [Documentación de APIS](/docs/openapi.yaml)
+4. [Documentación de Permisos](/docs/permisos.md)
 
-***
+## Comandos útiles
 
-# Editing this README
+1. Crea la base de datos desde cero (con docker)
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+   ```bash
+   $ npm run db:create
+   ```
 
-## Suggestions for a good README
+2. Generación del diagrama ERD (deshabilitado hasta tener soporte para TypeOrm 0.3)
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+   [//]: # 'TODO: Actualizar soporte TypeOrm 0.3 para generar diagramas'
 
-## Name
-Choose a self-explaining name for your project.
+   ```bash
+   $ npm run db:diagram
+   ```
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+3. Generación de documentación
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+   ```bash
+   $ npm run compodoc
+   ```
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+## Changelog
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+1. Generar tag y archivo CHANGELOG. `patch (0.0.x) | minor (0.x.0) | major (x.0.0)`
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+   ```bash
+   $ npm run release -- --release-as patch
+   ```
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+2. Guardar los tags generados
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+   ```bash
+   $ git push --follow-tags origin master
+   ```
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
-
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
-
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
-
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
-
-## License
-For open source projects, say how it is licensed.
-
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+## Colaboradores
+   - Juan Carlos Condori Machicado
