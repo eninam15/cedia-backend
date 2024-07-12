@@ -30,8 +30,6 @@ import { PersonaRepository } from '../repository/persona.repository'
 import { RolRepository } from '@/core/authorization/repository/rol.repository'
 import { AuthorizationService } from '@/core/authorization/controller/authorization.service'
 import { UsuarioRolRepository } from '@/core/authorization/repository/usuario-rol.repository'
-import { MensajeriaService } from '@/core/external-services/mensajeria/mensajeria.service'
-import { SegipService } from '@/core/external-services/iop/segip/segip.service'
 import { MailerService } from '@/core/external-services/mailer/mailer.service'
 
 @Injectable()
@@ -45,10 +43,8 @@ export class UsuarioService extends BaseService {
     private rolRepositorio: RolRepository,
     @Inject(PersonaRepository)
     private personaRepositorio: PersonaRepository,
-    private readonly mensajeriaService: MensajeriaService,
     private readonly mailerService: MailerService,
     private readonly authorizationService: AuthorizationService,
-    private readonly segipServices: SegipService,
     private configService: ConfigService
   ) {
     super()
@@ -81,13 +77,7 @@ export class UsuarioService extends BaseService {
       throw new PreconditionFailedException(Messages.EXISTING_EMAIL)
     }
 
-    // Constrastación SEGIP
     const { roles } = usuarioDto
-    // const contrastaSegip = await this.segipServices.contrastar(persona)
-
-    // if (!contrastaSegip?.finalizado) {
-    //   throw new PreconditionFailedException(contrastaSegip?.mensaje)
-    // }
 
     const contrasena = TextService.generateShortRandomText()
     const datosCorreo = {
@@ -218,18 +208,18 @@ export class UsuarioService extends BaseService {
       const template =
         TemplateEmailService.armarPlantillaActivacionCuentaManual(urlActivacion)
 
-      if (usuarioNuevo.correoElectronico) {
-        await this.mensajeriaService
-          .sendEmail(
-            usuarioNuevo.correoElectronico,
-            Messages.NEW_USER_ACCOUNT_VERIFY,
-            template
-          )
-          .catch((err) => {
-            const mensaje = `Falló al enviar el correo de activación de cuenta`
-            this.logger.error(err, mensaje)
-          })
-      }
+      // if (usuarioNuevo.correoElectronico) {
+      //   await this.mensajeriaService
+      //     .sendEmail(
+      //       usuarioNuevo.correoElectronico,
+      //       Messages.NEW_USER_ACCOUNT_VERIFY,
+      //       template
+      //     )
+      //     .catch((err) => {
+      //       const mensaje = `Falló al enviar el correo de activación de cuenta`
+      //       this.logger.error(err, mensaje)
+      //     })
+      // }
       return usuarioNuevo
     }
     return await this.usuarioRepositorio.runTransaction(op)
@@ -285,18 +275,18 @@ export class UsuarioService extends BaseService {
     const template =
       TemplateEmailService.armarPlantillaRecuperacionCuenta(urlRecuperacion)
 
-    if (usuario.correoElectronico) {
-      await this.mensajeriaService
-        .sendEmail(
-          usuario.correoElectronico,
-          Messages.SUBJECT_EMAIL_ACCOUNT_LOCKED,
-          template
-        )
-        .catch((err) => {
-          const mensaje = `Falló al enviar el correo de recuperación de cuenta`
-          this.logger.error(err, mensaje)
-        })
-    }
+    // if (usuario.correoElectronico) {
+    //   await this.mensajeriaService
+    //     .sendEmail(
+    //       usuario.correoElectronico,
+    //       Messages.SUBJECT_EMAIL_ACCOUNT_LOCKED,
+    //       template
+    //     )
+    //     .catch((err) => {
+    //       const mensaje = `Falló al enviar el correo de recuperación de cuenta`
+    //       this.logger.error(err, mensaje)
+    //     })
+    // }
     return 'Búsqueda terminada'
   }
 
@@ -764,18 +754,18 @@ export class UsuarioService extends BaseService {
       const template =
         TemplateEmailService.armarPlantillaActivacionCuentaManual(urlActivacion)
 
-      if (usuario.correoElectronico) {
-        await this.mensajeriaService
-          .sendEmail(
-            usuario.correoElectronico,
-            Messages.NEW_USER_ACCOUNT_VERIFY,
-            template
-          )
-          .catch((error) => {
-            const mensaje = `Ocurrió un error al enviar el correo electrónico de activación de cuenta`
-            this.logger.error(error, mensaje)
-          })
-      }
+      // if (usuario.correoElectronico) {
+      //   await this.mensajeriaService
+      //     .sendEmail(
+      //       usuario.correoElectronico,
+      //       Messages.NEW_USER_ACCOUNT_VERIFY,
+      //       template
+      //     )
+      //     .catch((error) => {
+      //       const mensaje = `Ocurrió un error al enviar el correo electrónico de activación de cuenta`
+      //       this.logger.error(error, mensaje)
+      //     })
+      // }
 
       const usuarioActualizado = await this.usuarioRepositorio.buscarPorId(
         idUsuario,

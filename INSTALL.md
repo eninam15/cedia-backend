@@ -15,10 +15,10 @@
 
 ```bash
 # Clonación del proyecto
-git clone https://github.com/codeSoft2024/centro-datos-backend-admin.git
+git clone git@gitlab.com:centro-datos/cedia-backend.git
 
 # Ingresamos dentro de la carpeta del proyecto
-cd centro-datos-backend-admin
+cd cedia-backend
 
 # Cambiamos a la rama develop
 git checkout main
@@ -143,50 +143,11 @@ npm run seeds:run
 | `REFRESH_TOKEN_PATH`       | `/`               |                                                                                         |
 | `REFRESH_TOKEN_REVISIONS`  | `*/5 * * * *`     |                                                                                         |
 
-**Configuración para el servicio de Mensajería Electrónica (Alertín), si se utiliza en el sistema**
-
-| Variable    | Valor por defecto | Descripción                                                       |
-| ----------- | ----------------- | ----------------------------------------------------------------- |
-| `MSJ_URL`   |                   | URL de consumo al servicio de Mensajería Electrónico (Alertín).   |
-| `MSJ_TOKEN` |                   | TOKEN de consumo al servicio de Mensajería Electrónico (Alertín). |
-
-**Configuración para el servicio SEGIP de IOP, si corresponde**
-
-| Variable          | Valor por defecto | Descripción                                              |
-| ----------------- | ----------------- | -------------------------------------------------------- |
-| `IOP_SEGIP_URL`   |                   | URL de consumo al servicio interoperabilidad de SEGIP.   |
-| `IOP_SEGIP_TOKEN` |                   | Token de consumo al servicio interoperabilidad de SEGIP. |
-
-**Configuración para el servicio SIN de IOP, si corresponde**
-
-| Variable        | Valor por defecto | Descripción                                           |
-| --------------- | ----------------- | ----------------------------------------------------- |
-| `IOP_SIN_URL`   |                   | URL de consumo al Servicio de Impuestos Nacionales.   |
-| `IOP_SIN_TOKEN` |                   | Token de consumo al Servicio de Impuestos Nacionales. |
-
-**Configuración para la integracion de autenticación con Ciudadanía Digital**
-
-| Variable                        | Valor por defecto | Descripción |
-| ------------------------------- | ----------------- | ----------- |
-| `OIDC_ISSUER`                   |                   |             |
-| `OIDC_CLIENT_ID`                |                   |             |
-| `OIDC_CLIENT_SECRET`            |                   |             |
-| `OIDC_SCOPE`                    |                   |             |
-| `OIDC_REDIRECT_URI`             |                   |             |
-| `OIDC_POST_LOGOUT_REDIRECT_URI` |                   |             |
-| `SESSION_SECRET`                |                   |             |
-
 **Configurar la URL del frontend**
 
 | Variable       | Valor por defecto | Descripción                                                           |
 | -------------- | ----------------- | --------------------------------------------------------------------- |
 | `URL_FRONTEND` |                   | dominio en el que se encuentra levantado el frontend, si corresponde. |
-
-**Configuración para almacenamiento de archivos**
-
-| Variable           | Valor por defecto | Descripción                                                 |
-| ------------------ | ----------------- | ----------------------------------------------------------- |
-| `STORAGE_NFS_PATH` |                   | ruta en el que se almacenarán los archivos, si corresponde. |
 
 **Configuración de Logs**
 
@@ -204,12 +165,3 @@ npm run seeds:run
 | `LOG_LOKI_PASSWORD`       |                   | Indica la contraseña de usuario para autenticarse con el servicio de loki.                 |
 | `LOG_LOKI_BATCHING`       | `true`            | Habilitado el envío de logs por lote cuando se utiliza loki.                               |
 | `LOG_LOKI_BATCH_INTERVAL` | `5`               | Tiempo en segundos para el envío de logs con loki si `LOG_BATCHING=true`.                  |
-
-### Monitoreo de logs
-
-Para más info sobre los códigos de error ver el archivo [src/core/logger/README.md](./src/core/logger/README.md)
-
-Esta configuración es opcional y se utiliza para visualizar logs en tiempo real. Puede encontrar más información
-respecto al despliegue de estos servicios en el siguiente enlace:
-
-- [Proyectos Base / Utilidades / Gestión Logs](https://gitlab.agetic.gob.bo/agetic/agetic/proyectos-base/utilidades/gestion-logs)

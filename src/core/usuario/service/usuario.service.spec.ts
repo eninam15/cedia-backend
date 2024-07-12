@@ -14,9 +14,6 @@ import { ActualizarUsuarioRolDto } from '../dto/actualizar-usuario-rol.dto'
 import { UsuarioRolRepository } from '@/core/authorization/repository/usuario-rol.repository'
 import { AuthorizationService } from '@/core/authorization/controller/authorization.service'
 import { RolRepository } from '@/core/authorization/repository/rol.repository'
-import { MensajeriaService } from '@/core/external-services/mensajeria/mensajeria.service'
-import { MensajeriaModule } from '@/core/external-services/mensajeria/mensajeria.module'
-import { SegipService } from '@/core/external-services/iop/segip/segip.service'
 
 const resUsuarioList = {
   id: '1e9215f2-47cd-45e4-a593-4289413503e0',
@@ -200,18 +197,12 @@ describe('UsuarioService', () => {
             ]),
           },
         },
-        {
-          provide: MensajeriaService,
-          useValue: {
-            sendEmail: jest.fn(() => ({ finalizado: true })),
-          },
-        },
-        {
-          provide: SegipService,
-          useValue: {
-            contrastar: jest.fn(() => ({ finalizado: true })),
-          },
-        },
+        // {
+        //   provide: MensajeriaService,
+        //   useValue: {
+        //     sendEmail: jest.fn(() => ({ finalizado: true })),
+        //   },
+        // },
         {
           provide: PersonaRepository,
           useValue: {},
@@ -227,7 +218,7 @@ describe('UsuarioService', () => {
           useValue: {},
         },
       ],
-      imports: [MensajeriaModule],
+      imports: [],
     }).compile()
 
     service = module.get<UsuarioService>(UsuarioService)

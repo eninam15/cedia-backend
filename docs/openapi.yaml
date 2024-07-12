@@ -1,12 +1,12 @@
 openapi: 3.0.0
 info:
-  title: Backend Base NestJS
+  title: Backend Centro de Datos NestJS
   version: '1.0'
-  description: Documentación Backend base - NestJS
+  description: Documentación Centro de Datos - NestJS
   contact:
-    name: agetic@agetic.gob.bo
+    name: juanc.com@gmail.com
 servers:
-  - url: 'https://base.agcs.agetic.gob.bo/ws/api'
+  - url: ''
 paths:
   /estado:
     get:
