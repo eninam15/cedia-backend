@@ -265,6 +265,7 @@ export class SectorRepository {
         'entidad.codigoEntidad',
         'entidad.codigoDepartamento',
         'entidad.nombre',
+        'entidad.nombreGam',
       ])
 
     // Condición de filtro por vista
