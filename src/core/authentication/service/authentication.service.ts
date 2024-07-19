@@ -13,7 +13,6 @@ import { CambioRolDto } from '../dto/index.dto'
 import { Usuario } from '@/core/usuario/entity/usuario.entity'
 import { PersonaService } from '@/core/usuario/service/persona.service'
 import { UsuarioService } from '@/core/usuario/service/usuario.service'
-import { MensajeriaService } from '@/core/external-services/mensajeria/mensajeria.service'
 import { PersonaDto } from '@/core/usuario/dto/persona.dto'
 
 @Injectable()
@@ -24,7 +23,6 @@ export class AuthenticationService extends BaseService {
     private readonly usuarioService: UsuarioService,
     private readonly jwtService: JwtService,
     private readonly refreshTokensService: RefreshTokensService,
-    private readonly mensajeriaService: MensajeriaService,
     @Inject(ConfigService) private readonly configService: ConfigService
   ) {
     super()
@@ -58,11 +56,11 @@ export class AuthenticationService extends BaseService {
     const template =
       TemplateEmailService.armarPlantillaBloqueoCuenta(urlDesbloqueo)
 
-    await this.mensajeriaService.sendEmail(
-      usuario.correoElectronico ?? '',
-      Messages.SUBJECT_EMAIL_ACCOUNT_LOCKED,
-      template
-    )
+    // await this.mensajeriaService.sendEmail(
+    //   usuario.correoElectronico ?? '',
+    //   Messages.SUBJECT_EMAIL_ACCOUNT_LOCKED,
+    //   template
+    // )
     return true
   }
 

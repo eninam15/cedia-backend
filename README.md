@@ -1,4 +1,4 @@
-# Backend Base - NestJS
+# Backend Centro de Datos - NestJS
 
 <p>
   <a href="./">
@@ -13,17 +13,11 @@
 
 Para usar este proyecto como base de un nuevo proyecto, debe seguir los siguientes pasos:
 
-- Crear nuevo proyecto en [Gitlab](https://gitlab.agetic.gob.bo/projects/new) y clonarlo en local
+- Crear nuevo proyecto en [Gitlab](https://gitlab.com/centro-datos) y clonarlo en local
 - Añadir este proyecto como otro origen, ejecutar dentro del nuevo proyecto:
 
 ```
-git remote add origin2 git@gitlab.agetic.gob.bo:agetic/agetic/proyectos-base/agetic-nestjs-base-backend.git
-```
-
-- Descargar los commits desde el 2.º origen, ejecutar
-
-```
-git pull origin2 master --allow-unrelated-histories
+git remote add origin git@gitlab.com:centro-datos/cedia-backend.git
 ```
 
 ## Tecnologías
@@ -43,12 +37,9 @@ git pull origin2 master --allow-unrelated-histories
 ## Funcionalidades
 
 - Autenticación JWT
-- Autenticación con Ciudadanía Digital
 - Refresh Token
 - Autorización (Roles, Módulos, Usuarios, Permisos)
 - Paramétricas
-- Clientes para Interoperabilidad (SEGIP, SIN)
-- Cliente para Mensajería Electrónica
 - Proveedores de:
   - Logger
   - Reportes
@@ -100,10 +91,4 @@ Documentación relacionada con el proyecto:
    ```
 
 ## Colaboradores
-
-
-## Licencia
-
-[LGP-Bolivia](LICENSE).
-
-## Información de contacto
+   - Juan Carlos Condori machicado 

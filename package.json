@@ -1,8 +1,8 @@
 {
-  "name": "agetic-nestjs-base-backend",
+  "name": "centro-datos-backend",
   "version": "1.11.0",
-  "description": "Backend base con Nest.js, TypeORM y TypeScript",
-  "author": "agetic@agetic.gob.bo",
+  "description": "Backend Centro de Datos con Nest.js, TypeORM y TypeScript",
+  "author": "juanc.com@gmail.com",
   "private": true,
   "license": "LPG-Bolivia",
   "scripts": {

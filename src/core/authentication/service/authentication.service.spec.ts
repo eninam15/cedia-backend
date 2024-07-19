@@ -14,7 +14,6 @@ import { PersonaService } from '@/core/usuario/service/persona.service'
 import { PersonaRepository } from '@/core/usuario/repository/persona.repository'
 import { UsuarioRolRepository } from '@/core/authorization/repository/usuario-rol.repository'
 import { RolRepository } from '@/core/authorization/repository/rol.repository'
-import { MensajeriaService } from '@/core/external-services/mensajeria/mensajeria.service'
 import { UsuarioService } from '@/core/usuario/service/usuario.service'
 import { PersonaDto } from '@/core/usuario/dto/persona.dto'
 
@@ -113,12 +112,6 @@ describe('AuthenticationService', () => {
           useValue: {
             create: jest.fn(() => refreshToken),
             createAccessToken: jest.fn(() => refreshToken),
-          },
-        },
-        {
-          provide: MensajeriaService,
-          useValue: {
-            sendEmail: jest.fn(() => ({ finalizado: true })),
           },
         },
         {
