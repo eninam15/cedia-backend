@@ -100,10 +100,31 @@ export class Variables extends AuditoriaEntity {
   })
   graficos: Grafico
 
+  /*------------------Union con grafico tipo PDF --------------------- */
+  @Column({
+    name: 'id_grafico_pdf',
+    type: 'bigint',
+    nullable: true,
+    comment: 'clave foránea que referencia la tabla grafico para reporte PDF',
+  })
+  idGraficoPdf: string
+
+  @ManyToOne(() => Grafico, (grafico) => grafico.variablesPdf, {
+    nullable: true,
+  })
+  @JoinColumn({
+    name: 'id_grafico_pdf',
+    referencedColumnName: 'id',
+  })
+  graficoPdf: Grafico
+
   @OneToMany(() => Items, (items) => items.variables)
   items: Items[]
 
-  @OneToMany(() => EntidadVariables, (entidadVariables) => entidadVariables.variables)
+  @OneToMany(
+    () => EntidadVariables,
+    (entidadVariables) => entidadVariables.variables
+  )
   entidadVariables: EntidadVariables[]
 
   /*Codigos para la llave foranea */

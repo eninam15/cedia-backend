@@ -228,6 +228,8 @@ export class SectorRepository {
       .innerJoin('graficos.tipoGrafico', 'tipoGrafico')
       .innerJoin('variables.entidadVariables', 'entidadVariables')
       .innerJoin('entidadVariables.entidad', 'entidad')
+      .leftJoin('variables.graficoPdf', 'graficoPdf')
+      .leftJoin('graficoPdf.tipoGrafico', 'tipoGraficoPdf')
       .select([
         'subSector.id',
         'subSector.nombre',
@@ -257,6 +259,13 @@ export class SectorRepository {
 
         'tipoGrafico.id',
         'tipoGrafico.descripcion',
+
+        'graficoPdf.id',
+        'graficoPdf.titulo',
+        'graficoPdf.ancho',
+
+        'tipoGraficoPdf.id',
+        'tipoGraficoPdf.descripcion',
 
         'entidadVariables.id',
         'entidadVariables.datoRegistro',
