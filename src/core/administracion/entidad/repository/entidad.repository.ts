@@ -260,7 +260,9 @@ export class EntidadRepository {
         'nivelGobierno.id',
         'nivelGobierno.nombreCorto',
       ])
+
       .where({ estado: Status.ACTIVE })
+      .orderBy('entidad.codigoEntidad', 'ASC')
       .getMany()
   }
 

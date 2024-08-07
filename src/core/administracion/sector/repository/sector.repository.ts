@@ -276,8 +276,13 @@ export class SectorRepository {
         'entidad.nombre',
         'entidad.nombreGam',
       ])
+      .where('subSector.esEliminado = :esEliminado', { esEliminado: false })
+      .andWhere('sector.esEliminado = :esEliminado', { esEliminado: false })
+      .andWhere('variables.esEliminado = :esEliminado', { esEliminado: false })
+      .andWhere('items.esEliminado = :esEliminado', { esEliminado: false })
+      .andWhere('graficos.esEliminado = :esEliminado', { esEliminado: false })
+      .andWhere('entidad.esEliminado = :esEliminado', { esEliminado: false })
 
-    // Condición de filtro por vista
     if (vista) {
       queryBuilder = queryBuilder.andWhere(
         `subSector.vistasVisualizadas ->> :vista = 'true'`,
@@ -300,6 +305,7 @@ export class SectorRepository {
       })
     }
 
+    queryBuilder = queryBuilder.orderBy('variables.id', 'ASC')
     return await queryBuilder.getMany()
   }
 
