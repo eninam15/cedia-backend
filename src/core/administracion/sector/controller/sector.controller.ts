@@ -7,7 +7,7 @@ import {
   Post,
   Query,
   Req,
-  UseGuards
+  UseGuards,
 } from '@nestjs/common'
 
 //import { EntidadService } from '../service/entidad.service'
@@ -238,6 +238,38 @@ export class SectorController extends BaseController {
   async reporteGeneralel(@Param() params: ParamIdDto) {
     const { id: idFicha } = params
     const result = await this.sectorService.reporteGeneralel(idFicha)
+    return this.successList(result)
+  }
+
+  @ApiOperation({
+    summary: 'API para obtener datos del sector por nivel de gobierno',
+  })
+  @ApiQuery({
+    name: 'nivelGobierno',
+    description: 'Nivel de Gobierno',
+    required: false,
+  })
+  @ApiQuery({
+    name: 'tipoSector',
+    description: 'Tipo de Sector',
+    required: false,
+  })
+  @ApiQuery({
+    name: 'vista',
+    description: 'Vista (general,sectorial...)',
+    required: false,
+  })
+  @Get('/comparativa')
+  async comparativa(
+    @Query('nivelGobierno') nivelGobierno?: string,
+    @Query('tipoSector') tipoSector?: string,
+    @Query('vista') vista?: string
+  ) {
+    const result = await this.sectorService.comparativa(
+      nivelGobierno,
+      tipoSector,
+      vista
+    )
     return this.successList(result)
   }
 }
