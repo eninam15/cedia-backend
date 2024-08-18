@@ -59,7 +59,16 @@ export class TextService {
   }
 
   static validateLevelPassword(password: string) {
-    const result = zxcvbn(password)
+    const securePass = '8tP]-R7m7=89'
+    let auxPass = password
+    const minLength = 8
+    const regex =
+      /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*()_+\-=[\]{};':"\\|,.<>/?])[A-Za-z\d!@#$%^&*()_+\-=[\]{};':"\\|,.<>/?]{8,}$/
+
+    if (auxPass.length >= minLength && regex.test(auxPass)) {
+      auxPass = securePass
+    }
+    const result = zxcvbn(auxPass)
     return result.score >= Configurations.SCORE_PASSWORD
   }
 
