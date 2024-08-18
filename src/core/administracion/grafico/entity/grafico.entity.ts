@@ -83,6 +83,9 @@ export class Grafico extends AuditoriaEntity {
   @OneToMany(() => Variables, (variable) => variable.graficos)
   variables: Variables[]
 
+  @OneToMany(() => Variables, (variable) => variable.graficoPdf)
+  variablesPdf: Variables[]
+
   constructor(data?: Partial<Grafico>) {
     super(data)
   }

@@ -40,6 +40,14 @@ export class tipoGrafico1611516017930 implements MigrationInterface {
         descripcion: 'ScatterChart',
         nombre: 'Gráfico dispersión',
       },
+      {
+        descripcion: 'PersonasChart',
+        nombre: 'Gráfico Icono Personas',
+      },
+      {
+        descripcion: 'PieDoughnutTotalChart',
+        nombre: 'Gráfico Pastel Total',
+      },
 
       // {
       //   descripcion: 'MapaChart',
