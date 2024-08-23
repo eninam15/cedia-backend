@@ -18,7 +18,6 @@ export class ActualizarVariablesDto {
   @IsOptional()
   posicion?: string | null
 
-
   @ApiProperty()
   @IsOptional()
   esEliminado?: boolean | null
@@ -31,4 +30,7 @@ export class ActualizarVariablesDto {
   @IsOptional()
   idGrafico?: string | null
 
+  @ApiProperty()
+  @IsOptional()
+  idGraficoPdf?: string | null
 }
