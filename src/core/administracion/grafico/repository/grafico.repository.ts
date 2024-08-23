@@ -5,7 +5,6 @@ import { Grafico } from '../entity/grafico.entity'
 import { CrearGraficoDto } from '../dto/crear-grafico.dto'
 import { ActualizarGraficoDto } from '../dto/actualizar-grafico.dto'
 
-
 import { PaginacionQueryDto } from '@/common/dto/paginacion-query.dto'
 
 @Injectable()
@@ -79,7 +78,6 @@ export class GraficoRepository {
     return await query.getManyAndCount()
   }
 
- 
   async buscarPorTituloGrafico(titulo: string, transaction?: EntityManager) {
     const repo = transaction
       ? transaction.getRepository(Grafico)
@@ -110,7 +108,7 @@ export class GraficoRepository {
       new Grafico({
         titulo: graficoDto?.titulo,
         colorFondoTitulo: graficoDto?.colorFondoTitulo,
-        ancho:graficoDto.ancho,
+        ancho: graficoDto.ancho,
         idTipoGrafico: graficoDto?.idTipoGrafico,
         esEliminado: false,
         usuarioCreacion: usuarioAuditoria,
@@ -132,17 +130,11 @@ export class GraficoRepository {
       estado: graficoDto.estado || undefined,
       titulo: graficoDto.titulo || undefined,
       colorFondoTitulo: graficoDto.colorFondoTitulo || undefined,
-      ancho:graficoDto.ancho || undefined,
+      ancho: graficoDto.ancho || undefined,
       idTipoGrafico: graficoDto.idTipoGrafico || undefined,
       esEliminado: graficoDto.esEliminado || undefined,
       usuarioModificacion: usuarioAuditoria,
     })
     return await repo.update(id, datosActualizar)
   }
-
-
-
-  
-
- 
 }

@@ -422,7 +422,7 @@ export class SectorRepository {
       .leftJoin('variables.graficoPdf', 'graficoPdf')
       .leftJoin('graficoPdf.tipoGrafico', 'tipoGraficoPdf')
       .innerJoin('entidad.nivelGobierno', 'nivelGobierno')
-      //   .innerJoin('entidad.categoria', 'categoria')
+      .leftJoin('entidad.categoria', 'categoria')
       .select([
         'subSector.id',
         'subSector.nombre',
@@ -469,8 +469,8 @@ export class SectorRepository {
         'entidad.nombre',
         'entidad.nombreGam',
 
-        // 'categoria.id',
-        // 'categoria.nombre',
+        'categoria.id',
+        'categoria.nombre',
       ])
 
       .where('subSector.esEliminado = :esEliminado', { esEliminado: false })
