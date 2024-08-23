@@ -8,7 +8,7 @@ import { Configurations } from '@/common/params'
 import { Messages } from '@/common/constants/response-messages'
 import dayjs from 'dayjs'
 import { ConfigService } from '@nestjs/config'
-import { TemplateEmailService } from '@/common/templates/templates-email.service'
+// import { TemplateEmailService } from '@/common/templates/templates-email.service'
 import { CambioRolDto } from '../dto/index.dto'
 import { Usuario } from '@/core/usuario/entity/usuario.entity'
 import { PersonaService } from '@/core/usuario/service/persona.service'
@@ -49,12 +49,12 @@ export class AuthenticationService extends BaseService {
       fechaBloqueo.toDate()
     )
     // enviar código por email
-    const urlDesbloqueo = `${this.configService.get(
-      'URL_FRONTEND'
-    )}/desbloqueo?q=${codigo}`
+    // const urlDesbloqueo = `${this.configService.get(
+    //   'URL_FRONTEND'
+    // )}/desbloqueo?q=${codigo}`
 
-    const template =
-      TemplateEmailService.armarPlantillaBloqueoCuenta(urlDesbloqueo)
+    // const template =
+    //   TemplateEmailService.armarPlantillaBloqueoCuenta(urlDesbloqueo)
 
     // await this.mensajeriaService.sendEmail(
     //   usuario.correoElectronico ?? '',

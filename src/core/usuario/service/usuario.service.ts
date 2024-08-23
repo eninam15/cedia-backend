@@ -205,8 +205,8 @@ export class UsuarioService extends BaseService {
         transaction
       )
 
-      const template =
-        TemplateEmailService.armarPlantillaActivacionCuentaManual(urlActivacion)
+      // const template =
+      //   TemplateEmailService.armarPlantillaActivacionCuentaManual(urlActivacion)
 
       // if (usuarioNuevo.correoElectronico) {
       //   await this.mensajeriaService
@@ -264,16 +264,16 @@ export class UsuarioService extends BaseService {
     }
 
     const codigo = TextService.generateUuid()
-    const urlRecuperacion = `${this.configService.get(
-      'URL_FRONTEND'
-    )}/recuperacion?q=${codigo}`
+    // const urlRecuperacion = `${this.configService.get(
+    //   'URL_FRONTEND'
+    // )}/recuperacion?q=${codigo}`
 
     // this.logger.info(`📩 urlRecuperacion: ${urlRecuperacion}`)
 
     await this.actualizarDatosRecuperacion(usuario.id, codigo)
 
-    const template =
-      TemplateEmailService.armarPlantillaRecuperacionCuenta(urlRecuperacion)
+    // const template =
+    //   TemplateEmailService.armarPlantillaRecuperacionCuenta(urlRecuperacion)
 
     // if (usuario.correoElectronico) {
     //   await this.mensajeriaService
@@ -738,9 +738,9 @@ export class UsuarioService extends BaseService {
 
     const op = async (transaction: EntityManager) => {
       const codigo = TextService.generateUuid()
-      const urlActivacion = `${this.configService.get(
-        'URL_FRONTEND'
-      )}/activacion?q=${codigo}`
+      // const urlActivacion = `${this.configService.get(
+      //   'URL_FRONTEND'
+      // )}/activacion?q=${codigo}`
 
       // this.logger.info(`📩 urlActivacion nuevo: ${urlActivacion}`)
 
@@ -751,8 +751,8 @@ export class UsuarioService extends BaseService {
         transaction
       )
 
-      const template =
-        TemplateEmailService.armarPlantillaActivacionCuentaManual(urlActivacion)
+      // const template =
+      //   TemplateEmailService.armarPlantillaActivacionCuentaManual(urlActivacion)
 
       // if (usuario.correoElectronico) {
       //   await this.mensajeriaService
