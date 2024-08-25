@@ -111,6 +111,15 @@ export class Persona extends AuditoriaEntity {
   genero?: string | null
 
   @Column({
+    length: 1000,
+    type: 'varchar',
+    nullable: true,
+    comment:
+      'Avatar, imagen avatar de la persona',
+  })
+  avatar?: string | null
+
+  @Column({
     length: 255,
     type: 'varchar',
     nullable: true,

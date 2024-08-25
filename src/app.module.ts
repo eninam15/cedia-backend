@@ -10,6 +10,8 @@ import { LoggerMiddleware } from '@/common/middlewares'
 import { LoggerModule } from '@/core/logger'
 import packageJson from '../package.json'
 import { TimeoutInterceptor } from '@/common/interceptors'
+import { ServeStaticModule } from '@nestjs/serve-static'
+import { join } from 'path'
 
 import dotenv from 'dotenv'
 dotenv.config()
@@ -39,6 +41,10 @@ dotenv.config()
       auditParams: {
         context: process.env.LOG_AUDIT,
       },
+    }),
+    ServeStaticModule.forRoot({
+      rootPath: join(__dirname, '..', '..',  'uploads'),
+      serveRoot: '/files/',
     }),
     ConfigModule.forRoot(),
     ScheduleModule.forRoot(),

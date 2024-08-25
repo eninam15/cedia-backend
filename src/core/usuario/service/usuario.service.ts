@@ -356,6 +356,16 @@ export class UsuarioService extends BaseService {
     return { id: usuarioActualizado.id }
   }
 
+  async uploadAvatar(idUsuario, file) {
+    const usuario = await this.usuarioRepositorio.buscarPorId(
+      idUsuario
+    )
+    if (!usuario) {
+      throw new NotFoundException(Messages.INVALID_USER)
+    }
+    return await this.personaRepositorio.actualizaAvatar(usuario.idPersona, file.filename)
+  }
+
   async crearConCiudadania(
     usuarioDto: CrearUsuarioCiudadaniaDto,
     usuarioAuditoria: string
