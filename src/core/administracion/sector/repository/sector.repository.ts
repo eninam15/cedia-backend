@@ -207,6 +207,7 @@ export class SectorRepository {
         // 'sector.tipoSector',
       ])
       .where({ estado: Status.ACTIVE })
+      .where('sector.esEliminado = :esEliminado', { esEliminado: false })
 
       .getMany()
   }
