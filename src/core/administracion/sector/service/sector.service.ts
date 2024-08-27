@@ -178,4 +178,16 @@ export class SectorService extends BaseService {
   async reporteGeneralel(idFicha: string) {
     return await this.sectorRepositorio.reporteGeneralel(idFicha)
   }
+
+  async comparativa(
+    nivelGobierno?: string,
+    tipoSector?: string,
+    vista?: string
+  ) {
+    return await this.sectorRepositorio.comparativa(
+      nivelGobierno,
+      tipoSector,
+      vista
+    )
+  }
 }

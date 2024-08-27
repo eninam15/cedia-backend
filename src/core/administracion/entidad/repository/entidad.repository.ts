@@ -57,6 +57,9 @@ export class EntidadRepository {
       .skip(saltar)
 
     switch (orden) {
+      case 'codigoEntidad':
+        query.addOrderBy('entidad.codigoEntidad', sentido)
+        break
       case 'nombre':
         query.addOrderBy('entidad.nombre', sentido)
         break
@@ -186,6 +189,7 @@ export class EntidadRepository {
       .getRepository(Entidad)
       .createQueryBuilder('entidad')
       .where({ codigoEntidad: codigoEntidad })
+      .andWhere('entidad.esEliminado = :esEliminado', { esEliminado: false })
       .getOne()
   }
   async buscarPorCodigoEntidadDiferenteID(codigoEntidad: string, id: string) {
@@ -259,10 +263,13 @@ export class EntidadRepository {
         'entidad.nombreGam',
         'nivelGobierno.id',
         'nivelGobierno.nombreCorto',
+
+        'categoria.id',
+        'categoria.nombre',
       ])
 
       .where({ estado: Status.ACTIVE })
-      .orderBy('entidad.codigoEntidad', 'ASC')
+      .orderBy('categoria.nombre', 'ASC')
       .getMany()
   }
 

@@ -63,7 +63,9 @@ export class VariablesRepository {
     if (filtro) {
       query.andWhere(
         new Brackets((qb) => {
-          qb.orWhere('variables.nombre ilike :filtro', { filtro: `%${filtro}%` })
+          qb.orWhere('variables.nombre ilike :filtro', {
+            filtro: `%${filtro}%`,
+          })
         })
       )
     }
@@ -75,7 +77,7 @@ export class VariablesRepository {
     )
     return await query.getManyAndCount()
   }
-  
+
   async listarVariablesPorIdSubSector(id: string) {
     return await this.dataSource
       .getRepository(Variables)
@@ -86,8 +88,8 @@ export class VariablesRepository {
         'variables.nombreCorto',
         'variables.estado',
       ])
-      .where({ estado: Status.ACTIVE, idSubsector: id, esEliminado:false}) 
-      .getMany();
+      .where({ estado: Status.ACTIVE, idSubsector: id, esEliminado: false })
+      .getMany()
   }
 
   async buscarPorNombreVariables(nombre: string, transaction?: EntityManager) {
@@ -112,21 +114,22 @@ export class VariablesRepository {
     variablesDto: CrearVariablesDto,
     usuarioAuditoria: string,
     transaction?: EntityManager
-  ) {
-    return await (
+  ): Promise<Variables> {
+    const repository =
       transaction?.getRepository(Variables) ??
       this.dataSource.getRepository(Variables)
-    ).save(
-      new Variables({
-        nombre: variablesDto?.nombre,
-        nombreCorto: variablesDto?.nombreCorto,
-        posicion: variablesDto?.posicion,
-        idSubsector: variablesDto?.idSubSector,
-        idGrafico: variablesDto?.idGrafico,
-        esEliminado: false,
-        usuarioCreacion: usuarioAuditoria,
-      })
-    )
+
+    const nuevaVariable = new Variables()
+    nuevaVariable.nombre = variablesDto?.nombre
+    nuevaVariable.nombreCorto = variablesDto?.nombreCorto
+    nuevaVariable.posicion = variablesDto?.posicion
+    nuevaVariable.idSubsector = variablesDto?.idSubSector
+    nuevaVariable.idGrafico = variablesDto?.idGrafico
+    nuevaVariable.idGraficoPdf = variablesDto?.idGraficoPdf
+    nuevaVariable.esEliminado = variablesDto?.esEliminado || false
+    nuevaVariable.usuarioCreacion = usuarioAuditoria
+
+    return await repository.save(nuevaVariable)
   }
 
   async actualizar(
@@ -151,6 +154,4 @@ export class VariablesRepository {
     })
     return await repo.update(id, datosActualizar)
   }
-
-
 }

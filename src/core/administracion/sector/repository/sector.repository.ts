@@ -207,6 +207,7 @@ export class SectorRepository {
         // 'sector.tipoSector',
       ])
       .where({ estado: Status.ACTIVE })
+      .where('sector.esEliminado = :esEliminado', { esEliminado: false })
 
       .getMany()
   }
@@ -401,6 +402,105 @@ export class SectorRepository {
         'entidad.nombre',
       ])
       .where('sector.id = :idFicha', { idFicha })
+    return await queryBuilder.getMany()
+  }
+
+  async comparativa(
+    nivelGobierno?: string,
+    tipoSector?: string,
+    vista?: string
+  ) {
+    let queryBuilder = this.dataSource
+      .getRepository(SubSector)
+      .createQueryBuilder('subSector')
+      .innerJoin('subSector.sector', 'sector')
+      .innerJoin('subSector.variables', 'variables')
+      .innerJoin('variables.items', 'items')
+      .innerJoin('variables.graficos', 'graficos')
+      .innerJoin('graficos.tipoGrafico', 'tipoGrafico')
+      .innerJoin('variables.entidadVariables', 'entidadVariables')
+      .innerJoin('entidadVariables.entidad', 'entidad')
+      .leftJoin('variables.graficoPdf', 'graficoPdf')
+      .leftJoin('graficoPdf.tipoGrafico', 'tipoGraficoPdf')
+      .innerJoin('entidad.nivelGobierno', 'nivelGobierno')
+      .leftJoin('entidad.categoria', 'categoria')
+      .select([
+        'subSector.id',
+        'subSector.nombre',
+        'subSector.icono',
+        'subSector.vistasVisualizadas',
+
+        'sector.nombre',
+        'sector.nombreCorto',
+        'sector.colorPrimario',
+        'sector.colorSecundario',
+
+        'variables.id',
+        'variables.nombre',
+        'variables.nombreCorto',
+        'variables.posicion',
+
+        'items.id',
+        'items.nombre',
+        'items.nombreCorto',
+        'items.color',
+        'items.icono',
+        'items.esAgrupador',
+
+        'graficos.id',
+        'graficos.titulo',
+        'graficos.ancho',
+
+        'tipoGrafico.id',
+        'tipoGrafico.descripcion',
+
+        'graficoPdf.id',
+        'graficoPdf.titulo',
+        'graficoPdf.ancho',
+
+        'tipoGraficoPdf.id',
+        'tipoGraficoPdf.descripcion',
+
+        'entidadVariables.id',
+        'entidadVariables.datoRegistro',
+
+        'entidad.id',
+        'entidad.codigoEntidad',
+        'entidad.codigoDepartamento',
+        'entidad.nombre',
+        'entidad.nombreGam',
+
+        'categoria.id',
+        'categoria.nombre',
+      ])
+
+      .where('subSector.esEliminado = :esEliminado', { esEliminado: false })
+      .andWhere('sector.esEliminado = :esEliminado', { esEliminado: false })
+      .andWhere('variables.esEliminado = :esEliminado', { esEliminado: false })
+      .andWhere('items.esEliminado = :esEliminado', { esEliminado: false })
+      .andWhere('graficos.esEliminado = :esEliminado', { esEliminado: false })
+      .andWhere('entidad.esEliminado = :esEliminado', { esEliminado: false })
+
+    if (vista) {
+      queryBuilder = queryBuilder.andWhere(
+        `subSector.vistasVisualizadas ->> :vista = 'true'`,
+        { vista }
+      )
+    }
+    if (tipoSector) {
+      queryBuilder = queryBuilder.andWhere(`sector.id IN (:...tipoSector)`, {
+        tipoSector: [tipoSector].filter(Boolean),
+      })
+    }
+    if (nivelGobierno) {
+      queryBuilder = queryBuilder.andWhere(
+        `nivelGobierno.nombreCorto = :nivelGobierno`,
+        {
+          nivelGobierno,
+        }
+      )
+    }
+    queryBuilder = queryBuilder.orderBy('variables.id', 'ASC')
     return await queryBuilder.getMany()
   }
 }

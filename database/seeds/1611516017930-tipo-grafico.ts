@@ -48,6 +48,22 @@ export class tipoGrafico1611516017930 implements MigrationInterface {
         descripcion: 'PieDoughnutTotalChart',
         nombre: 'Gráfico Pastel Total',
       },
+      {
+        descripcion: 'IconosChart',
+        nombre: 'Gráfico iconos',
+      },
+      {
+        descripcion: 'BarDouble',
+        nombre: 'Gráfico Barra Personalizada',
+      },
+      {
+        descripcion: 'SaludEducacion',
+        nombre: 'Gráfico Salud Educación',
+      },
+      {
+        descripcion: 'BarWorldComparativa',
+        nombre: 'Gráfico Comparativa Barras',
+      },
 
       // {
       //   descripcion: 'MapaChart',

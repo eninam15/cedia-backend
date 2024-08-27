@@ -1,9 +1,6 @@
 import { BaseService } from '@/common/base'
-import {
-  Inject,
-  Injectable
-} from '@nestjs/common'
-import { GraficoRepository} from '../repository/grafico.repository'
+import { Inject, Injectable } from '@nestjs/common'
+import { GraficoRepository } from '../repository/grafico.repository'
 import { PaginacionQueryDto } from '@/common/dto/paginacion-query.dto'
 import { CrearGraficoDto } from '../dto/crear-grafico.dto'
 import { ActualizarGraficoDto } from '../dto/actualizar-grafico.dto'
@@ -25,8 +22,6 @@ export class GraficoService extends BaseService {
     return await this.graficoRepositorio.listarTodos(paginacionQueryDto)
   }
 
-  
-
   async crear(graficoDto: CrearGraficoDto, usuarioAuditoria: string) {
     return await this.graficoRepositorio.crear(graficoDto, usuarioAuditoria)
   }
@@ -42,6 +37,4 @@ export class GraficoService extends BaseService {
       usuarioAuditoria
     )
   }
-
-  
 }
