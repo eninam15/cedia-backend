@@ -44,7 +44,7 @@ dotenv.config()
     }),
     ServeStaticModule.forRoot({
       rootPath: join(__dirname, '..', '..',  'uploads'),
-      serveRoot: '/files/',
+      serveRoot: '/uploads/',
     }),
     ConfigModule.forRoot(),
     ScheduleModule.forRoot(),
