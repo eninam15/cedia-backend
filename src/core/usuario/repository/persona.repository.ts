@@ -61,4 +61,19 @@ export class PersonaRepository {
       .where('persona.id = :id', { id: id })
       .getOne()
   }
+
+  async actualizaAvatar(
+    idPersona: string,
+    fileName: string,
+    transaction?: EntityManager
+  ) {
+    const repo = transaction
+      ? transaction.getRepository(Persona)
+      : this.dataSource.getRepository(Persona)
+
+    const datosActualizar = new Persona({
+      avatar: fileName || undefined,
+    })
+    return await repo.update(idPersona, datosActualizar)
+  }
 }

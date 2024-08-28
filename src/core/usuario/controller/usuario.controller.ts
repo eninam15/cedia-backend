@@ -10,8 +10,11 @@ import {
   Query,
   Req,
   UseGuards,
+  UploadedFile,
+  UseInterceptors,
 } from '@nestjs/common'
 import { BaseController } from '@/common/base'
+import { FileInterceptor } from '@nestjs/platform-express'
 import { CrearUsuarioDto } from '../dto/crear-usuario.dto'
 import { UsuarioService } from '../service/usuario.service'
 import { Messages } from '@/common/constants/response-messages'
@@ -42,6 +45,8 @@ import { CasbinGuard } from '@/core/authorization/guards/casbin.guard'
 import { JwtAuthGuard } from '@/core/authentication/guards/jwt-auth.guard'
 import { CorreoDto } from '@/core/external-services/mailer/dto/correo.dto'
 import { MailerService } from '@/core/external-services/mailer/mailer.service'
+import { diskStorage } from 'multer'
+import { extname } from 'path'
 
 @Controller('usuarios')
 @ApiTags('Usuarios')
@@ -83,35 +88,31 @@ export class UsuarioController extends BaseController {
   }
 
   @ApiOperation({ summary: 'API para obtener un usuario' })
-    @Get('usuario/:id')
-    async mostrarUnUsuario(@Param() params: ParamIdDto) {
-      const { id: idUsuario } = params
-      const result = await this.usuarioService.buscarUsuarioPerfil(
-        idUsuario,
-        ''
-      )
-      return this.success(result)
-    }
+  @Get('usuario/:id')
+  async mostrarUnUsuario(@Param() params: ParamIdDto) {
+    const { id: idUsuario } = params
+    const result = await this.usuarioService.buscarUsuarioPerfil(idUsuario, '')
+    return this.success(result)
+  }
 
-
-    @ApiOperation({ summary: 'API para enviar correo' })
-    @ApiBody({
-      type: CorreoDto,
-      description: 'Esta API permite enviar correo',
-      required: true,
-    })
-    @ApiBearerAuth()
-    @UseGuards(JwtAuthGuard, CasbinGuard)
-    @Post('enviar-correo')
-    async enviarCorreo(@Req() req: Request, @Body() correoDto: CorreoDto) {
-      const { email, subject, content } = correoDto
-      const result = await this.mailerService.enviarCorreo(
-        email,
-        subject,
-        content
-      )
-      return this.successCreate(result)
-    }
+  @ApiOperation({ summary: 'API para enviar correo' })
+  @ApiBody({
+    type: CorreoDto,
+    description: 'Esta API permite enviar correo',
+    required: true,
+  })
+  @ApiBearerAuth()
+  @UseGuards(JwtAuthGuard, CasbinGuard)
+  @Post('enviar-correo')
+  async enviarCorreo(@Req() req: Request, @Body() correoDto: CorreoDto) {
+    const { email, subject, content } = correoDto
+    const result = await this.mailerService.enviarCorreo(
+      email,
+      subject,
+      content
+    )
+    return this.successCreate(result)
+  }
 
   //create user
   @ApiOperation({ summary: 'API para crear un nuevo usuario' })
@@ -379,6 +380,40 @@ export class UsuarioController extends BaseController {
     }
     const { id: idUsuario } = params
     const result = await this.usuarioService.obtenerCodigoTest(idUsuario)
+    return this.success(result, Messages.SUCCESS_DEFAULT)
+  }
+
+  @ApiOperation({
+    summary: 'API para subir una imagen cómo avatar',
+  })
+  // @ApiBearerAuth()
+  // @ApiBody({
+  //   type: CrearUsuarioCiudadaniaDto,
+  //   required: true,
+  // })
+  // @UseGuards(JwtAuthGuard, CasbinGuard)
+  @Post('/:id/upload-avatar')
+  @UseInterceptors(
+    FileInterceptor('file', {
+      storage: diskStorage({
+        destination: './uploads',
+        filename: (req, file, cb) => {
+          const randomName = Array(32)
+            .fill(null)
+            .map(() => Math.round(Math.random() * 16).toString(16))
+            .join('')
+          cb(null, `${randomName}${extname(file.originalname)}`)
+        },
+      }),
+    })
+  )
+  async uploadAvatar(
+    @Req() req: Request,
+    @UploadedFile() file,
+    @Param() params: ParamIdDto
+  ) {
+    const { id: idUsuario } = params
+    const result = await this.usuarioService.uploadAvatar(idUsuario, file)
     return this.success(result, Messages.SUCCESS_DEFAULT)
   }
 }

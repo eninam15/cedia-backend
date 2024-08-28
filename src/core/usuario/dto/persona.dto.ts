@@ -48,4 +48,8 @@ export class PersonaDto {
   @IsOptional()
   @IsUUID()
   uuidCiudadano?: string | null
+
+  @ApiProperty({ example: '9941abcd.png' })
+  @IsOptional()
+  avatar?: string | null
 }
