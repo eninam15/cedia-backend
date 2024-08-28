@@ -7,25 +7,24 @@ export class tipoDato1611516017954 implements MigrationInterface {
     const item = [
       {
         nombre: 'integer',
-        descripcion: 'Tipo de dato números enteros.',
+        descripcion: 'Números enteros (1,2,3,4)',
       },
       {
         nombre: 'varchar',
-        descripcion: 'Tipo de dato cadenas de texto con longitud variable.',
+        descripcion: 'Texto y número (12texto)',
       },
 
       {
         nombre: 'date',
-        descripcion: 'Tipo de dato que representa una fecha (año, mes, día).',
+        descripcion: 'Fecha (2008/12/31)',
       },
       {
         nombre: 'timestamp',
-        descripcion:
-          'Tipo de dato que representa una fecha y hora con precisión.',
+        descripcion: 'Fecha y hora (2008/12/31,13:00:59)',
       },
       {
         nombre: 'float',
-        descripcion: 'Tipo de dato que representa números en coma flotante.',
+        descripcion: 'Números decimales (10.12)',
       },
     ]
 

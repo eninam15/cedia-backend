@@ -270,6 +270,7 @@ export class EntidadRepository {
 
       .where({ estado: Status.ACTIVE })
       .orderBy('categoria.nombre', 'ASC')
+      .addOrderBy('entidad.codigoEntidad', 'ASC')
       .getMany()
   }
 
