@@ -34,6 +34,7 @@ export class SectorService extends BaseService {
     const sector = await this.sectorRepositorio.buscarPorCodigoSector(
       sectorDto.codigoSector
     )
+    console.log('🚀🚀🚀 : sector', sector)
     if (sector) {
       throw new NotFoundException(Messages.CODIGO_SECTOR_REPETIDO)
     }

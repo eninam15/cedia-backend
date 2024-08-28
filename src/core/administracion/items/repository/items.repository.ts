@@ -89,6 +89,7 @@ export class ItemsRepository {
         'items.nombreCorto',
         'items.esAgrupador',
         'items.estado',
+        'items.idTipoDato',
       ])
       .where({ estado: Status.ACTIVE, idVariable: id, esEliminado: false })
       .orderBy('items.id', 'ASC')

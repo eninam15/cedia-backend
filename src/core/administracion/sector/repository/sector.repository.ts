@@ -109,6 +109,8 @@ export class SectorRepository {
       .getRepository(Sector)
       .createQueryBuilder('sector')
       .where({ codigoSector: codigoSector })
+      .andWhere('sector.esEliminado = :esEliminado', { esEliminado: false })
+      .orWhere('sector.estado = :estado', { estado: 'INACTIVO' })
       .getOne()
   }
   async buscarPorCodigoSectorDiferenteID(codigoSector: string, id: string) {
@@ -154,18 +156,7 @@ export class SectorRepository {
         esEliminado: false,
         fechaInicio: sectorDto?.fechaInicio,
         fechaFin: sectorDto?.fechaFin,
-
         usuarioCreacion: usuarioAuditoria,
-        /*
-        nombres: personaDto?.nombres,
-        primerApellido: personaDto?.primerApellido,
-        segundoApellido: personaDto?.segundoApellido,
-        nroDocumento: personaDto?.nroDocumento,
-        fechaNacimiento: personaDto?.fechaNacimiento,
-        tipoDocumento: personaDto.tipoDocumento,
-        telefono: personaDto?.telefono,
-        usuarioCreacion: usuarioAuditoria,
-        uuidCiudadano: personaDto.uuidCiudadano,*/
       })
     )
   }
