@@ -13,6 +13,7 @@ import { ItemsEstado } from '../constant'
 import { AuditoriaEntity } from '@/common/entity/auditoria.entity'
 
 import { Variables } from '../../variables/entity/variables.entity'
+import { TipoDato } from '../../tipo_dato/entity/tipo_dato.entity'
 
 dotenv.config()
 @Check(UtilService.buildStatusCheck(ItemsEstado))
@@ -104,6 +105,22 @@ export class Items extends AuditoriaEntity {
   })
   variables: Variables
 
+  @Column({
+    name: 'id_tipo_dato',
+    type: 'bigint',
+    nullable: true,
+    comment: 'Clave foránea que referencia la tabla tipo_dato',
+  })
+  idTipoDato: string
+
+  @ManyToOne(() => TipoDato, (tipoDato) => tipoDato.items, {
+    nullable: true,
+  })
+  @JoinColumn({
+    name: 'id_tipo_dato',
+    referencedColumnName: 'id',
+  })
+  tipoDato: TipoDato
 
   /*Codigos para la llave foranea */
 

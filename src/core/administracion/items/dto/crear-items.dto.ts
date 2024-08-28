@@ -1,7 +1,5 @@
 import { ApiProperty } from '@nestjs/swagger'
-import {
-  IsString,
-} from '@/common/validation'
+import { IsString } from '@/common/validation'
 import { IsBoolean, IsOptional } from 'class-validator'
 
 export class CrearItemDto {
@@ -44,6 +42,11 @@ export class CrearItemDto {
   @IsOptional()
   @IsString()
   idVariable?: string
+
+  @ApiProperty({ example: 'id tipo de dato' })
+  @IsOptional()
+  @IsString()
+  idTipoDato?: string
 
   estado?: string
 }

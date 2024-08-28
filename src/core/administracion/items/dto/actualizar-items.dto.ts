@@ -6,7 +6,6 @@ export class ActualizarItemDto {
   @IsOptional()
   estado?: string | null
 
-
   @ApiProperty()
   @IsOptional()
   nombre?: string | null
@@ -39,5 +38,7 @@ export class ActualizarItemDto {
   @IsOptional()
   idVariable?: string | null
 
-
+  @ApiProperty()
+  @IsOptional()
+  idTipoDato?: string | null
 }

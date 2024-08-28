@@ -25,7 +25,7 @@ export class ItemsRepository {
         'items.posicion',
         'items.esAgrupador',
         'items.estado',
-        'variables',   
+        'variables',
       ])
       .where({ estado: Status.ACTIVE })
       .getMany()
@@ -46,7 +46,7 @@ export class ItemsRepository {
         'items.posicion',
         'items.esAgrupador',
         'items.estado',
-        'variables',  
+        'variables',
       ])
       .take(limite)
       .skip(saltar)
@@ -90,11 +90,10 @@ export class ItemsRepository {
         'items.esAgrupador',
         'items.estado',
       ])
-      .where({ estado: Status.ACTIVE, idVariable: id, esEliminado:false}) 
+      .where({ estado: Status.ACTIVE, idVariable: id, esEliminado: false })
       .orderBy('items.id', 'ASC')
-      .getMany();
+      .getMany()
   }
-
 
   async buscarPorNombreItem(nombre: string, transaction?: EntityManager) {
     const repo = transaction
@@ -114,15 +113,13 @@ export class ItemsRepository {
       .getOne()
   }
 
-
   async crear(
     itemDto: CrearItemDto,
     usuarioAuditoria: string,
     transaction?: EntityManager
   ) {
     return await (
-      transaction?.getRepository(Items) ??
-      this.dataSource.getRepository(Items)
+      transaction?.getRepository(Items) ?? this.dataSource.getRepository(Items)
     ).save(
       new Items({
         nombre: itemDto?.nombre,
@@ -132,6 +129,7 @@ export class ItemsRepository {
         posicion: itemDto?.posicion,
         esAgrupador: itemDto?.esAgrupador,
         idVariable: itemDto?.idVariable,
+        idTipoDato: itemDto?.idTipoDato,
         esEliminado: false,
         usuarioCreacion: usuarioAuditoria,
       })
@@ -159,9 +157,8 @@ export class ItemsRepository {
       usuarioModificacion: usuarioAuditoria,
       idVariable: itemDto.idVariable || undefined,
       esEliminado: itemDto.esEliminado || undefined,
+      idTipoDato: itemDto.idTipoDato || undefined,
     })
     return await repo.update(id, datosActualizar)
   }
-
-
 }
