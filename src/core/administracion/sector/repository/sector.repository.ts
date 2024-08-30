@@ -7,10 +7,11 @@ import { Sector } from '../entity/sector.entity'
 import { CrearSectorDto } from '../dto/crear-sector.dto'
 
 import { ActualizarSectorDto } from '../dto/actualizar-sector.dto'
-//import { CrearCategoriaEntidadDto } from '../dto/crear-categoria-entidad.dto'
+
 import { PaginacionQueryDto } from '@/common/dto/paginacion-query.dto'
 import { SubSector } from '../../sub_sector/entity/sub_sector.entity'
 import { Nivel_Gobierno } from '../../nivel_gobierno/entity/nivel_gobierno.entity'
+import { SECTOR_ESTADO } from '../constant'
 
 @Injectable()
 export class SectorRepository {
@@ -104,15 +105,20 @@ export class SectorRepository {
       .getOne()
   }
 
-  async buscarPorCodigoSector(codigoSector: string) {
-    return await this.dataSource
+  async buscarPorCodigoSector(codigoSector: string): Promise<boolean> {
+    const count = await this.dataSource
       .getRepository(Sector)
       .createQueryBuilder('sector')
-      .where({ codigoSector: codigoSector })
-      .andWhere('sector.esEliminado = :esEliminado', { esEliminado: false })
-      .orWhere('sector.estado = :estado', { estado: 'INACTIVO' })
-      .getOne()
+      .where('sector.codigoSector = :codigoSector', { codigoSector })
+      .andWhere(
+        'sector.esEliminado = :noEliminado AND sector.estado = :estado',
+        { noEliminado: false, estado: SECTOR_ESTADO.ACTIVE }
+      )
+      .getCount()
+
+    return count > 0
   }
+
   async buscarPorCodigoSectorDiferenteID(codigoSector: string, id: string) {
     return await this.dataSource
       .getRepository(Sector)
@@ -122,22 +128,6 @@ export class SectorRepository {
       .getOne()
   }
 
-  /*async crear(entidadDto: CrearEntidadDto, usuarioAuditoria: string) {
-
-    const entidad = new Entidad()
-    entidad.codigoEntidad = entidadDto.codigoEntidad?
-    entidad.codigoDepartamento = entidadDto.codigoDepartamento?
-    entidad.nombre = entidadDto.nombre?
-    entidad.coordenadasGeograficas = entidadDto.coordenadasGeografica?
-    entidad.nombreGam = entidadDto.nombreGam?
-    entidad.idCategoria = entidadDto.idCategoria?
-    entidad.idNivelGobierno = entidadDto.idNivelGobierno?
-    entidad.idTipoEntidad = entidadDto.idTipoEntidad?
-
-   
-
-    return await this.dataSource.getRepository(Entidad).save(entidad)
-  }*/
   async crear(
     sectorDto: CrearSectorDto,
     usuarioAuditoria: string,
@@ -195,7 +185,6 @@ export class SectorRepository {
         'sector.codigoSector',
         'sector.nombre',
         'sector.nombreCorto',
-        // 'sector.tipoSector',
       ])
       .where({ estado: Status.ACTIVE })
       .where('sector.esEliminado = :esEliminado', { esEliminado: false })
