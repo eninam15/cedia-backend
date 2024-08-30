@@ -10,13 +10,11 @@ import {
   UseGuards,
 } from '@nestjs/common'
 
-//import { EntidadService } from '../service/entidad.service'
 import { SectorService } from '../service/sector.service'
 import { BaseController } from '@/common/base'
 import { CasbinGuard } from '../guards/casbin.guard'
-//import { CrearEntidadDto } from '../dto/entidad.dto'
 import { CrearSectorDto } from '../dto/crear-sector.dto'
-//import { ActualizarEntidadDto } from '../dto/actualizar-entidad.dto'
+
 import { ActualizarSectorDto } from '../dto/actualizar-sector.dto'
 import { ParamIdDto } from '@/common/dto/params-id.dto'
 import { PaginacionQueryDto } from '@/common/dto/paginacion-query.dto'
@@ -185,20 +183,27 @@ export class SectorController extends BaseController {
     description: 'Vista (general,sectorial...)',
     required: false,
   })
+  @ApiQuery({
+    name: 'codigoSector',
+    description: 'Código de sector (FIS01)',
+    required: false,
+  })
   @Get('/datos-generales')
   async datosGenerales(
     @Query('codigoEntidad') codigoEntidad?: string,
     @Query('codigoEntidad2') codigoEntidad2?: string,
     @Query('tipoSector') tipoSector?: string,
     @Query('tipoSector2') tipoSector2?: string,
-    @Query('vista') vista?: string
+    @Query('vista') vista?: string,
+    @Query('codigoSector') codigoSector?: string
   ) {
     const result = await this.sectorService.datosGenerales(
       codigoEntidad,
       codigoEntidad2,
       tipoSector,
       tipoSector2,
-      vista
+      vista,
+      codigoSector
     )
     return this.successList(result)
   }
