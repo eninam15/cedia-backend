@@ -1,18 +1,20 @@
 import {
   BeforeInsert,
+  Check,
   Column,
   Entity,
   OneToMany,
   PrimaryGeneratedColumn,
 } from 'typeorm'
 
-import { SectorEstado } from '../constant'
+import { SECTOR_ESTADO } from '../constant'
 import dotenv from 'dotenv'
 import { AuditoriaEntity } from '@/common/entity/auditoria.entity'
 import { SubSector } from '../../sub_sector/entity/sub_sector.entity'
+import { UtilService } from '@/common/lib/util.service'
 
 dotenv.config()
-
+@Check(UtilService.buildStatusCheck(SECTOR_ESTADO))
 @Entity({ name: 'sector', schema: process.env.DB_SCHEMA_ADMINISTRACION })
 export class Sector extends AuditoriaEntity {
   @PrimaryGeneratedColumn({
@@ -26,7 +28,7 @@ export class Sector extends AuditoriaEntity {
     name: 'codigo_sector',
     length: 5,
     type: 'varchar',
-    unique: true,
+    nullable: false,
     comment: 'Codigo del sector ',
   })
   codigoSector?: string | null
@@ -48,7 +50,6 @@ export class Sector extends AuditoriaEntity {
     comment: 'Nombre corto del sector ',
   })
   nombreCorto?: string | null
-
 
   @Column({
     name: 'color_primario',
@@ -92,14 +93,14 @@ export class Sector extends AuditoriaEntity {
   })
   colorSecundario?: string | null
 
-  constructor(data?: Partial<Sector>) {
-    super(data)
-  }
   @OneToMany(() => SubSector, (sub_sector) => sub_sector.sector)
   subSector: SubSector[]
 
+  constructor(data?: Partial<Sector>) {
+    super(data)
+  }
   @BeforeInsert()
   insertarEstado() {
-    this.estado = this.estado || SectorEstado.ACTIVE
+    this.estado = this.estado || SECTOR_ESTADO.ACTIVE
   }
 }

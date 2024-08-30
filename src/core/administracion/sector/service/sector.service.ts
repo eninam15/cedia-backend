@@ -31,12 +31,14 @@ export class SectorService extends BaseService {
   }
 
   async crear(sectorDto: CrearSectorDto, usuarioAuditoria: string) {
-    const sector = await this.sectorRepositorio.buscarPorCodigoSector(
+    const existeSector = await this.sectorRepositorio.buscarPorCodigoSector(
       sectorDto.codigoSector
     )
-    if (sector) {
+
+    if (existeSector) {
       throw new NotFoundException(Messages.CODIGO_SECTOR_REPETIDO)
     }
+
     return await this.sectorRepositorio.crear(sectorDto, usuarioAuditoria)
   }
 
@@ -157,14 +159,16 @@ export class SectorService extends BaseService {
     codigoEntidad2?: string,
     tipoSector?: string,
     tipoSector2?: string,
-    vista?: string
+    vista?: string,
+    codigoSector?: string
   ) {
     return await this.sectorRepositorio.datosGenerales(
       codigoEntidad,
       codigoEntidad2,
       tipoSector,
       tipoSector2,
-      vista
+      vista,
+      codigoSector
     )
   }
 

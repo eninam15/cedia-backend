@@ -89,6 +89,10 @@ const bootstrap = async () => {
   app.use(helmet())
   app.setGlobalPrefix(configService.get('PATH_SUBDOMAIN') || 'api')
   app.useGlobalPipes(new ValidationPipe({ transform: true }))
+  app.use((req, res, next) => {
+    res.setHeader('Cross-Origin-Resource-Policy', 'cross-origin');
+    next();
+  });
 
   const port = configService.get('PORT')
   await app.listen(port)
