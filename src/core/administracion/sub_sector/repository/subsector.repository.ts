@@ -129,6 +129,7 @@ export class SubSectorRepository {
       .innerJoin('subsector.sector', 'sector')
       .leftJoin('subsector.variables', 'variables')
       .leftJoin('variables.graficos', 'graficos')
+      .leftJoin('variables.graficoPdf', 'graficoPdf')
       .select([
         'subsector.id',
         'subsector.nombre',
@@ -141,6 +142,7 @@ export class SubSectorRepository {
         'sector',
         'variables',
         'graficos',
+        'graficoPdf',
       ])
       .where({ estado: Status.ACTIVE, idSector: id, esEliminado: false })
       //.andWhere('variables.esEliminado = :esEliminado', { esEliminado: false })
