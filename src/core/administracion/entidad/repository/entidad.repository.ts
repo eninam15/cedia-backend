@@ -335,4 +335,20 @@ export class EntidadRepository {
       })
       .getOne()
   }
+
+  async obtnerPorCodigoEntidades(codigosEntidad: string[]) {
+    return await this.dataSource
+      .getRepository(Entidad)
+      .createQueryBuilder('entidad')
+      .select([
+        'entidad.id',
+        'entidad.codigoEntidad',
+        'entidad.codigoDepartamento',
+      ])
+      .where({ estado: Status.ACTIVE })
+      .andWhere('entidad.codigoEntidad IN (:...codigosEntidad)', {
+        codigosEntidad,
+      })
+      .getMany()
+  }
 }

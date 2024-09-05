@@ -118,21 +118,30 @@ export class EntidadVariableController extends BaseController {
     const batchSize = LOTE_TAMANO
 
     const lotes: CrearEntidadVariablesDto[] = []
+    const codigosEntidad = datosJson.map((objeto) => objeto.ENTIDAD)
+
+    const entidades =
+      await this.entidadService.obtnerPorCodigoEntidades(codigosEntidad)
+
+    const entidadMap = new Map(
+      entidades.map((entidad) => [
+        entidad.codigoEntidad,
+        { id: entidad.id, codigoEntidad: entidad.codigoEntidad },
+      ])
+    )
 
     try {
       for (const objeto of datosJson) {
         const { ENTIDAD, ...resto } = objeto
-        entidadVariableDto.idEntidad = ENTIDAD
-        entidadVariableDto.datoRegistro = resto
 
-        const registro =
-          await this.entidadService.obtnerEntidadPorCodigoEntidad(
-            entidadVariableDto.idEntidad
-          )
-        if (registro) {
-          entidadVariableDto.idEntidad = registro.id
+        const codigoEntidad = String(ENTIDAD)
+        const entidadInfo = entidadMap.get(codigoEntidad)
+
+        if (entidadInfo) {
+          entidadVariableDto.idEntidad = entidadInfo.id
         }
 
+        entidadVariableDto.datoRegistro = resto
         lotes.push({ ...entidadVariableDto })
 
         if (lotes.length === batchSize) {
