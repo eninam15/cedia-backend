@@ -20,7 +20,7 @@ export class EntidadVariableRepository {
         'entidad_variables.id',
         'entidad_variables.datoRegistro',
         'entidad_variables.esEliminado',
-        
+
         'entidad',
         'variables',
 
@@ -41,7 +41,7 @@ export class EntidadVariableRepository {
         'entidad_variables.id',
         'entidad_variables.datoRegistro',
         'entidad_variables.esEliminado',
-        
+
         'entidad',
         'variables',
 
@@ -61,7 +61,9 @@ export class EntidadVariableRepository {
     if (filtro) {
       query.andWhere(
         new Brackets((qb) => {
-          qb.orWhere('variables.nombre ilike :filtro', { filtro: `%${filtro}%` })
+          qb.orWhere('variables.nombre ilike :filtro', {
+            filtro: `%${filtro}%`,
+          })
         })
       )
     }
@@ -73,10 +75,6 @@ export class EntidadVariableRepository {
     )
     return await query.getManyAndCount()
   }
-
-
-
-
 
   async buscarPorId(id: string) {
     return await this.dataSource
@@ -92,20 +90,22 @@ export class EntidadVariableRepository {
       .createQueryBuilder('entidad_variables')
       .where('entidad_variables.idVariable = :idVariable', { idVariable })
       .andWhere('entidad_variables.estado = :estado', { estado: Status.ACTIVE })
-      .andWhere('entidad_variables.esEliminado = :esEliminado', { esEliminado: false })
-      .getCount();
+      .andWhere('entidad_variables.esEliminado = :esEliminado', {
+        esEliminado: false,
+      })
+      .getCount()
   }
 
   async mostrarUnRegistroPorIdVariable(idVariable: string) {
     return await this.dataSource
       .getRepository(EntidadVariables)
       .createQueryBuilder('entidad_variables')
-      .select([
-        'entidad_variables',
-      ])
+      .select(['entidad_variables'])
       .where('entidad_variables.idVariable = :idVariable', { idVariable })
       .andWhere('entidad_variables.estado = :estado', { estado: Status.ACTIVE })
-      .andWhere('entidad_variables.esEliminado = :esEliminado', { esEliminado: false })
+      .andWhere('entidad_variables.esEliminado = :esEliminado', {
+        esEliminado: false,
+      })
       .getOne()
   }
 
@@ -117,11 +117,13 @@ export class EntidadVariableRepository {
       .select([
         'entidad_variables.id',
         'entidad_variables.datoRegistro',
-        'entidad.codigoEntidad'
+        'entidad.codigoEntidad',
       ])
       .where('entidad_variables.idVariable = :idVariable', { idVariable })
       .andWhere('entidad_variables.estado = :estado', { estado: Status.ACTIVE })
-      .andWhere('entidad_variables.esEliminado = :esEliminado', { esEliminado: false })
+      .andWhere('entidad_variables.esEliminado = :esEliminado', {
+        esEliminado: false,
+      })
       .getMany()
   }
 
@@ -141,23 +143,33 @@ export class EntidadVariableRepository {
     return await repo.update({ idVariable }, datosActualizar)
   }
 
-  async crear(
-    entidadVariableDto: CrearEntidadVariablesDto,
+  async crearLote(
+    lotes: CrearEntidadVariablesDto[],
     usuarioAuditoria: string,
     transaction?: EntityManager
   ) {
-    return await (
-      transaction?.getRepository(EntidadVariables) ??
-      this.dataSource.getRepository(EntidadVariables)
-    ).save(
-      new EntidadVariables({
-        datoRegistro: entidadVariableDto?.datoRegistro,
-        idEntidad: entidadVariableDto?.idEntidad,
-        idVariable: entidadVariableDto?.idVariable,
+    const entidadesVariables = lotes.map((lote) => {
+      return new EntidadVariables({
+        datoRegistro: lote.datoRegistro,
+        idEntidad: lote.idEntidad,
+        idVariable: lote.idVariable,
         esEliminado: false,
         usuarioCreacion: usuarioAuditoria,
       })
-    )
+    })
+
+    try {
+      return await (transaction ?? this.dataSource).transaction(
+        async (manager) => {
+          return await manager.save(entidadesVariables)
+        }
+      )
+    } catch (error) {
+      console.error('Error al guardar entidades variables en lote:', error)
+      throw new Error(
+        'Error al guardar entidades variables. Por favor, intente nuevamente.'
+      )
+    }
   }
 
   async actualizar(
@@ -180,6 +192,4 @@ export class EntidadVariableRepository {
     })
     return await repo.update(id, datosActualizar)
   }
-
- 
 }
