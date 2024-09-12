@@ -269,6 +269,7 @@ export class EntidadRepository {
       ])
 
       .where({ estado: Status.ACTIVE })
+      .andWhere('entidad.esEliminado = :esEliminado', { esEliminado: false })
       .orderBy('categoria.nombre', 'ASC')
       .addOrderBy('entidad.codigoEntidad', 'ASC')
       .getMany()
@@ -314,6 +315,7 @@ export class EntidadRepository {
         'entidad.estado',
       ])
       .where({ estado: Status.ACTIVE })
+      .andWhere('entidad.esEliminado = :esEliminado', { esEliminado: false })
       .andWhere('nivelGobierno.nombreCorto = :nivelGobierno', {
         nivelGobierno,
       })
