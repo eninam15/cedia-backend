@@ -269,6 +269,7 @@ export class EntidadRepository {
       ])
 
       .where({ estado: Status.ACTIVE })
+      .andWhere('entidad.esEliminado = :esEliminado', { esEliminado: false })
       .orderBy('categoria.nombre', 'ASC')
       .addOrderBy('entidad.codigoEntidad', 'ASC')
       .getMany()
@@ -314,6 +315,7 @@ export class EntidadRepository {
         'entidad.estado',
       ])
       .where({ estado: Status.ACTIVE })
+      .andWhere('entidad.esEliminado = :esEliminado', { esEliminado: false })
       .andWhere('nivelGobierno.nombreCorto = :nivelGobierno', {
         nivelGobierno,
       })
@@ -334,5 +336,21 @@ export class EntidadRepository {
         codigoEntidad,
       })
       .getOne()
+  }
+
+  async obtnerPorCodigoEntidades(codigosEntidad: string[]) {
+    return await this.dataSource
+      .getRepository(Entidad)
+      .createQueryBuilder('entidad')
+      .select([
+        'entidad.id',
+        'entidad.codigoEntidad',
+        'entidad.codigoDepartamento',
+      ])
+      .where({ estado: Status.ACTIVE })
+      .andWhere('entidad.codigoEntidad IN (:...codigosEntidad)', {
+        codigosEntidad,
+      })
+      .getMany()
   }
 }
