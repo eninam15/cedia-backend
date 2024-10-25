@@ -6,69 +6,69 @@ export class tipoGrafico1611516017930 implements MigrationInterface {
   public async up(queryRunner: QueryRunner): Promise<void> {
     const items = [
       {
-        descripcion: 'Texto',
-        nombre: 'DATOS GENERALES',
-      },
-
-      {
-        descripcion: 'BarStackedColumnChart',
-        nombre: 'Gráfico de Barras Apiladas (DEPENDENCIA FISCAL)',
+        nombre: 'Tabla General',
+        descripcion: 'Gráfico tabla de información general',
       },
       {
-        descripcion: 'BarWorldPopulation',
-        nombre: 'Gráfico de Barras - HORIZONTAL (DISTRIBUCION DE GASTO)',
+        nombre: 'Barra Apilada',
+        descripcion: 'Barras apiladas por categorías',
       },
       {
-        descripcion: 'BarBasic',
-        nombre: 'Gráfico de Barras Básico',
+        nombre: 'Barra Horizontal',
+        descripcion: 'Barras orientadas horizontalmente',
       },
       {
-        descripcion: 'PieDoughnutChart',
-        nombre: 'Gráfico  Pastel (RECURSOS PROPIOS)',
-      },
-
-      {
-        descripcion: 'LineStacketChart',
-        nombre: 'Gráfico LINEAL (CUENTAS FISCALES)',
+        nombre: 'Barra Basica',
+        descripcion: 'Barras básicas comparativas',
       },
       {
-        descripcion: 'FunnelCustomized',
-        nombre: 'Gráfico de Comparativa (POBLACION)',
-      },
-
-      {
-        descripcion: 'ScatterChart',
-        nombre: 'Gráfico dispersión',
+        nombre: 'Pastel',
+        descripcion: 'Gráfico de pastel por proporciones',
       },
       {
-        descripcion: 'PersonasChart',
-        nombre: 'Gráfico Icono Personas',
+        nombre: 'Linea',
+        descripcion: 'Gráfico lineal de tendencias',
       },
       {
-        descripcion: 'PieDoughnutTotalChart',
-        nombre: 'Gráfico Pastel Total',
+        nombre: 'Embudo',
+        descripcion: 'Gráfico de embudo comparativo',
       },
       {
-        descripcion: 'IconosChart',
-        nombre: 'Gráfico iconos',
+        nombre: 'Dispersión',
+        descripcion: 'Gráfico de puntos dispersos',
       },
       {
-        descripcion: 'BarDouble',
-        nombre: 'Gráfico Barra Personalizada',
+        nombre: 'Iconos Personas',
+        descripcion: 'Gráfico con íconos de personas',
       },
       {
-        descripcion: 'SaludEducacion',
-        nombre: 'Gráfico Salud Educación',
+        nombre: 'Pastel Total',
+        descripcion: 'Gráfico de pastel con total general',
       },
       {
-        descripcion: 'BarWorldComparativa',
-        nombre: 'Gráfico Comparativa Barras',
+        nombre: 'Iconos',
+        descripcion: 'Gráfico con íconos personalizados',
       },
-
-      // {
-      //   descripcion: 'MapaChart',
-      //   nombre: 'Gráfico mapa (GEOREFERENCIA)',
-      // },
+      {
+        nombre: 'Barra Doble',
+        descripcion: 'Gráfico de barras dobles',
+      },
+      {
+        nombre: 'Grafico Indicadores Clave',
+        descripcion: 'Comparación de información con iconos',
+      },
+      {
+        nombre: 'Barra Comparativa',
+        descripcion: 'Gráfico comparativo de barras',
+      },
+      {
+        nombre: 'Mixto Barra Linea',
+        descripcion: 'Barras con línea comparativa',
+      },
+      {
+        nombre: 'Grafico Indicador',
+        descripcion: 'Medición de Progreso',
+      },
     ]
 
     const tipoGrafico = items.map((item) => {

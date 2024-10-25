@@ -35,6 +35,7 @@ export class EntidadRepository {
 
   async listarTodos(paginacionQueryDto: PaginacionQueryDto) {
     const { limite, saltar, filtro, orden, sentido } = paginacionQueryDto
+
     const query = this.dataSource
       .getRepository(Entidad)
       .createQueryBuilder('entidad')
@@ -48,9 +49,10 @@ export class EntidadRepository {
         'entidad.nombreGam',
         'entidad.nombre',
         'entidad.idCategoria',
-        'categoria',
-        'nivelGobierno',
-        //   'tipoEntidad',
+        'categoria.id',
+        'categoria.nombre',
+        'nivelGobierno.id',
+        'nivelGobierno.nombre',
         'entidad.estado',
       ])
       .take(limite)
@@ -63,30 +65,35 @@ export class EntidadRepository {
       case 'nombre':
         query.addOrderBy('entidad.nombre', sentido)
         break
-
       case 'codigo':
         query.addOrderBy('entidad.codigo', sentido)
         break
+      case 'nivelGobierno':
+        query.addOrderBy('nivelGobierno.nombre', sentido)
+        break
+      case 'categoria':
+        query.addOrderBy('categoria.nombre', sentido)
+        break
       default:
-        query.addOrderBy('entidad.id', 'ASC')
+        query.addOrderBy('entidad.codigoEntidad', 'ASC')
     }
 
     if (filtro) {
       query.andWhere(
         new Brackets((qb) => {
-          qb.orWhere('entidad.nombre ilike :filtro', { filtro: `%${filtro}%` })
-          qb.orWhere('entidad.codigoEntidad ilike :filtro', {
-            filtro: `%${filtro}%`,
-          })
+          qb.orWhere('entidad.nombre ILIKE :filtro', { filtro: `%${filtro}%` })
+            .orWhere('entidad.codigoEntidad ILIKE :filtro', {
+              filtro: `%${filtro}%`,
+            })
+            .orWhere('categoria.nombre ILIKE :filtro', {
+              filtro: `%${filtro}%`,
+            })
         })
       )
     }
 
-    query.andWhere(
-      new Brackets((qb) => {
-        qb.orWhere({ esEliminado: false })
-      })
-    )
+    query.andWhere('entidad.esEliminado = :esEliminado', { esEliminado: false })
+
     return await query.getManyAndCount()
   }
 
