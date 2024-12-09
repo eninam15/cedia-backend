@@ -416,4 +416,14 @@ export class UsuarioController extends BaseController {
     const result = await this.usuarioService.uploadAvatar(idUsuario, file)
     return this.success(result, Messages.SUCCESS_DEFAULT)
   }
+
+  @ApiOperation({ summary: 'Elimina un usuario' })
+  @ApiProperty({ type: ParamIdDto })
+  //@ApiBearerAuth()
+  // @UseGuards(JwtAuthGuard, CasbinGuard)
+  @Patch('eliminar-usuario/:id')
+  async eliminarUsuario(@Req() req: Request, @Param() params: ParamIdDto) {
+    const result = await this.usuarioService.eliminarUsuario(params.id)
+    return this.successDelete(result)
+  }
 }

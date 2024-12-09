@@ -4,11 +4,12 @@ import { Usuario } from '../entity/usuario.entity'
 import { PersonaDto } from '../dto/persona.dto'
 import { Status } from '@/common/constants'
 import { FiltrosUsuarioDto } from '../dto/filtros-usuario.dto'
-import { Injectable } from '@nestjs/common'
+import { Injectable, NotFoundException } from '@nestjs/common'
 import { Brackets, DataSource, EntityManager } from 'typeorm'
 import { ActualizarUsuarioDto } from '../dto/actualizar-usuario.dto'
 import dayjs from 'dayjs'
 import { UsuarioDto } from '../dto/usuario.dto'
+import { UsuarioRolRepository } from '@/core/authorization/repository/usuario-rol.repository'
 
 @Injectable()
 export class UsuarioRepository {
@@ -119,6 +120,19 @@ export class UsuarioRepository {
       .getOne()
   }
 
+  async buscarPorIdUsuario(
+    id: string,
+    transaction?: EntityManager
+  ): Promise<Usuario | null> {
+    const repo = transaction
+      ? transaction.getRepository(Usuario)
+      : this.dataSource.getRepository(Usuario)
+
+    return await repo.findOne({
+      where: { id },
+      relations: ['persona'],
+    })
+  }
   async buscarUsuarioRolPorId(id: string) {
     return await this.dataSource
       .getRepository(Usuario)
@@ -376,5 +390,26 @@ export class UsuarioRepository {
       .select(['usuario.codigoActivacion', 'usuario.codigoDesbloqueo'])
       .where({ id: idUsuario })
       .getOne()
+  }
+
+  async deleteById(id: string, transaction?: EntityManager): Promise<void> {
+    const repoManager = transaction || this.dataSource.manager
+
+    const usuario = await repoManager.getRepository(Usuario).findOne({
+      where: { id },
+      relations: ['persona'],
+    })
+
+    if (!usuario) {
+      throw new NotFoundException(`Usuario con ID ${id} no encontrado.`)
+    }
+
+    const usuarioRolRepo = new UsuarioRolRepository(this.dataSource)
+
+    await usuarioRolRepo.deleteByUsuarioId(id, transaction)
+    await repoManager.getRepository(Usuario).delete(id)
+    if (usuario.persona) {
+      await repoManager.getRepository(Persona).delete(usuario.persona.id)
+    }
   }
 }

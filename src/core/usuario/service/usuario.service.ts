@@ -357,13 +357,14 @@ export class UsuarioService extends BaseService {
   }
 
   async uploadAvatar(idUsuario, file) {
-    const usuario = await this.usuarioRepositorio.buscarPorId(
-      idUsuario
-    )
+    const usuario = await this.usuarioRepositorio.buscarPorId(idUsuario)
     if (!usuario) {
       throw new NotFoundException(Messages.INVALID_USER)
     }
-    return await this.personaRepositorio.actualizaAvatar(usuario.idPersona, file.filename)
+    return await this.personaRepositorio.actualizaAvatar(
+      usuario.idPersona,
+      file.filename
+    )
   }
 
   async crearConCiudadania(
@@ -1093,5 +1094,14 @@ export class UsuarioService extends BaseService {
 
   async obtenerCodigoTest(idUser: string) {
     return await this.usuarioRepositorio.obtenerCodigoTest(idUser)
+  }
+
+  async eliminarUsuario(idUsuario: string) {
+    await this.usuarioRepositorio.deleteById(idUsuario)
+
+    return {
+      id: idUsuario,
+      eliminado: true,
+    }
   }
 }
