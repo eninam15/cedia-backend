@@ -404,8 +404,6 @@ export class UsuarioRepository {
       throw new NotFoundException(`Usuario con ID ${id} no encontrado.`)
     }
 
-    console.log('🚀 Usuario encontrado:', usuario)
-
     const usuarioRolRepo = new UsuarioRolRepository(this.dataSource)
 
     await usuarioRolRepo.deleteByUsuarioId(id, transaction)
