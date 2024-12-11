@@ -88,4 +88,15 @@ export class UsuarioRolRepository {
       this.dataSource.getRepository(UsuarioRol)
     ).save(usuarioRoles)
   }
+
+  async deleteByUsuarioId(
+    idUsuario: string,
+    transaction?: EntityManager
+  ): Promise<void> {
+    const repo =
+      transaction?.getRepository(UsuarioRol) ||
+      this.dataSource.getRepository(UsuarioRol)
+
+    await repo.delete({ idUsuario })
+  }
 }
