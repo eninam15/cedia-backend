@@ -443,6 +443,7 @@ export class SectorRepository {
         'graficos.ancho',
 
         'tipoGrafico.id',
+        'tipoGrafico.nombre',
         'tipoGrafico.descripcion',
 
         'graficoPdf.id',
@@ -450,6 +451,7 @@ export class SectorRepository {
         'graficoPdf.ancho',
 
         'tipoGraficoPdf.id',
+        'tipoGraficoPdf.nombre',
         'tipoGraficoPdf.descripcion',
 
         'entidadVariables.id',
