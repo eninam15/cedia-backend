@@ -38,6 +38,11 @@ export class CrearItemDto {
   @IsBoolean()
   esAgrupador?: boolean
 
+  @ApiProperty({ example: 'false' })
+  @IsOptional()
+  @IsBoolean()
+  cruceVariable?: boolean
+
   @ApiProperty({ example: 'id de la tabla variables' })
   @IsOptional()
   @IsString()

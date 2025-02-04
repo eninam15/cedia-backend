@@ -235,6 +235,7 @@ export class SectorRepository {
         'items.color',
         'items.icono',
         'items.esAgrupador',
+        'items.cruceVariable',
 
         'graficos.id',
         'graficos.titulo',
