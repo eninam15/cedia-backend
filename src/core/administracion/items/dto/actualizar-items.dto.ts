@@ -36,6 +36,10 @@ export class ActualizarItemDto {
 
   @ApiProperty()
   @IsOptional()
+  cruceVariable?: boolean | null
+
+  @ApiProperty()
+  @IsOptional()
   idVariable?: string | null
 
   @ApiProperty()
