@@ -58,16 +58,14 @@ export class ItemsService extends BaseService {
     }
 
     await this.itemRepositorio.actualizar(
-        idItem,
+      idItem,
       {
         estado: Status.ACTIVE,
       },
       usuarioAuditoria
     )
 
-    const itemActualizado = await this.itemRepositorio.buscarPorId(
-        item.id
-    )
+    const itemActualizado = await this.itemRepositorio.buscarPorId(item.id)
 
     if (!itemActualizado) {
       throw new PreconditionFailedException(Messages.INVALID_ITEMS)
@@ -84,16 +82,14 @@ export class ItemsService extends BaseService {
     }
 
     await this.itemRepositorio.actualizar(
-        idItem,
+      idItem,
       {
         estado: Status.INACTIVE,
       },
       usuarioAuditoria
     )
 
-    const itemActualizado = await this.itemRepositorio.buscarPorId(
-        item.id
-    )
+    const itemActualizado = await this.itemRepositorio.buscarPorId(item.id)
 
     if (!itemActualizado) {
       throw new NotFoundException(Messages.INVALID_ITEMS)
@@ -105,9 +101,6 @@ export class ItemsService extends BaseService {
     }
   }
 
-
-
-
   async eliminar(idItem: string, usuarioAuditoria: string) {
     const item = await this.itemRepositorio.buscarPorId(idItem)
 
@@ -116,16 +109,14 @@ export class ItemsService extends BaseService {
     }
 
     await this.itemRepositorio.actualizar(
-        idItem,
+      idItem,
       {
         esEliminado: true,
       },
       usuarioAuditoria
     )
 
-    const itemActualizado = await this.itemRepositorio.buscarPorId(
-        item.id
-    )
+    const itemActualizado = await this.itemRepositorio.buscarPorId(item.id)
 
     if (!itemActualizado) {
       throw new NotFoundException(Messages.INVALID_ITEMS)
@@ -135,5 +126,19 @@ export class ItemsService extends BaseService {
       id: itemActualizado.id,
       estado: itemActualizado.estado,
     }
+  }
+
+  async cambiarEstadoCruceVariable(
+    idItem: string,
+    estado: boolean,
+    usuarioAuditoria: string
+  ) {
+    return await this.itemRepositorio.actualizar(
+      idItem,
+      {
+        cruceVariable: estado,
+      },
+      usuarioAuditoria
+    )
   }
 }

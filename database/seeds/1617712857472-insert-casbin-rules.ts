@@ -9,10 +9,10 @@ export class insertCasbinRules1617712857472 implements MigrationInterface {
         [RolEnum.ADMINISTRADOR]: 'read|update|create|delete',
         //[RolEnum.TECNICO]: 'read',
       },
-     // '/admin/parametros': {
-     //   [RolEnum.ADMINISTRADOR]: 'read|update|create',
-       // [RolEnum.TECNICO]: 'read',
-     // },
+      // '/admin/parametros': {
+      //   [RolEnum.ADMINISTRADOR]: 'read|update|create',
+      // [RolEnum.TECNICO]: 'read',
+      // },
 
       '/admin/modulos': {
         [RolEnum.ADMINISTRADOR]: 'read|update|create',
@@ -263,6 +263,9 @@ export class insertCasbinRules1617712857472 implements MigrationInterface {
       '/api/items/:id/eliminar': {
         [RolEnum.ADMINISTRADOR]: 'PATCH',
       },
+      '/api/items/:id/activacionCruceVariable': {
+        [RolEnum.ADMINISTRADOR]: 'PATCH',
+      },
       //Tipo Grafico backen
       '/api/tipografico/todos': {
         [RolEnum.ADMINISTRADOR]: 'GET',
@@ -293,7 +296,6 @@ export class insertCasbinRules1617712857472 implements MigrationInterface {
       '/api/entidadvariable/:id/eliminar-idvariable': {
         [RolEnum.TECNICO]: 'PATCH',
       },
-
     }
 
     const registrarCasbin = async (

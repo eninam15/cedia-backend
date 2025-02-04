@@ -87,6 +87,14 @@ export class Items extends AuditoriaEntity {
   })
   esAgrupador?: boolean | null
 
+  @Column({
+    name: 'cruce_variable',
+    type: 'boolean',
+    nullable: true,
+    comment: 'Indica si el item estara visible en cruce de variable',
+  })
+  cruceVariable?: boolean | null
+
   /*------------------Union con variable --------------------- */
   @Column({
     name: 'id_variable',
