@@ -9,18 +9,6 @@ export class insertCasbinRules1617712857472 implements MigrationInterface {
         [RolEnum.ADMINISTRADOR]: 'read|update|create|delete',
         //[RolEnum.TECNICO]: 'read',
       },
-      // '/admin/parametros': {
-      //   [RolEnum.ADMINISTRADOR]: 'read|update|create',
-      // [RolEnum.TECNICO]: 'read',
-      // },
-
-      '/admin/modulos': {
-        [RolEnum.ADMINISTRADOR]: 'read|update|create',
-      },
-
-      '/admin/politicas': {
-        [RolEnum.ADMINISTRADOR]: 'create|read|update|delete',
-      },
 
       '/admin/perfil': {
         [RolEnum.ADMINISTRADOR]: 'read|update',
@@ -33,9 +21,6 @@ export class insertCasbinRules1617712857472 implements MigrationInterface {
         [RolEnum.TECNICO]: 'read',
         [RolEnum.USUARIO]: 'read',
       },
-      '/admin/roles': {
-        [RolEnum.ADMINISTRADOR]: 'read|create|update|delete',
-      },
       /* GESTIONES */
       '/admin/nivelDeGobierno': {
         [RolEnum.ADMINISTRADOR]: 'read|create|update|delete',
@@ -46,15 +31,6 @@ export class insertCasbinRules1617712857472 implements MigrationInterface {
       '/admin/fichas': {
         [RolEnum.ADMINISTRADOR]: 'read|create|update|delete',
       },
-      // '/admin/subsector': {
-      //   [RolEnum.ADMINISTRADOR]: 'read|create|update|delete',
-      // },
-      // '/admin/variables': {
-      //   [RolEnum.ADMINISTRADOR]: 'read|create|update|delete',
-      // },
-      // '/admin/items': {
-      //   [RolEnum.ADMINISTRADOR]: 'read|create|update|delete',
-      // },
       /* GESTIONES DATOS */
       '/admin/cargaDatos': {
         [RolEnum.TECNICO]: 'read|create|update|delete',
