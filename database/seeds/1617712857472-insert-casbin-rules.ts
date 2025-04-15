@@ -38,44 +38,9 @@ export class insertCasbinRules1617712857472 implements MigrationInterface {
     }
 
     const backendRoutes: CasbinValue = {
-      '/api/autorizacion/politicas': {
-        [RolEnum.ADMINISTRADOR]: 'GET|POST|DELETE|PATCH',
-      },
-      '/api/autorizacion/modulos': {
-        [RolEnum.ADMINISTRADOR]: 'GET|POST|DELETE|PATCH',
-        [RolEnum.TECNICO]: 'GET',
-      },
-
-      '/api/autorizacion/modulos/:id': {
-        [RolEnum.ADMINISTRADOR]: 'PATCH',
-      },
-
-      '/api/autorizacion/modulos/:id/activacion': {
-        [RolEnum.ADMINISTRADOR]: 'GET|POST|DELETE|PATCH',
-      },
-
-      '/api/autorizacion/modulos/:id/inactivacion': {
-        [RolEnum.ADMINISTRADOR]: 'GET|POST|DELETE|PATCH',
-      },
-
       '/api/autorizacion/roles': {
-        [RolEnum.ADMINISTRADOR]: 'GET|POST',
+        [RolEnum.ADMINISTRADOR]: 'GET',
         [RolEnum.TECNICO]: 'GET',
-      },
-
-      '/api/autorizacion/roles/todos': {
-        [RolEnum.ADMINISTRADOR]: 'GET|POST',
-      },
-      '/api/autorizacion/roles/:id': {
-        [RolEnum.ADMINISTRADOR]: 'PATCH',
-      },
-
-      '/api/autorizacion/roles/:id/activacion': {
-        [RolEnum.ADMINISTRADOR]: 'PATCH',
-      },
-
-      '/api/autorizacion/roles/:id/inactivacion': {
-        [RolEnum.ADMINISTRADOR]: 'PATCH',
       },
 
       '/api/usuarios': {
@@ -104,26 +69,6 @@ export class insertCasbinRules1617712857472 implements MigrationInterface {
 
       '/api/usuarios/:id/reenviar': {
         [RolEnum.ADMINISTRADOR]: 'PATCH',
-      },
-
-      '/api/parametros': {
-        [RolEnum.ADMINISTRADOR]: 'GET|POST',
-        [RolEnum.TECNICO]: 'GET|POST',
-      },
-      '/api/parametros/:id': {
-        [RolEnum.ADMINISTRADOR]: 'PATCH',
-      },
-
-      '/api/parametros/:id/activacion': {
-        [RolEnum.ADMINISTRADOR]: 'PATCH',
-      },
-
-      '/api/parametros/:id/inactivacion': {
-        [RolEnum.ADMINISTRADOR]: 'PATCH',
-      },
-
-      '/api/parametros/:grupo/listado': {
-        [RolEnum.TODOS]: 'GET',
       },
 
       '/api/autorizacion/permisos': {
