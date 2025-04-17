@@ -83,6 +83,10 @@ export class insertCasbinRules1617712857472 implements MigrationInterface {
         [RolEnum.TODOS]: 'PATCH',
       },
 
+      '/api/parametros/:grupo/listado': {
+        [RolEnum.TODOS]: 'GET',
+      },
+
       /* ENTIDAD */
       '/api/entidad/todos': {
         [RolEnum.ADMINISTRADOR]: 'GET',
