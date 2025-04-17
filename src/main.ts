@@ -88,11 +88,19 @@ const bootstrap = async () => {
   app.use(helmet.hidePoweredBy())
   app.use(helmet())
   app.setGlobalPrefix(configService.get('PATH_SUBDOMAIN') || 'api')
-  app.useGlobalPipes(new ValidationPipe({ transform: true }))
+  app.useGlobalPipes(
+    new ValidationPipe({
+      whitelist: true,
+      forbidNonWhitelisted: true,
+      transform: true,
+    })
+  )
+
+  //TODO: esto de abajo igual deja subir, aparte de iamgenes docs etc, scripts, hay que tomar otra estrategia por seguridad
   app.use((req, res, next) => {
-    res.setHeader('Cross-Origin-Resource-Policy', 'cross-origin');
-    next();
-  });
+    res.setHeader('Cross-Origin-Resource-Policy', 'cross-origin')
+    next()
+  })
 
   const port = configService.get('PORT')
   await app.listen(port)
