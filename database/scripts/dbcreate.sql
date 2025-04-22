@@ -15,3 +15,7 @@ CREATE SCHEMA proyecto;
 CREATE SCHEMA usuarios;
 CREATE SCHEMA parametricas;
 CREATE SCHEMA administracion;
+
+CREATE SCHEMA sector;
+CREATE SCHEMA variable;
+CREATE SCHEMA entidad;
