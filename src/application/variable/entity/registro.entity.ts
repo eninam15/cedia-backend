@@ -43,7 +43,7 @@ export class Registro extends AuditoriaEntity {
     name: 'id_entidad',
     type: 'bigint',
     nullable: false,
-    comment: 'Clave foranea que hace referencia la tabla Subvariable',
+    comment: 'Clave foranea que hace referencia la tabla Entidad',
   })
   idEntidad: string
 

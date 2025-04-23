@@ -5,7 +5,7 @@ export const VariableEstado = {
   INACTIVE: Status.INACTIVE,
 }
 
-export const SubVariableEstado = {
+export const SubvariableEstado = {
   ACTIVE: Status.ACTIVE,
   INACTIVE: Status.INACTIVE,
 }

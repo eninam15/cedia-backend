@@ -51,7 +51,6 @@ export class Variable extends AuditoriaEntity {
     name: 'dimension',
     type: 'varchar',
     nullable: false,
-    default: '',
     comment: 'Dimension para los pdfs',
   })
   dimension: string

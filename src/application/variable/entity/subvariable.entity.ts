@@ -8,7 +8,7 @@ import {
   PrimaryGeneratedColumn,
 } from 'typeorm'
 import { Registro } from './registro.entity'
-import { SubVariableEstado } from '../constants'
+import { SubvariableEstado } from '../constants'
 
 dotenv.config()
 
@@ -65,6 +65,6 @@ export class Subvariable extends AuditoriaEntity {
 
   @BeforeInsert()
   insertarEstado() {
-    this.estado = this.estado || SubVariableEstado.ACTIVE
+    this.estado = this.estado || SubvariableEstado.ACTIVE
   }
 }
