@@ -27,9 +27,9 @@ import {
 } from '../dto/subsector.dto'
 import { ParamIdDto } from '@/common/dto/params-id.dto'
 
-@Controller('subsubsector')
-@ApiTags('Subsubsector')
-export class SubsubsectorController extends BaseController {
+@Controller('subsector2')
+@ApiTags('Subsector2')
+export class SubsectorController extends BaseController {
   constructor(private subsectorService: SubsectorService) {
     super()
   }

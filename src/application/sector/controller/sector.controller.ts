@@ -20,8 +20,8 @@ import {
 } from '../dto/sector.dto'
 import { SectorService } from '../service/sector.service'
 
-@Controller('sector')
-@ApiTags('Sector')
+@Controller('sector2')
+@ApiTags('Sector2')
 export class SectorController extends BaseController {
   constructor(private sectorService: SectorService) {
     super()
