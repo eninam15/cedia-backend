@@ -12,13 +12,20 @@ import {
   Req,
   UseGuards,
 } from '@nestjs/common'
-import { ApiBearerAuth, ApiBody, ApiOperation, ApiTags } from '@nestjs/swagger'
+import {
+  ApiBearerAuth,
+  ApiBody,
+  ApiOperation,
+  ApiProperty,
+  ApiTags,
+} from '@nestjs/swagger'
 import { SubsectorService } from '../service/subsector.service'
 import {
   ActualizarSubsectorDto,
   CrearSubsectorDto,
   FiltrosSubsectorDto,
 } from '../dto/subsector.dto'
+import { ParamIdDto } from '@/common/dto/params-id.dto'
 
 @Controller('subsubsector')
 @ApiTags('Subsubsector')
@@ -66,14 +73,48 @@ export class SubsubsectorController extends BaseController {
   @UseGuards(JwtAuthGuard, CasbinGuard)
   @Patch(':id')
   async actualizar(
-    @Param('id') idEntidad: string,
+    @Param('id') idSubsector: string,
     @Req() req: Request,
     @Body() subsectorDto: ActualizarSubsectorDto
   ) {
     const usuarioAuditoria = this.getUser(req)
     const result = await this.subsectorService.actualizar(
-      idEntidad,
+      idSubsector,
       subsectorDto,
+      usuarioAuditoria
+    )
+    return this.successUpdate(result)
+  }
+
+  @ApiOperation({ summary: 'API para inactivar un subsector existente' })
+  @ApiBearerAuth()
+  @ApiProperty({
+    type: ParamIdDto,
+  })
+  @UseGuards(JwtAuthGuard, CasbinGuard)
+  @Patch(':id/inactivacion')
+  async inactivar(@Req() req: Request, @Param() params: ParamIdDto) {
+    const { id: idSubsector } = params
+    const usuarioAuditoria = this.getUser(req)
+    const result = await this.subsectorService.inactivar(
+      idSubsector,
+      usuarioAuditoria
+    )
+    return this.successUpdate(result)
+  }
+
+  @ApiOperation({ summary: 'API para activar un subsector existente' })
+  @ApiBearerAuth()
+  @ApiProperty({
+    type: ParamIdDto,
+  })
+  @UseGuards(JwtAuthGuard, CasbinGuard)
+  @Patch(':id/activacion')
+  async activar(@Req() req: Request, @Param() params: ParamIdDto) {
+    const { id: idSubsector } = params
+    const usuarioAuditoria = this.getUser(req)
+    const result = await this.subsectorService.activar(
+      idSubsector,
       usuarioAuditoria
     )
     return this.successUpdate(result)

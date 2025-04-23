@@ -75,4 +75,12 @@ export class SubsectorRepository {
         })
       )
   }
+
+  async obtenerPorId(id: string) {
+    return await this.dataSource
+      .getRepository(Subsector)
+      .createQueryBuilder('subsector')
+      .where('subsector.id = :id', { id })
+      .getOne()
+  }
 }

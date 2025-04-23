@@ -1,5 +1,10 @@
 import { BaseService } from '@/common/base'
-import { Inject, Injectable, Query } from '@nestjs/common'
+import {
+  Inject,
+  Injectable,
+  PreconditionFailedException,
+  Query,
+} from '@nestjs/common'
 import { SubsectorRepository } from '../repository/subsector.repository'
 import {
   ActualizarSubsectorDto,
@@ -7,6 +12,7 @@ import {
   FiltrosSubsectorDto,
 } from '../dto/subsector.dto'
 import { EntityManager } from 'typeorm'
+import { SubsectorEstado } from '../constants'
 
 @Injectable()
 export class SubsectorService extends BaseService {
@@ -34,16 +40,50 @@ export class SubsectorService extends BaseService {
   }
 
   async actualizar(
-    idEntidad: string,
+    idSubsector: string,
     subsectorDto: ActualizarSubsectorDto,
     usuarioAuditoria: string,
     transaction?: EntityManager
   ) {
     return await this.subsectorRepositorio.actualizar(
-      idEntidad,
+      idSubsector,
       subsectorDto,
       usuarioAuditoria,
       transaction
+    )
+  }
+
+  async inactivar(idSubsector: string, usuarioAuditoria: string) {
+    const subsector = await this.subsectorRepositorio.obtenerPorId(idSubsector)
+
+    if (!subsector || subsector.estado !== SubsectorEstado.ACTIVE) {
+      throw new PreconditionFailedException('')
+    }
+
+    const subsectorDto = new ActualizarSubsectorDto()
+    subsectorDto.estado = SubsectorEstado.INACTIVE
+
+    await this.subsectorRepositorio.actualizar(
+      idSubsector,
+      subsectorDto,
+      usuarioAuditoria
+    )
+  }
+
+  async activar(idSubsector: string, usuarioAuditoria: string) {
+    const subsector = await this.subsectorRepositorio.obtenerPorId(idSubsector)
+
+    if (!subsector || subsector.estado !== SubsectorEstado.INACTIVE) {
+      throw new PreconditionFailedException('')
+    }
+
+    const subsectorDto = new ActualizarSubsectorDto()
+    subsectorDto.estado = SubsectorEstado.ACTIVE
+
+    await this.subsectorRepositorio.actualizar(
+      idSubsector,
+      subsectorDto,
+      usuarioAuditoria
     )
   }
 }

@@ -34,13 +34,13 @@ export class SectorService extends BaseService {
   }
 
   async actualizar(
-    idEntidad: string,
+    idSector: string,
     sectorDto: ActualizarSectorDto,
     usuarioAuditoria: string,
     transaction?: EntityManager
   ) {
     return await this.sectorRepositorio.actualizar(
-      idEntidad,
+      idSector,
       sectorDto,
       usuarioAuditoria,
       transaction

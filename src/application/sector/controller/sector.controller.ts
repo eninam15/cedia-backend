@@ -65,13 +65,13 @@ export class SectorController extends BaseController {
   @UseGuards(JwtAuthGuard, CasbinGuard)
   @Patch(':id')
   async actualizar(
-    @Param('id') idEntidad: string,
+    @Param('id') idSector: string,
     @Req() req: Request,
     @Body() sectorDto: ActualizarSectorDto
   ) {
     const usuarioAuditoria = this.getUser(req)
     const result = await this.sectorService.actualizar(
-      idEntidad,
+      idSector,
       sectorDto,
       usuarioAuditoria
     )
