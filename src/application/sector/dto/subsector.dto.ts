@@ -12,9 +12,13 @@ export class BaseSubsectorDto {
   @IsString()
   @MaxLength(40)
   icono: string
+
+  @ApiProperty({ example: '1' })
+  @IsString()
+  idSector: string
 }
 export class FiltrosSubsectorDto extends PaginacionQueryDto {
-  @ApiProperty({ example: 'Charagua Iyambae' })
+  @ApiProperty({ example: 'Indicadores de desarrollo humano' })
   @IsOptional()
   readonly nombre?: string
 }

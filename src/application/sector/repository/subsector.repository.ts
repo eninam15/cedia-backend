@@ -23,6 +23,7 @@ export class SubsectorRepository {
         'subsector.id',
         'subsector.nombre',
         'subsector.icono',
+        'subsector.idSector',
         'subsector.estado',
       ])
       .take(limite)
@@ -51,6 +52,7 @@ export class SubsectorRepository {
       new Subsector({
         nombre: subsectorDto.nombre,
         icono: subsectorDto.icono,
+        idSector: subsectorDto.idSector,
         estado: SubsectorEstado.ACTIVE,
         usuarioCreacion: usuarioAuditoria,
       })
@@ -70,6 +72,7 @@ export class SubsectorRepository {
         new Subsector({
           nombre: subsectorDto.nombre,
           icono: subsectorDto.icono,
+          idSector: subsectorDto.idSector,
           usuarioModificacion: usuarioAuditoria,
           estado: subsectorDto.estado || undefined,
         })

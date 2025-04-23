@@ -24,7 +24,7 @@ export class BaseSectorDto {
   nombre: string
 }
 export class FiltrosSectorDto extends PaginacionQueryDto {
-  @ApiProperty({ example: 'Charagua Iyambae' })
+  @ApiProperty({ example: 'Ficha de Datos Fiscales' })
   @IsOptional()
   readonly nombre?: string
 }
