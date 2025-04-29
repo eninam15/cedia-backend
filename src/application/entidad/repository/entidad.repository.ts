@@ -27,7 +27,6 @@ export class EntidadRepository {
         'entidad.categoria',
         'entidad.poblacion',
         'entidad.superficie',
-        'entidad.idSector',
         'entidad.estado',
       ])
       .take(limite)

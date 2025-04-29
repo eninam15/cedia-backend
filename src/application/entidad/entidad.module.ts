@@ -12,4 +12,4 @@ import { EntidadRepository } from './repository/entidad.repository'
   imports: [TypeOrmModule.forFeature([Entidad, Autoridad])],
   controllers: [EntidadController],
 })
-export class SectorModule {}
+export class EntidadModule {}

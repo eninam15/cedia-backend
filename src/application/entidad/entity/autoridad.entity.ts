@@ -18,7 +18,7 @@ export class Autoridad extends AuditoriaEntity {
   @PrimaryGeneratedColumn({
     name: 'id',
     type: 'bigint',
-    comment: 'Clave primaria de la tabla subsector',
+    comment: 'Clave primaria de la tabla autoridad',
   })
   id: string
 
@@ -26,7 +26,7 @@ export class Autoridad extends AuditoriaEntity {
     name: 'id_entidad',
     type: 'bigint',
     nullable: false,
-    comment: 'Clave foranea que hace referencia a la tabla variable',
+    comment: 'Clave foranea que hace referencia a la tabla entidad',
   })
   idEntidad: string
 
@@ -50,13 +50,13 @@ export class Autoridad extends AuditoriaEntity {
     name: 'nombre',
     type: 'varchar',
     nullable: false,
-    comment: 'Nombre de la autoridad',
+    comment: 'Nombre completo de la autoridad',
   })
   nombre: string
 
   @Column({
     name: 'votacion',
-    type: 'int',
+    type: 'float',
     nullable: false,
     comment: 'Votacion de la autoridad representada en porcentaje',
   })

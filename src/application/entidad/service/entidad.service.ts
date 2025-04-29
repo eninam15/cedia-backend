@@ -13,6 +13,7 @@ import {
 } from '../dto/entidad.dto'
 import { EntityManager } from 'typeorm'
 import { EntidadEstado } from '../constants'
+import { MessagesEntidad } from '../constants/response-messages'
 
 @Injectable()
 export class EntidadService extends BaseService {
@@ -57,7 +58,7 @@ export class EntidadService extends BaseService {
     const entidad = await this.entidadRepositorio.obtenerPorId(idEntidad)
 
     if (!entidad || entidad.estado !== EntidadEstado.ACTIVE) {
-      throw new PreconditionFailedException('')
+      throw new PreconditionFailedException(MessagesEntidad.INVALID_ENTIDAD)
     }
 
     const entidadDto = new ActualizarEntidadDto()
@@ -74,7 +75,7 @@ export class EntidadService extends BaseService {
     const entidad = await this.entidadRepositorio.obtenerPorId(idEntidad)
 
     if (!entidad || entidad.estado !== EntidadEstado.INACTIVE) {
-      throw new PreconditionFailedException('')
+      throw new PreconditionFailedException(MessagesEntidad.INVALID_ENTIDAD)
     }
 
     const entidadDto = new ActualizarEntidadDto()

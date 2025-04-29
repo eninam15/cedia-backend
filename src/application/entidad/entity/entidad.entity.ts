@@ -56,7 +56,7 @@ export class Entidad extends AuditoriaEntity {
 
   @Column({
     name: 'categoria',
-    type: 'varchar',
+    type: 'char',
     length: 1,
     nullable: false,
     comment: 'Codigo que referencia la categoria, rango de poblacion que tiene',
@@ -65,7 +65,7 @@ export class Entidad extends AuditoriaEntity {
 
   @Column({
     name: 'poblacion',
-    type: 'int',
+    type: 'bigint',
     nullable: false,
     comment: 'Poblacion de la entidad',
   })
@@ -73,9 +73,9 @@ export class Entidad extends AuditoriaEntity {
 
   @Column({
     name: 'superficie',
-    type: 'varchar',
+    type: 'float',
     nullable: false,
-    comment: 'Superficie de la entidad',
+    comment: 'Superficie de la entidad representada en km2',
   })
   superficie: string
 
@@ -101,6 +101,7 @@ export class Entidad extends AuditoriaEntity {
   insertarEstado() {
     this.estado = this.estado || EntidadEstado.ACTIVE
   }
+  //TODO: PREGUNTAR POR LOS RANGOS DE CADA POBLACION PARA LA CATEGORIA
   @BeforeInsert()
   @BeforeUpdate()
   setCategoriaSegunPoblacion() {
