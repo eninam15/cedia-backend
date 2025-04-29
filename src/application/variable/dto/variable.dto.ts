@@ -3,23 +3,25 @@ import { IsOptional, IsString, MaxLength } from '@/common/validation'
 import { ApiProperty, PartialType } from '@nestjs/swagger'
 
 export class BaseVariableDto {
-  //TODO: preguntar que debe ir en los examples
+  //TODO: preguntar que debe ir en los examples y el atributo dimension
   @ApiProperty({ example: 'Indicadores de desarrollo humano' })
   @IsString()
   @MaxLength(100)
   nombre: string
 
-  @ApiProperty({ example: '' })
+  @ApiProperty({ example: 'GBH' })
   @IsString()
   @MaxLength(40)
   codigoGrafica: string
 
-  @ApiProperty({ example: 'aca es como un pie de grafica de cada una' })
+  @ApiProperty({
+    example: 'La gráfica ayuda a visualizar desequilibrios multidimensionales',
+  })
   @IsString()
   @MaxLength(300)
   descripcion: string
 
-  @ApiProperty({ example: 'esto supongo por porcentajes' })
+  @ApiProperty({ example: '' })
   @IsString()
   @MaxLength(100)
   dimension: string
@@ -32,10 +34,14 @@ export class FiltrosVariableDto extends PaginacionQueryDto {
   @ApiProperty({ example: 'Indicadores de desarrollo humano' })
   @IsOptional()
   readonly nombre?: string
-  @ApiProperty({ example: '' })
+
+  @ApiProperty({ example: 'GBH' })
   @IsOptional()
   readonly codigoGrafica?: string
-  @ApiProperty({ example: '' })
+
+  @ApiProperty({
+    example: 'La gráfica ayuda a visualizar desequilibrios multidimensionales',
+  })
   @IsOptional()
   readonly descripcion?: string
 }

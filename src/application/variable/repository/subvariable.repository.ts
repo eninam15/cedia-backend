@@ -15,7 +15,6 @@ export class SubvariableRepository {
 
   async listar(paginacionQueryDto: FiltrosSubvariableDto) {
     const { limite, saltar, nombre, orden, sentido } = paginacionQueryDto
-
     const query = this.dataSource
       .getRepository(Subvariable)
       .createQueryBuilder('subvariable')

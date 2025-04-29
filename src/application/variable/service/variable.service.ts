@@ -13,6 +13,7 @@ import {
 } from '../dto/variable.dto'
 import { EntityManager } from 'typeorm'
 import { VariableEstado } from '../constants'
+import { MessagesVariable } from '../constants/response-messages'
 
 @Injectable()
 export class VariableService extends BaseService {
@@ -57,7 +58,7 @@ export class VariableService extends BaseService {
     const variable = await this.variableRepositorio.obtenerPorId(idVariable)
 
     if (!variable || variable.estado !== VariableEstado.ACTIVE) {
-      throw new PreconditionFailedException('')
+      throw new PreconditionFailedException(MessagesVariable.INVALID_VARIABLE)
     }
 
     const variableDto = new ActualizarVariableDto()
@@ -74,7 +75,7 @@ export class VariableService extends BaseService {
     const variable = await this.variableRepositorio.obtenerPorId(idVariable)
 
     if (!variable || variable.estado !== VariableEstado.INACTIVE) {
-      throw new PreconditionFailedException('')
+      throw new PreconditionFailedException(MessagesVariable.INVALID_VARIABLE)
     }
 
     const variableDto = new ActualizarVariableDto()

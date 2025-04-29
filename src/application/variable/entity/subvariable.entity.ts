@@ -17,7 +17,7 @@ export class Subvariable extends AuditoriaEntity {
   @PrimaryGeneratedColumn({
     name: 'id',
     type: 'bigint',
-    comment: 'Clave primaria de la tabla subsector',
+    comment: 'Clave primaria de la tabla SubVariable',
   })
   id: string
 
@@ -26,7 +26,7 @@ export class Subvariable extends AuditoriaEntity {
     type: 'varchar',
     length: 100,
     nullable: false,
-    comment: 'Nombre del subsector',
+    comment: 'Nombre del SubVariable',
   })
   nombre: string
 

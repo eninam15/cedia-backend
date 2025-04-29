@@ -7,15 +7,18 @@ export class BaseSubvariableDto {
   @IsString()
   @MaxLength(100)
   nombre: string
-  @ApiProperty({ example: '' })
+
+  @ApiProperty({ example: 'STR' })
   @IsString()
   @MaxLength(10)
   codigoTipo: string
-  @ApiProperty({ example: '1' })
+
+  @ApiProperty({ example: 'true' })
   @IsString()
   @MaxLength(1)
   agrupador: string
-  @ApiProperty({ example: '0' })
+
+  @ApiProperty({ example: 'false' })
   @IsString()
   @MaxLength(1)
   cruceVariable: string
@@ -24,7 +27,8 @@ export class FiltrosSubvariableDto extends PaginacionQueryDto {
   @ApiProperty({ example: 'Indicadores de desarrollo humano' })
   @IsOptional()
   readonly nombre?: string
-  @ApiProperty({ example: '' })
+
+  @ApiProperty({ example: 'STR' })
   @IsOptional()
   readonly codigoTipo?: string
 }

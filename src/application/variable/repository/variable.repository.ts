@@ -15,7 +15,6 @@ export class VariableRepository {
 
   async listar(paginacionQueryDto: FiltrosVariableDto) {
     const { limite, saltar, nombre, orden, sentido } = paginacionQueryDto
-
     const query = this.dataSource
       .getRepository(Variable)
       .createQueryBuilder('variable')

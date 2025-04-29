@@ -13,6 +13,7 @@ import {
 } from '../dto/subvariable.dto'
 import { EntityManager } from 'typeorm'
 import { SubvariableEstado } from '../constants'
+import { MessagesSubvariable } from '../constants/response-messages'
 
 @Injectable()
 export class SubvariableService extends BaseService {
@@ -58,7 +59,9 @@ export class SubvariableService extends BaseService {
       await this.subvariableRepositorio.obtenerPorId(idSubvariable)
 
     if (!subvariable || subvariable.estado !== SubvariableEstado.ACTIVE) {
-      throw new PreconditionFailedException('')
+      throw new PreconditionFailedException(
+        MessagesSubvariable.INVALID_SUBVARIABLE
+      )
     }
 
     const subvariableDto = new ActualizarSubvariableDto()
@@ -76,7 +79,9 @@ export class SubvariableService extends BaseService {
       await this.subvariableRepositorio.obtenerPorId(idSubvariable)
 
     if (!subvariable || subvariable.estado !== SubvariableEstado.INACTIVE) {
-      throw new PreconditionFailedException('')
+      throw new PreconditionFailedException(
+        MessagesSubvariable.INVALID_SUBVARIABLE
+      )
     }
 
     const subvariableDto = new ActualizarSubvariableDto()

@@ -19,7 +19,7 @@ export class Registro extends AuditoriaEntity {
   @PrimaryGeneratedColumn({
     name: 'id',
     type: 'bigint',
-    comment: 'Clave primaria de la tabla subsector',
+    comment: 'Clave primaria de la tabla Registro',
   })
   id: string
 
