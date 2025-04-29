@@ -77,4 +77,12 @@ export class SectorRepository {
       })
     )
   }
+
+  async obtenerPorId(id: string) {
+    return await this.dataSource
+      .getRepository(Sector)
+      .createQueryBuilder('sector')
+      .where('sector.id = :id', { id })
+      .getOne()
+  }
 }

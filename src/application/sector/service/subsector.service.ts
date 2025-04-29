@@ -13,6 +13,7 @@ import {
 } from '../dto/subsector.dto'
 import { EntityManager } from 'typeorm'
 import { SubsectorEstado } from '../constants'
+import { MessagesSubsector } from '../constants/response-messages'
 
 @Injectable()
 export class SubsectorService extends BaseService {
@@ -57,7 +58,7 @@ export class SubsectorService extends BaseService {
     const subsector = await this.subsectorRepositorio.obtenerPorId(idSubsector)
 
     if (!subsector || subsector.estado !== SubsectorEstado.ACTIVE) {
-      throw new PreconditionFailedException('')
+      throw new PreconditionFailedException(MessagesSubsector.INVALID_SUBSECTOR)
     }
 
     const subsectorDto = new ActualizarSubsectorDto()
@@ -74,7 +75,7 @@ export class SubsectorService extends BaseService {
     const subsector = await this.subsectorRepositorio.obtenerPorId(idSubsector)
 
     if (!subsector || subsector.estado !== SubsectorEstado.INACTIVE) {
-      throw new PreconditionFailedException('')
+      throw new PreconditionFailedException(MessagesSubsector.INVALID_SUBSECTOR)
     }
 
     const subsectorDto = new ActualizarSubsectorDto()

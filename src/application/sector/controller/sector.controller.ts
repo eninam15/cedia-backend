@@ -11,7 +11,13 @@ import {
   Req,
   UseGuards,
 } from '@nestjs/common'
-import { ApiBearerAuth, ApiBody, ApiOperation, ApiTags } from '@nestjs/swagger'
+import {
+  ApiBearerAuth,
+  ApiBody,
+  ApiOperation,
+  ApiProperty,
+  ApiTags,
+} from '@nestjs/swagger'
 import { CasbinGuard } from '@/core/authorization/guards/casbin.guard'
 import {
   ActualizarSectorDto,
@@ -19,6 +25,7 @@ import {
   FiltrosSectorDto,
 } from '../dto/sector.dto'
 import { SectorService } from '../service/sector.service'
+import { ParamIdDto } from '@/common/dto/params-id.dto'
 
 @Controller('sector2')
 @ApiTags('Sector2')
@@ -75,6 +82,37 @@ export class SectorController extends BaseController {
       sectorDto,
       usuarioAuditoria
     )
+    return this.successUpdate(result)
+  }
+
+  @ApiOperation({ summary: 'API para inactivar un sector existente' })
+  @ApiBearerAuth()
+  @ApiProperty({
+    type: ParamIdDto,
+  })
+  @UseGuards(JwtAuthGuard, CasbinGuard)
+  @Patch(':id/inactivacion')
+  async inactivar(@Req() req: Request, @Param() params: ParamIdDto) {
+    const { id: idSector } = params
+    const usuarioAuditoria = this.getUser(req)
+    const result = await this.sectorService.inactivar(
+      idSector,
+      usuarioAuditoria
+    )
+    return this.successUpdate(result)
+  }
+
+  @ApiOperation({ summary: 'API para activar un sector existente' })
+  @ApiBearerAuth()
+  @ApiProperty({
+    type: ParamIdDto,
+  })
+  @UseGuards(JwtAuthGuard, CasbinGuard)
+  @Patch(':id/activacion')
+  async activar(@Req() req: Request, @Param() params: ParamIdDto) {
+    const { id: idSector } = params
+    const usuarioAuditoria = this.getUser(req)
+    const result = await this.sectorService.activar(idSector, usuarioAuditoria)
     return this.successUpdate(result)
   }
 }

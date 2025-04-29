@@ -1,5 +1,10 @@
 import { BaseService } from '@/common/base'
-import { Inject, Injectable, Query } from '@nestjs/common'
+import {
+  Inject,
+  Injectable,
+  PreconditionFailedException,
+  Query,
+} from '@nestjs/common'
 import { SectorRepository } from '../repository/sector.repository'
 import {
   ActualizarSectorDto,
@@ -7,6 +12,8 @@ import {
   FiltrosSectorDto,
 } from '../dto/sector.dto'
 import { EntityManager } from 'typeorm'
+import { SectorEstado } from '../constants'
+import { MessagesSector } from '../constants/response-messages'
 
 @Injectable()
 export class SectorService extends BaseService {
@@ -44,6 +51,40 @@ export class SectorService extends BaseService {
       sectorDto,
       usuarioAuditoria,
       transaction
+    )
+  }
+
+  async inactivar(idSector: string, usuarioAuditoria: string) {
+    const sector = await this.sectorRepositorio.obtenerPorId(idSector)
+
+    if (!sector || sector.estado !== SectorEstado.ACTIVE) {
+      throw new PreconditionFailedException(MessagesSector.INVALID_SECTOR)
+    }
+
+    const sectorDto = new ActualizarSectorDto()
+    sectorDto.estado = SectorEstado.INACTIVE
+
+    await this.sectorRepositorio.actualizar(
+      idSector,
+      sectorDto,
+      usuarioAuditoria
+    )
+  }
+
+  async activar(idSector: string, usuarioAuditoria: string) {
+    const sector = await this.sectorRepositorio.obtenerPorId(idSector)
+
+    if (!sector || sector.estado !== SectorEstado.INACTIVE) {
+      throw new PreconditionFailedException(MessagesSector.INVALID_SECTOR)
+    }
+
+    const sectorDto = new ActualizarSectorDto()
+    sectorDto.estado = SectorEstado.ACTIVE
+
+    await this.sectorRepositorio.actualizar(
+      idSector,
+      sectorDto,
+      usuarioAuditoria
     )
   }
 }

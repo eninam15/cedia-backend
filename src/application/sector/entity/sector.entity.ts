@@ -20,30 +20,7 @@ export class Sector extends AuditoriaEntity {
     comment: 'Clave primaria de la tabla Sector',
   })
   id: string
-  @Column({
-    name: 'color_primario',
-    type: 'varchar',
-    length: 7,
-    nullable: false,
-    comment: 'Color para el sector',
-  })
-  colorPrimario: string
-  @Column({
-    name: 'color_secundario',
-    type: 'varchar',
-    length: 7,
-    nullable: false,
-    comment: 'Color para los subsectores',
-  })
-  colorSecundario: string
-  @Column({
-    name: 'color_terciario',
-    type: 'varchar',
-    length: 7,
-    nullable: false,
-    comment: 'Color para las variables',
-  })
-  colorTerciario: string
+
   @Column({
     name: 'nombre',
     type: 'varchar',
@@ -52,6 +29,33 @@ export class Sector extends AuditoriaEntity {
     comment: 'nombre del sector',
   })
   nombre: string
+
+  @Column({
+    name: 'color_primario',
+    type: 'varchar',
+    length: 7,
+    nullable: false,
+    comment: 'Color para el sector',
+  })
+  colorPrimario: string
+
+  @Column({
+    name: 'color_secundario',
+    type: 'varchar',
+    length: 7,
+    nullable: false,
+    comment: 'Color para los subsectores',
+  })
+  colorSecundario: string
+
+  @Column({
+    name: 'color_terciario',
+    type: 'varchar',
+    length: 7,
+    nullable: false,
+    comment: 'Color para las variables',
+  })
+  colorTerciario: string
 
   @OneToMany(() => Subsector, (subsector) => subsector.sector)
   subsectores: Subsector[]

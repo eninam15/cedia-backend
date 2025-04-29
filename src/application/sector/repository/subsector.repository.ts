@@ -15,7 +15,6 @@ export class SubsectorRepository {
 
   async listar(paginacionQueryDto: FiltrosSubsectorDto) {
     const { limite, saltar, nombre, orden, sentido } = paginacionQueryDto
-
     const query = this.dataSource
       .getRepository(Subsector)
       .createQueryBuilder('subsector')
