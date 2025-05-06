@@ -1,6 +1,7 @@
 import { PaginacionQueryDto } from '@/common/dto/paginacion-query.dto'
 import {
   IsNotEmpty,
+  IsNumberString,
   IsOptional,
   IsString,
   MaxLength,
@@ -15,7 +16,7 @@ export class BaseEntidadDto {
   nombre: string
 
   @ApiProperty({ example: '1001' })
-  @IsString()
+  @IsNumberString({ no_symbols: true })
   @IsNotEmpty()
   @MaxLength(10)
   codigoMefp: string
@@ -33,10 +34,16 @@ export class BaseEntidadDto {
   codigoNivel: string
 
   @ApiProperty({ example: '321123' })
-  @IsString()
+  @IsNumberString({ no_symbols: true })
   @IsNotEmpty()
-  @MaxLength(40)
-  poblacion: string
+  @MaxLength(10)
+  poblacionActual: number
+
+  @ApiProperty({ example: '321123' })
+  @IsNumberString({ no_symbols: true })
+  @IsNotEmpty()
+  @MaxLength(10)
+  poblacionAnterior: number
 
   @ApiProperty({ example: '13.14' })
   @IsString()

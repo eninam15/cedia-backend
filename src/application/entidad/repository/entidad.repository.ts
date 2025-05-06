@@ -25,7 +25,8 @@ export class EntidadRepository {
         'entidad.codigoDepartamento',
         'entidad.codigoNivel',
         'entidad.categoria',
-        'entidad.poblacion',
+        'entidad.poblacionActual',
+        'entidad.poblacionAnterior',
         'entidad.superficie',
         'entidad.estado',
       ])
@@ -35,8 +36,11 @@ export class EntidadRepository {
       case 'nombre':
         query.addOrderBy('entidad.nombre', sentido)
         break
-      case 'poblacion':
-        query.addOrderBy('entidad.poblacion', sentido)
+      case 'poblacionActual':
+        query.addOrderBy('entidad.poblacionActual', sentido)
+        break
+      case 'poblacionAnterior':
+        query.addOrderBy('entidad.poblacionAnterior', sentido)
         break
       case 'codigoMefp':
         query.addOrderBy('entidad.codigoMefp', sentido)
@@ -69,7 +73,8 @@ export class EntidadRepository {
         codigoMefp: entidadDto.codigoMefp,
         codigoDepartamento: entidadDto.codigoDepartamento,
         codigoNivel: entidadDto.codigoNivel,
-        poblacion: entidadDto.poblacion,
+        poblacionActual: entidadDto.poblacionActual,
+        poblacionAnterior: entidadDto.poblacionAnterior,
         superficie: entidadDto.superficie,
         estado: EntidadEstado.ACTIVE,
         usuarioCreacion: usuarioAuditoria,
@@ -90,7 +95,8 @@ export class EntidadRepository {
         codigoMefp: entidadDto.codigoMefp,
         codigoDepartamento: entidadDto.codigoDepartamento,
         codigoNivel: entidadDto.codigoNivel,
-        poblacion: entidadDto.poblacion,
+        poblacionActual: entidadDto.poblacionActual,
+        poblacionAnterior: entidadDto.poblacionAnterior,
         superficie: entidadDto.superficie,
         usuarioModificacion: usuarioAuditoria,
         estado: entidadDto.estado || undefined,

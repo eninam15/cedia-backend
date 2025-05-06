@@ -64,12 +64,29 @@ export class Entidad extends AuditoriaEntity {
   categoria: string
 
   @Column({
-    name: 'poblacion',
+    name: 'poblacion_actual',
     type: 'bigint',
     nullable: false,
-    comment: 'Poblacion de la entidad',
+    comment: 'Poblacion actual de la entidad (en base al censo)',
   })
-  poblacion: string
+  poblacionActual: number
+
+  @Column({
+    name: 'poblacion_anterior',
+    type: 'bigint',
+    nullable: false,
+    comment: 'Poblacion anterior de la entidad (en base al anterior censo)',
+  })
+  poblacionAnterior: number
+
+  @Column({
+    name: 'progresion_poblacional',
+    type: 'float',
+    nullable: false,
+    comment:
+      'Progresion poblacional(en base a la poblacion actual y la poblacion anterior) representada en porcentaje ',
+  })
+  progresionPoblacional: number
 
   @Column({
     name: 'superficie',
@@ -102,18 +119,29 @@ export class Entidad extends AuditoriaEntity {
     this.estado = this.estado || EntidadEstado.ACTIVE
   }
   //TODO: PREGUNTAR POR LOS RANGOS DE CADA POBLACION PARA LA CATEGORIA
+
   @BeforeInsert()
   @BeforeUpdate()
-  setCategoriaSegunPoblacion() {
-    const p = parseInt(this.poblacion)
-    if (p < 5000) {
+  actualizarDatosDemograficos() {
+    const actual: number = this.poblacionActual
+    const anterior: number = this.poblacionAnterior
+    if (actual < 5000) {
       this.categoria = 'A'
-    } else if (p >= 5000 && p < 50000) {
+    } else if (actual >= 5000 && actual < 50000) {
       this.categoria = 'B'
-    } else if (p >= 50000 && p < 200000) {
+    } else if (actual >= 50000 && actual < 200000) {
       this.categoria = 'C'
     } else {
       this.categoria = 'D'
     }
+    if (anterior > 0) {
+      this.progresionPoblacional = ((actual - anterior) / anterior) * 100
+    } else if (anterior < 1 && actual > 0) {
+      this.progresionPoblacional = 100
+    } else {
+      this.progresionPoblacional = 0
+    }
+    this.progresionPoblacional =
+      Math.round(this.progresionPoblacional * 100) / 100
   }
 }
