@@ -15,12 +15,12 @@ export class BaseSubvariableDto {
 
   @ApiProperty({ example: 'true' })
   @IsString()
-  @MaxLength(1)
+  @MaxLength(10)
   agrupador: string
 
   @ApiProperty({ example: 'false' })
   @IsString()
-  @MaxLength(1)
+  @MaxLength(10)
   cruceVariable: string
 }
 export class FiltrosSubvariableDto extends PaginacionQueryDto {

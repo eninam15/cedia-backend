@@ -55,15 +55,6 @@ export class Entidad extends AuditoriaEntity {
   codigoNivel: string
 
   @Column({
-    name: 'categoria',
-    type: 'char',
-    length: 1,
-    nullable: false,
-    comment: 'Codigo que referencia la categoria, rango de poblacion que tiene',
-  })
-  categoria: string
-
-  @Column({
     name: 'poblacion_actual',
     type: 'bigint',
     nullable: false,
@@ -74,7 +65,7 @@ export class Entidad extends AuditoriaEntity {
   @Column({
     name: 'poblacion_anterior',
     type: 'bigint',
-    nullable: false,
+    nullable: true,
     comment: 'Poblacion anterior de la entidad (en base al anterior censo)',
   })
   poblacionAnterior: number
@@ -82,19 +73,20 @@ export class Entidad extends AuditoriaEntity {
   @Column({
     name: 'progresion_poblacional',
     type: 'float',
-    nullable: false,
+    nullable: true,
     comment:
       'Progresion poblacional(en base a la poblacion actual y la poblacion anterior) representada en porcentaje ',
   })
   progresionPoblacional: number
 
   @Column({
-    name: 'superficie',
-    type: 'float',
-    nullable: false,
-    comment: 'Superficie de la entidad representada en km2',
+    name: 'norma_basica',
+    type: 'varchar',
+    nullable: true,
+    comment:
+      'Norma basica de la entidad (carta organica para GAM y estatuto para los demas) ',
   })
-  superficie: string
+  normaBasica: string
 
   @Column({
     name: 'coordenadas_geograficas',
@@ -118,30 +110,26 @@ export class Entidad extends AuditoriaEntity {
   insertarEstado() {
     this.estado = this.estado || EntidadEstado.ACTIVE
   }
-  //TODO: PREGUNTAR POR LOS RANGOS DE CADA POBLACION PARA LA CATEGORIA
-
   @BeforeInsert()
   @BeforeUpdate()
   actualizarDatosDemograficos() {
-    const actual: number = this.poblacionActual
-    const anterior: number = this.poblacionAnterior
-    if (actual < 5000) {
-      this.categoria = 'A'
-    } else if (actual >= 5000 && actual < 50000) {
-      this.categoria = 'B'
-    } else if (actual >= 50000 && actual < 200000) {
-      this.categoria = 'C'
-    } else {
-      this.categoria = 'D'
+    if (
+      this.poblacionActual &&
+      this.poblacionAnterior &&
+      this.poblacionActual !== undefined &&
+      this.poblacionAnterior !== undefined
+    ) {
+      const actual: number = this.poblacionActual
+      const anterior: number = this.poblacionAnterior
+      if (anterior > 0) {
+        this.progresionPoblacional = ((actual - anterior) / anterior) * 100
+      } else if (anterior < 1 && actual > 0) {
+        this.progresionPoblacional = 100
+      } else {
+        this.progresionPoblacional = 0
+      }
+      this.progresionPoblacional =
+        Math.round(this.progresionPoblacional * 100) / 100
     }
-    if (anterior > 0) {
-      this.progresionPoblacional = ((actual - anterior) / anterior) * 100
-    } else if (anterior < 1 && actual > 0) {
-      this.progresionPoblacional = 100
-    } else {
-      this.progresionPoblacional = 0
-    }
-    this.progresionPoblacional =
-      Math.round(this.progresionPoblacional * 100) / 100
   }
 }

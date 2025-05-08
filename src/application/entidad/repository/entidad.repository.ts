@@ -24,10 +24,9 @@ export class EntidadRepository {
         'entidad.codigoMefp',
         'entidad.codigoDepartamento',
         'entidad.codigoNivel',
-        'entidad.categoria',
         'entidad.poblacionActual',
         'entidad.poblacionAnterior',
-        'entidad.superficie',
+        'entidad.progresionPoblacional',
         'entidad.estado',
       ])
       .take(limite)
@@ -41,6 +40,9 @@ export class EntidadRepository {
         break
       case 'poblacionAnterior':
         query.addOrderBy('entidad.poblacionAnterior', sentido)
+        break
+      case 'progresionPoblacional':
+        query.addOrderBy('entidad.progresionPoblacional', sentido)
         break
       case 'codigoMefp':
         query.addOrderBy('entidad.codigoMefp', sentido)
@@ -75,7 +77,7 @@ export class EntidadRepository {
         codigoNivel: entidadDto.codigoNivel,
         poblacionActual: entidadDto.poblacionActual,
         poblacionAnterior: entidadDto.poblacionAnterior,
-        superficie: entidadDto.superficie,
+        normaBasica: entidadDto.normaBasica,
         estado: EntidadEstado.ACTIVE,
         usuarioCreacion: usuarioAuditoria,
       })
@@ -97,9 +99,9 @@ export class EntidadRepository {
         codigoNivel: entidadDto.codigoNivel,
         poblacionActual: entidadDto.poblacionActual,
         poblacionAnterior: entidadDto.poblacionAnterior,
-        superficie: entidadDto.superficie,
+        normaBasica: entidadDto.normaBasica,
         usuarioModificacion: usuarioAuditoria,
-        estado: entidadDto.estado || undefined,
+        estado: entidadDto.estado,
       })
     )
   }

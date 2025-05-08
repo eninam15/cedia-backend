@@ -21,9 +21,9 @@ export class BaseVariableDto {
   @MaxLength(300)
   descripcion: string
 
-  @ApiProperty({ example: '' })
+  @ApiProperty({ example: '100' })
   @IsString()
-  @MaxLength(100)
+  @MaxLength(10)
   dimension: string
 
   @ApiProperty({ example: '1' })

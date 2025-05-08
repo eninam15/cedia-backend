@@ -27,7 +27,7 @@ export class BaseEntidadDto {
   @MaxLength(20)
   codigoDepartamento: string
 
-  @ApiProperty({ example: '' })
+  @ApiProperty({ example: 'GMUN' })
   @IsString()
   @IsNotEmpty()
   @MaxLength(40)
@@ -41,15 +41,14 @@ export class BaseEntidadDto {
 
   @ApiProperty({ example: '321123' })
   @IsNumberString({ no_symbols: true })
-  @IsNotEmpty()
+  @IsOptional()
   @MaxLength(10)
-  poblacionAnterior: number
+  poblacionAnterior?: number
 
-  @ApiProperty({ example: '13.14' })
+  @ApiProperty({ example: '/normas/123.pdf' })
   @IsString()
-  @IsNotEmpty()
-  @MaxLength(40)
-  superficie: string
+  @IsOptional()
+  normaBasica?: string
 }
 export class FiltrosEntidadDto extends PaginacionQueryDto {
   @ApiProperty({ example: 'Sucre' })
@@ -60,7 +59,7 @@ export class FiltrosEntidadDto extends PaginacionQueryDto {
   @IsOptional()
   readonly codigoMefp?: string
 
-  @ApiProperty({ example: '' })
+  @ApiProperty({ example: 'GMUN' })
   @IsOptional()
   readonly codigoNivel?: string
 
