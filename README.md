@@ -89,6 +89,3 @@ Documentación relacionada con el proyecto:
    ```bash
    $ git push --follow-tags origin master
    ```
-
-## Colaboradores
-   - Juan Carlos Condori Machicado
