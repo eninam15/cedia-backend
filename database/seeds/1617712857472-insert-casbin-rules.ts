@@ -25,10 +25,14 @@ export class insertCasbinRules1617712857472 implements MigrationInterface {
       '/admin/nivelDeGobierno': {
         [RolEnum.ADMINISTRADOR]: 'read|create|update|delete',
       },
-      '/admin/entidad': {
+      '/admin/entidades': {
+        [RolEnum.ADMINISTRADOR]: 'read|create|update',
+      },
+      //TODO: Eliminar al finalizar la refactorizacion
+      '/admin/fichas': {
         [RolEnum.ADMINISTRADOR]: 'read|create|update|delete',
       },
-      '/admin/fichas': {
+      '/admin/sectores': {
         [RolEnum.ADMINISTRADOR]: 'read|create|update|delete',
       },
       /* GESTIONES DATOS */

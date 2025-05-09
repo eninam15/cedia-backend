@@ -39,6 +39,29 @@ export class modulo1611497480901 implements MigrationInterface {
           },
         ],
       },
+      // MENU SECCION ENTIDADES
+      {
+        nombre: 'Entidades',
+        url: '/entidades',
+        label: 'Entidades',
+        propiedades: {
+          icono: 'account_balance',
+          descripcion: 'Sección de entidades',
+          orden: 2,
+        },
+        subMenus: [
+          {
+            nombre: 'Entidades',
+            url: '/admin/entidades',
+            label: 'Entidades',
+            propiedades: {
+              icono: 'domain',
+              descripcion: 'Control de entidades del sistema',
+              orden: 1,
+            },
+          },
+        ],
+      },
       // MENU SECCION GESTION
       {
         nombre: 'Gestion',
@@ -60,12 +83,12 @@ export class modulo1611497480901 implements MigrationInterface {
             },
           },
           {
-            nombre: 'entidad',
-            url: '/admin/entidad',
-            label: 'Entidad',
+            nombre: 'sector',
+            url: '/admin/sectores',
+            label: 'Sectores',
             propiedades: {
-              icono: 'create_new_folder',
-              descripcion: 'Vista de entidades',
+              icono: 'dashboard',
+              descripcion: 'Vista de Fichas',
               orden: 2,
             },
           },
@@ -79,8 +102,6 @@ export class modulo1611497480901 implements MigrationInterface {
               orden: 3,
             },
           },
-          
-
         ],
       },
 
