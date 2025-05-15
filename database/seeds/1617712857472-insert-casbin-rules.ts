@@ -117,6 +117,13 @@ export class insertCasbinRules1617712857472 implements MigrationInterface {
         [RolEnum.TECNICO]: 'GET',
       },
       //Sector Backend
+      //TODO: Eliminar al finalizar la refactorizacion
+      '/api/sector2': {
+        [RolEnum.ADMINISTRADOR]: 'GET|POST',
+      },
+      '/api/sector2/:id': {
+        [RolEnum.ADMINISTRADOR]: 'PATCH',
+      },
       '/api/sector/todos': {
         [RolEnum.ADMINISTRADOR]: 'GET',
       },
