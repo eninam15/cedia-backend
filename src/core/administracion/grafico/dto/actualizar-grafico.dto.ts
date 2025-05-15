@@ -6,7 +6,6 @@ export class ActualizarGraficoDto {
   @IsOptional()
   estado?: string | null
 
-
   @ApiProperty()
   @IsOptional()
   titulo?: string | null
@@ -26,6 +25,4 @@ export class ActualizarGraficoDto {
   @ApiProperty()
   @IsOptional()
   idTipoGrafico?: string | null
-
-
 }

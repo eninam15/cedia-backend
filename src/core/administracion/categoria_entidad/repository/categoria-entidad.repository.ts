@@ -48,22 +48,27 @@ export class CategoriaEntidadRepository {
     if (filtro) {
       query.andWhere(
         new Brackets((qb) => {
-          qb.orWhere('categoria_entidad.nombre ilike :filtro', { filtro: `%${filtro}%` })
-        
+          qb.orWhere('categoria_entidad.nombre ilike :filtro', {
+            filtro: `%${filtro}%`,
+          })
         })
       )
     }
     return await query.getManyAndCount()
   }
 
-  async buscarPorNombreCategoriaENtidad(nombre: string, transaction?: EntityManager) {
+  async buscarPorNombreCategoriaENtidad(
+    nombre: string,
+    transaction?: EntityManager
+  ) {
     const repo = transaction
       ? transaction.getRepository(Categoria_Entidad)
       : this.dataSource.getRepository(Categoria_Entidad)
-    return await repo.createQueryBuilder('nombre').where({ nombre: nombre }).getOne()
+    return await repo
+      .createQueryBuilder('nombre')
+      .where({ nombre: nombre })
+      .getOne()
   }
-
- 
 
   async buscarPorId(id: string) {
     return await this.dataSource
@@ -72,6 +77,4 @@ export class CategoriaEntidadRepository {
       .where({ id: id })
       .getOne()
   }
-
- 
 }

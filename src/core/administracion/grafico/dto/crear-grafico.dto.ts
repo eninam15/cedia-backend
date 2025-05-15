@@ -1,7 +1,5 @@
 import { ApiProperty } from '@nestjs/swagger'
-import {
-  IsString,
-} from '@/common/validation'
+import { IsString } from '@/common/validation'
 import { IsBoolean, IsOptional } from 'class-validator'
 
 export class CrearGraficoDto {
@@ -20,7 +18,6 @@ export class CrearGraficoDto {
   @IsString()
   ancho?: string
 
-
   @ApiProperty({ example: 'false' })
   @IsOptional()
   @IsBoolean()
@@ -30,7 +27,6 @@ export class CrearGraficoDto {
   @IsOptional()
   @IsString()
   idTipoGrafico?: string
-
 
   estado?: string
 }

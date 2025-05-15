@@ -21,5 +21,4 @@ export class ActualizarEntidadVariableDto {
   @ApiProperty()
   @IsOptional()
   idVariable?: string | null
-
 }

@@ -61,7 +61,10 @@ export class TipoGraficoRepository {
     return await query.getManyAndCount()
   }
 
-  async buscarPorDescripcionTipoGrafico(descripcion: string, transaction?: EntityManager) {
+  async buscarPorDescripcionTipoGrafico(
+    descripcion: string,
+    transaction?: EntityManager
+  ) {
     const repo = transaction
       ? transaction.getRepository(TipoGrafico)
       : this.dataSource.getRepository(TipoGrafico)
@@ -78,9 +81,4 @@ export class TipoGraficoRepository {
       .where({ id: id })
       .getOne()
   }
-
-
-  
-
-  
 }

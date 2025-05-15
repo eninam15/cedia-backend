@@ -114,8 +114,7 @@ export class Persona extends AuditoriaEntity {
     length: 1000,
     type: 'varchar',
     nullable: true,
-    comment:
-      'Avatar, imagen avatar de la persona',
+    comment: 'Avatar, imagen avatar de la persona',
   })
   avatar?: string | null
 

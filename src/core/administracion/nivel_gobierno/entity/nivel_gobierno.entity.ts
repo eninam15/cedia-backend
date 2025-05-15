@@ -13,7 +13,10 @@ import { Entidad } from '../../entidad/entity/entidad.entity'
 
 dotenv.config()
 
-@Entity({ name: 'nivel_gobierno', schema: process.env.DB_SCHEMA_ADMINISTRACION })
+@Entity({
+  name: 'nivel_gobierno',
+  schema: process.env.DB_SCHEMA_ADMINISTRACION,
+})
 export class Nivel_Gobierno extends AuditoriaEntity {
   @PrimaryGeneratedColumn({
     type: 'bigint',

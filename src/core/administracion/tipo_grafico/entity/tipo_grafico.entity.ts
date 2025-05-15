@@ -41,7 +41,6 @@ export class TipoGrafico extends AuditoriaEntity {
   })
   nombre: string
 
-
   @OneToMany(() => Grafico, (grafico) => grafico.tipoGrafico)
   graficos: Grafico[]
 

@@ -1,9 +1,5 @@
 import { ApiProperty } from '@nestjs/swagger'
-import {
-  IsNotEmpty,
-  ValidateNested,
-  IsString,
-} from '@/common/validation'
+import { IsNotEmpty, ValidateNested, IsString } from '@/common/validation'
 import { IsBoolean, IsOptional } from 'class-validator'
 
 import { Type } from 'class-transformer'
@@ -33,7 +29,6 @@ export class VistasVisualizadasDto {
   @IsOptional()
   @IsBoolean()
   georeferenciaDeVariables?: boolean
-
 }
 export class CrearSubSectorDto {
   @ApiProperty({ example: 'Sub sector fiscal' })
@@ -51,19 +46,15 @@ export class CrearSubSectorDto {
   @IsString()
   codigoSubSector: string
 
-
   @ApiProperty({ example: 'edit' })
   @IsOptional()
   @IsString()
   icono?: string
 
-
   @ApiProperty()
   @ValidateNested()
   @Type(() => VistasVisualizadasDto)
   vistasVisualizadas: VistasVisualizadasDto
-
-
 
   @ApiProperty({ example: false })
   @IsOptional()

@@ -1,8 +1,5 @@
 import { ApiProperty } from '@nestjs/swagger'
-import {
-  IsNotEmpty,
-  IsString,
-} from '@/common/validation'
+import { IsNotEmpty, IsString } from '@/common/validation'
 import { IsOptional } from 'class-validator'
 
 export class CrearEntidadDto {

@@ -43,7 +43,7 @@ dotenv.config()
       },
     }),
     ServeStaticModule.forRoot({
-      rootPath: join(__dirname, '..', '..',  'uploads'),
+      rootPath: join(__dirname, '..', '..', 'uploads'),
       serveRoot: 'api/uploads/',
     }),
     ConfigModule.forRoot(),

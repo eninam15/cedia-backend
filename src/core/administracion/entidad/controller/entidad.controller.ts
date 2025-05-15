@@ -54,14 +54,17 @@ export class EntidadController extends BaseController {
     return this.successListRows(result)
   }
 
-
   @ApiOperation({
-    summary: 'API para obtener el listado de todas las entidades en orden descendente',
+    summary:
+      'API para obtener el listado de todas las entidades en orden descendente',
   })
   @ApiBearerAuth()
   @Get('todos-descendente')
-  async listarTodosDescendente(@Query() paginacionQueryDto: PaginacionQueryDto) {
-    const result = await this.entidadService.listarTodosDescendente(paginacionQueryDto)
+  async listarTodosDescendente(
+    @Query() paginacionQueryDto: PaginacionQueryDto
+  ) {
+    const result =
+      await this.entidadService.listarTodosDescendente(paginacionQueryDto)
     return this.successListRows(result)
   }
 
@@ -74,20 +77,27 @@ export class EntidadController extends BaseController {
     return this.successList(result)
   }
 
-  @ApiOperation({ summary: 'API para obtener la cantidad de entidades activas' })
+  @ApiOperation({
+    summary: 'API para obtener la cantidad de entidades activas',
+  })
   @ApiBearerAuth()
   @Get('cantidad')
   async obtenerCantidadEntidadActivas() {
     const count = await this.entidadService.obtenerCantidadEntidadActivas()
-    return {count}
+    return { count }
   }
-  
-  @ApiOperation({ summary: 'API para obtener un registro de entidad por codigoEntidad' })
-    @Get('codigoentidad/:codigoEntidad')
-    async obtnerEntidadPorCodigoEntidad(@Param('codigoEntidad') codigoEntidad: string) {
-      const registro = await this.entidadService.obtnerEntidadPorCodigoEntidad(codigoEntidad)
-      return registro
-    }
+
+  @ApiOperation({
+    summary: 'API para obtener un registro de entidad por codigoEntidad',
+  })
+  @Get('codigoentidad/:codigoEntidad')
+  async obtnerEntidadPorCodigoEntidad(
+    @Param('codigoEntidad') codigoEntidad: string
+  ) {
+    const registro =
+      await this.entidadService.obtnerEntidadPorCodigoEntidad(codigoEntidad)
+    return registro
+  }
   @ApiOperation({ summary: 'API para crear una entidad' })
   @ApiBody({
     type: CrearEntidadDto,
@@ -198,9 +208,12 @@ export class EntidadController extends BaseController {
     summary: 'API para obtener el listado de entidades de un array',
   })
   @Get('conjunto-entidades/:arrayEntidades')
-  async listarCodigoEntidadDeArray(@Param('arrayEntidades') arrayEntidades: string) {
-    const arrayEntidadesArray = arrayEntidades.split(',').map(String);
-    const result = await this.entidadService.listarCodigoEntidadDeArray(arrayEntidadesArray)
+  async listarCodigoEntidadDeArray(
+    @Param('arrayEntidades') arrayEntidades: string
+  ) {
+    const arrayEntidadesArray = arrayEntidades.split(',').map(String)
+    const result =
+      await this.entidadService.listarCodigoEntidadDeArray(arrayEntidadesArray)
     return this.successList(result)
   }
 

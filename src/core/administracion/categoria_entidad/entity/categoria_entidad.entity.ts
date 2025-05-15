@@ -14,7 +14,10 @@ import { Entidad } from '../../entidad/entity/entidad.entity'
 
 dotenv.config()
 
-@Entity({ name: 'categoria_entidad', schema: process.env.DB_SCHEMA_ADMINISTRACION })
+@Entity({
+  name: 'categoria_entidad',
+  schema: process.env.DB_SCHEMA_ADMINISTRACION,
+})
 export class Categoria_Entidad extends AuditoriaEntity {
   @PrimaryGeneratedColumn({
     type: 'bigint',

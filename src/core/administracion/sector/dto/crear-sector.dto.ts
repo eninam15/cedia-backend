@@ -1,8 +1,5 @@
 import { ApiProperty } from '@nestjs/swagger'
-import {
-  IsNotEmpty,
-  IsString,
-} from '@/common/validation'
+import { IsNotEmpty, IsString } from '@/common/validation'
 import { IsOptional } from 'class-validator'
 
 export class CrearSectorDto {
@@ -20,7 +17,6 @@ export class CrearSectorDto {
   @IsOptional()
   @IsString()
   nombreCorto?: string
-
 
   @ApiProperty({ example: '#1FCB97' })
   @IsOptional()

@@ -57,13 +57,18 @@ export class NivelGobiernoRepository {
     return await query.getManyAndCount()
   }
 
-  async buscarPorNombreNivelGobierno(nombre: string, transaction?: EntityManager) {
+  async buscarPorNombreNivelGobierno(
+    nombre: string,
+    transaction?: EntityManager
+  ) {
     const repo = transaction
       ? transaction.getRepository(Nivel_Gobierno)
       : this.dataSource.getRepository(Nivel_Gobierno)
-    return await repo.createQueryBuilder('nombre').where({ nombre: nombre }).getOne()
+    return await repo
+      .createQueryBuilder('nombre')
+      .where({ nombre: nombre })
+      .getOne()
   }
-
 
   async buscarPorId(id: string) {
     return await this.dataSource
@@ -72,6 +77,4 @@ export class NivelGobiernoRepository {
       .where({ id: id })
       .getOne()
   }
-
-
 }

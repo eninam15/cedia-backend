@@ -37,5 +37,4 @@ export class ActualizarEntidadDto {
   @ApiProperty()
   @IsOptional()
   idNivelGobierno?: string | null
-
 }

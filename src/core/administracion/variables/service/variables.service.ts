@@ -58,7 +58,7 @@ export class VariablesService extends BaseService {
     }
 
     await this.variablesRepositorio.actualizar(
-       idVariables,
+      idVariables,
       {
         estado: Status.ACTIVE,
       },
@@ -66,7 +66,7 @@ export class VariablesService extends BaseService {
     )
 
     const variableActualizado = await this.variablesRepositorio.buscarPorId(
-        variables.id
+      variables.id
     )
 
     if (!variableActualizado) {
@@ -84,7 +84,7 @@ export class VariablesService extends BaseService {
     }
 
     await this.variablesRepositorio.actualizar(
-        idVariable,
+      idVariable,
       {
         estado: Status.INACTIVE,
       },
@@ -92,7 +92,7 @@ export class VariablesService extends BaseService {
     )
 
     const variableActualizado = await this.variablesRepositorio.buscarPorId(
-        variable.id
+      variable.id
     )
 
     if (!variableActualizado) {
@@ -105,8 +105,6 @@ export class VariablesService extends BaseService {
     }
   }
 
-
-
   async eliminar(idVariable: string, usuarioAuditoria: string) {
     const variable = await this.variablesRepositorio.buscarPorId(idVariable)
 
@@ -115,7 +113,7 @@ export class VariablesService extends BaseService {
     }
 
     await this.variablesRepositorio.actualizar(
-        idVariable,
+      idVariable,
       {
         esEliminado: true,
       },
@@ -123,7 +121,7 @@ export class VariablesService extends BaseService {
     )
 
     const variableActualizado = await this.variablesRepositorio.buscarPorId(
-        variable.id
+      variable.id
     )
 
     if (!variableActualizado) {

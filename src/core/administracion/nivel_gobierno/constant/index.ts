@@ -1,9 +1,5 @@
-import { Status  } from '@/common/constants'
+import { Status } from '@/common/constants'
 export const NivelGobiernoEstado = {
   ACTIVE: Status.ACTIVE,
   INACTIVE: Status.INACTIVE,
 }
-
-
-
-

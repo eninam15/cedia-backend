@@ -13,7 +13,7 @@ import { Status } from '@/common/constants'
 //import { CrearSectorDto } from '../dto/crear-sector.dto'
 import { CrearSubSectorDto } from '../dto/crear-subsector.dto'
 //import { ActualizarSectorDto } from '../dto/actualizar-sector.dto'
-import { ActualizarSubSectorDto} from '../dto/actualizar-subsector.dto'
+import { ActualizarSubSectorDto } from '../dto/actualizar-subsector.dto'
 import { PaginacionQueryDto } from '@/common/dto/paginacion-query.dto'
 
 @Injectable()
@@ -29,8 +29,14 @@ export class SubSectorService extends BaseService {
     return await this.subSectorRepositorio.listar()
   }
 
-  async listarTodosIdSector(id: string, paginacionQueryDto: PaginacionQueryDto) {
-    return await this.subSectorRepositorio.listarTodosIdSector(id,paginacionQueryDto)
+  async listarTodosIdSector(
+    id: string,
+    paginacionQueryDto: PaginacionQueryDto
+  ) {
+    return await this.subSectorRepositorio.listarTodosIdSector(
+      id,
+      paginacionQueryDto
+    )
   }
 
   async listarPorIdSector(id: string) {
@@ -38,7 +44,9 @@ export class SubSectorService extends BaseService {
   }
 
   async listarSubSectorVariablesItemPorIdSector(id: string) {
-    return await this.subSectorRepositorio.listarSubSectorVariablesItemPorIdSector(id)
+    return await this.subSectorRepositorio.listarSubSectorVariablesItemPorIdSector(
+      id
+    )
   }
 
   async listarSubSectorPorIdSector(id: string) {
@@ -50,11 +58,12 @@ export class SubSectorService extends BaseService {
   }
 
   async crear(subSectorDto: CrearSubSectorDto, usuarioAuditoria: string) {
-    const subsector=await this.subSectorRepositorio.buscarPorCodigoSubSector(subSectorDto.codigoSubSector)
-    if (subsector)
-      {
-        throw new NotFoundException(Messages.CODIGO_SUB_SECTOR_REPETIDO)
-      }
+    const subsector = await this.subSectorRepositorio.buscarPorCodigoSubSector(
+      subSectorDto.codigoSubSector
+    )
+    if (subsector) {
+      throw new NotFoundException(Messages.CODIGO_SUB_SECTOR_REPETIDO)
+    }
     return await this.subSectorRepositorio.crear(subSectorDto, usuarioAuditoria)
   }
 
@@ -63,22 +72,20 @@ export class SubSectorService extends BaseService {
     actualizarSubSectorDTO: ActualizarSubSectorDto,
     usuarioAuditoria: string
   ) {
-    const codigoSubSector=actualizarSubSectorDTO.codigoSubSector
-    if (codigoSubSector)
-      {
-        const subsector=await this.subSectorRepositorio.buscarPorCodigoSubSectorDiferenteId(
-                                                        codigoSubSector,
-                                                        idSubSector)
-          if (subsector)
-          {
-           throw new NotFoundException(Messages.CODIGO_SUB_SECTOR_REPETIDO)
-          }
+    const codigoSubSector = actualizarSubSectorDTO.codigoSubSector
+    if (codigoSubSector) {
+      const subsector =
+        await this.subSectorRepositorio.buscarPorCodigoSubSectorDiferenteId(
+          codigoSubSector,
+          idSubSector
+        )
+      if (subsector) {
+        throw new NotFoundException(Messages.CODIGO_SUB_SECTOR_REPETIDO)
       }
-      else {
-        throw new NotFoundException(Messages.CODIGO_SUB_SECTOR_VACIO)
-      }
-    
-    
+    } else {
+      throw new NotFoundException(Messages.CODIGO_SUB_SECTOR_VACIO)
+    }
+
     return await this.subSectorRepositorio.actualizar(
       idSubSector,
       actualizarSubSectorDTO,
@@ -129,7 +136,7 @@ export class SubSectorService extends BaseService {
     )
 
     const subSectorActualizado = await this.subSectorRepositorio.buscarPorId(
-        subSector.id
+      subSector.id
     )
 
     if (!subSectorActualizado) {
@@ -157,7 +164,9 @@ export class SubSectorService extends BaseService {
       usuarioAuditoria
     )
 
-    const subSectorEliminado = await this.subSectorRepositorio.buscarPorId(subSector.id)
+    const subSectorEliminado = await this.subSectorRepositorio.buscarPorId(
+      subSector.id
+    )
 
     if (!subSectorEliminado) {
       throw new NotFoundException(Messages.INVALID_SUB_SECTOR)
@@ -168,6 +177,4 @@ export class SubSectorService extends BaseService {
       estado: subSectorEliminado.estado,
     }
   }
-
-
 }

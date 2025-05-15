@@ -19,6 +19,4 @@ export class CategoriaEntidadService extends BaseService {
   async listarTodos(paginacionQueryDto: PaginacionQueryDto) {
     return await this.categoriaRepositorio.listarTodos(paginacionQueryDto)
   }
-
- 
 }

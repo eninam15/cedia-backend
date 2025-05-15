@@ -19,6 +19,4 @@ export class NivelGobiernoService extends BaseService {
   async listarTodos(paginacionQueryDto: PaginacionQueryDto) {
     return await this.nivelGobiernoRepositorio.listarTodos(paginacionQueryDto)
   }
-
- 
 }

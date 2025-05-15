@@ -21,8 +21,8 @@ export type VistasVisualizadas = {
   datosGenerales?: boolean
   datosSectoriales?: boolean
   comparativaGGAA?: boolean
-  cruceDeVariables?:boolean
-  georeferenciaDeVariables?:boolean
+  cruceDeVariables?: boolean
+  georeferenciaDeVariables?: boolean
 }
 @Check(UtilService.buildStatusCheck(SubSectorEstado))
 @Entity({ name: 'sub_sector', schema: process.env.DB_SCHEMA_ADMINISTRACION })
@@ -56,7 +56,7 @@ export class SubSector extends AuditoriaEntity {
     name: 'codigo_subsecto',
     length: 5,
     type: 'varchar',
-    unique:true,
+    unique: true,
     comment: 'Codigo del subsector',
   })
   codigoSubSector: string

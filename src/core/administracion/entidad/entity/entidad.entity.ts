@@ -90,10 +90,10 @@ export class Entidad extends AuditoriaEntity {
   @ManyToOne(() => Categoria_Entidad, (categoria) => categoria.entidades, {
     nullable: true,
   })
-   @JoinColumn({
-     name: 'id_categoria',
-     referencedColumnName: 'id',
-   })
+  @JoinColumn({
+    name: 'id_categoria',
+    referencedColumnName: 'id',
+  })
   categoria: Categoria_Entidad | null
   /*----------------Union con Nivel de gobierno------------------ */
   @Column({
@@ -114,7 +114,10 @@ export class Entidad extends AuditoriaEntity {
   nivelGobierno: Nivel_Gobierno
   /*----------------Union con Tipo entidad------------------ */
 
-  @OneToMany(() => EntidadVariables, (entidad_variables) => entidad_variables.entidad)
+  @OneToMany(
+    () => EntidadVariables,
+    (entidad_variables) => entidad_variables.entidad
+  )
   entidadVariables: EntidadVariables[]
 
   /*Codigos para la llave foranea */

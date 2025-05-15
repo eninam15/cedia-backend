@@ -18,7 +18,6 @@ export class ActualizarSectorDto {
   @IsOptional()
   nombreCorto?: string | null
 
-
   @ApiProperty()
   @IsOptional()
   colorPrimario?: string | null
@@ -38,5 +37,4 @@ export class ActualizarSectorDto {
   @ApiProperty()
   @IsOptional()
   colorSecundario?: string | null
-
 }
