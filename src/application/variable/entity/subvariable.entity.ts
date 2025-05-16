@@ -4,11 +4,14 @@ import {
   BeforeInsert,
   Column,
   Entity,
+  JoinColumn,
+  ManyToOne,
   OneToMany,
   PrimaryGeneratedColumn,
 } from 'typeorm'
 import { Registro } from './registro.entity'
 import { SubvariableEstado } from '../constants'
+import { Variable } from './variable.entity'
 
 dotenv.config()
 
@@ -29,6 +32,14 @@ export class Subvariable extends AuditoriaEntity {
     comment: 'Nombre del SubVariable',
   })
   nombre: string
+
+  @Column({
+    name: 'id_variable',
+    type: 'bigint',
+    nullable: false,
+    comment: 'Llave foranea referencia a la variable',
+  })
+  idVariable: string
 
   @Column({
     name: 'codigo_tipo',
@@ -58,6 +69,15 @@ export class Subvariable extends AuditoriaEntity {
 
   @OneToMany(() => Registro, (registro) => registro.subvariable)
   registros: Registro[]
+
+  @ManyToOne(() => Variable, (variable) => variable.subvariable, {
+    nullable: false,
+  })
+  @JoinColumn({
+    name: 'id_variable',
+    referencedColumnName: 'id',
+  })
+  variables: Variable[]
 
   constructor(data?: Partial<Subvariable>) {
     super(data)
