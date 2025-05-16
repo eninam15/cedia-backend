@@ -92,6 +92,12 @@ export class insertCasbinRules1617712857472 implements MigrationInterface {
       },
 
       /* ENTIDAD */
+      '/api/entidad2': {
+        [RolEnum.ADMINISTRADOR]: 'GET|POST',
+      },
+      '/api/entidad2/:id': {
+        [RolEnum.ADMINISTRADOR]: 'PATCH',
+      },
       '/api/entidad/todos': {
         [RolEnum.ADMINISTRADOR]: 'GET',
       },

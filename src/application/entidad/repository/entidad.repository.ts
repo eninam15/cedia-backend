@@ -21,6 +21,7 @@ export class EntidadRepository {
       .createQueryBuilder('entidad')
       .select([
         'entidad.id',
+        'entidad.nombre',
         'entidad.codigoMefp',
         'entidad.codigoDepartamento',
         'entidad.codigoNivel',
