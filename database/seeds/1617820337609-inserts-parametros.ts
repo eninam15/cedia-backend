@@ -101,6 +101,42 @@ export class insertsParametros1617820337609 implements MigrationInterface {
         descripcion: 'DELETE',
         _transaccion: 'SEEDS',
       },
+      // VISTAS
+      {
+        codigo: 'TVIS-G',
+        nombre: 'General',
+        grupo: 'TVIS',
+        descripcion: 'Vista General',
+        _transaccion: 'SEEDS',
+      },
+      {
+        codigo: 'TVIS-S',
+        nombre: 'Sectorial',
+        grupo: 'TVIS',
+        descripcion: 'Vista Sectorial',
+        _transaccion: 'SEEDS',
+      },
+      {
+        codigo: 'TVIS-C',
+        nombre: 'Comparativa',
+        grupo: 'TVIS',
+        descripcion: 'Vista Comparativa',
+        _transaccion: 'SEEDS',
+      },
+      {
+        codigo: 'TVIS-CR',
+        nombre: 'Cruce de Variable',
+        grupo: 'TVIS',
+        descripcion: 'Vista Cruce de Variable',
+        _transaccion: 'SEEDS',
+      },
+      {
+        codigo: 'TVIS-GEO',
+        nombre: 'Georreferenciación',
+        grupo: 'TVIS',
+        descripcion: 'Vista Georreferenciación',
+        _transaccion: 'SEEDS',
+      },
     ]
     const parametros = items.map((item) => {
       return new Parametro({
