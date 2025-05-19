@@ -39298,8 +39298,8 @@ export class entidad1611516017928 implements MigrationInterface {
           poblacionActual: 0,
           coordenadasGeograficas: entidad.coordenadasGeograficas,
           codigoNivel: entidad.nivel,
-          estado: 'activo',
-          transaccion: 'seeds',
+          estado: 'ACTIVO',
+          transaccion: 'SEEDS',
           usuarioCreacion: USUARIO_SISTEMA,
         })
       )

@@ -35,6 +35,101 @@ export class insertsParametros1617820337609 implements MigrationInterface {
         descripcion: 'Frontend',
         _transaccion: 'SEEDS',
       },
+      // NIVELES DE GOBIERNO
+      {
+        codigo: 'GAC',
+        grupo: 'NV',
+        nombre: 'Central',
+        descripcion: 'Nivel Central',
+      },
+      {
+        codigo: 'GAD',
+        grupo: 'NV',
+        nombre: 'Departamental',
+        descripcion: 'Gobierno Autónomo Departamental',
+      },
+      {
+        codigo: 'GAM',
+        grupo: 'NV',
+        nombre: 'Municipal',
+        descripcion: 'Gobierno Autónomo Municipal',
+      },
+      {
+        codigo: 'GAR',
+        grupo: 'NV',
+        nombre: 'Regional',
+        descripcion: 'Gobierno Autónomo Regional',
+      },
+      {
+        codigo: 'GAIOC',
+        grupo: 'NV',
+        nombre: 'Indígena Originario Campesino',
+        descripcion: 'Gobierno Autónomo Indígena Originario Campesino',
+      },
+      // DEPARTAMENTOS
+      {
+        codigo: 'CH',
+        nombre: 'Chuquisaca',
+        grupo: 'DPTOS',
+        descripcion: 'Departamento de Chuquisaca',
+        _transaccion: 'SEEDS',
+      },
+      {
+        codigo: 'LP',
+        nombre: 'La Paz',
+        grupo: 'DPTOS',
+        descripcion: 'Departamento de La Paz',
+        _transaccion: 'SEEDS',
+      },
+      {
+        codigo: 'CB',
+        nombre: 'Cochabamba',
+        grupo: 'DPTOS',
+        descripcion: 'Departamento de Cochabamba',
+        _transaccion: 'SEEDS',
+      },
+      {
+        codigo: 'OR',
+        nombre: 'Oruro',
+        grupo: 'DPTOS',
+        descripcion: 'Departamento de Oruro',
+        _transaccion: 'SEEDS',
+      },
+      {
+        codigo: 'PT',
+        nombre: 'Potosi',
+        grupo: 'DPTOS',
+        descripcion: 'Departamento de Potosi',
+        _transaccion: 'SEEDS',
+      },
+      {
+        codigo: 'TJ',
+        nombre: 'Tarija',
+        grupo: 'DPTOS',
+        descripcion: 'Departamento de Tarija',
+        _transaccion: 'SEEDS',
+      },
+      {
+        codigo: 'SC',
+        nombre: 'Santa Cruz',
+        grupo: 'DPTOS',
+        descripcion: 'Departamento de Santa Cruz',
+        _transaccion: 'SEEDS',
+      },
+      {
+        codigo: 'BE',
+        nombre: 'Beni',
+        grupo: 'DPTOS',
+        descripcion: 'Departamento de Beni',
+        _transaccion: 'SEEDS',
+      },
+      {
+        codigo: 'PD',
+        nombre: 'Pando',
+        grupo: 'DPTOS',
+        descripcion: 'Departamento de Pando',
+        _transaccion: 'SEEDS',
+      },
       // ACCIONES
       // FRONTEND
       {
