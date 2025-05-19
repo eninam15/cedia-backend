@@ -70,14 +70,14 @@ export class Subvariable extends AuditoriaEntity {
   @OneToMany(() => Registro, (registro) => registro.subvariable)
   registros: Registro[]
 
-  @ManyToOne(() => Variable, (variable) => variable.subvariable, {
+  @ManyToOne(() => Variable, (variable) => variable.subvariables, {
     nullable: false,
   })
   @JoinColumn({
     name: 'id_variable',
     referencedColumnName: 'id',
   })
-  variables: Variable[]
+  variable: Variable
 
   constructor(data?: Partial<Subvariable>) {
     super(data)

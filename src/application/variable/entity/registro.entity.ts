@@ -8,7 +8,6 @@ import {
   ManyToOne,
   PrimaryGeneratedColumn,
 } from 'typeorm'
-import { Variable } from './variable.entity'
 import { Subvariable } from './subvariable.entity'
 import { RegistroEstado } from '../constants'
 import { Entidad } from '@/application/entidad/entity/entidad.entity'
@@ -22,14 +21,6 @@ export class Registro extends AuditoriaEntity {
     comment: 'Clave primaria de la tabla Registro',
   })
   id: string
-
-  @Column({
-    name: 'id_variable',
-    type: 'bigint',
-    nullable: false,
-    comment: 'Clave foranea que hace referencia la tabla Variable',
-  })
-  idVariable: string
 
   @Column({
     name: 'id_subvariable',
@@ -54,15 +45,6 @@ export class Registro extends AuditoriaEntity {
     comment: 'Valor que almacena los datos de las graficas',
   })
   valor: string
-
-  @ManyToOne(() => Variable, (variable) => variable.registros, {
-    nullable: false,
-  })
-  @JoinColumn({
-    name: 'id_variable',
-    referencedColumnName: 'id',
-  })
-  variable: Variable
 
   @ManyToOne(() => Subvariable, (subvariable) => subvariable.registros, {
     nullable: false,

@@ -10,8 +10,8 @@ import {
   OneToMany,
   PrimaryGeneratedColumn,
 } from 'typeorm'
-import { Registro } from './registro.entity'
 import { VariablesEstado } from '@/core/administracion/variables/constant'
+import { Subvariable } from './subvariable.entity'
 
 dotenv.config()
 
@@ -31,6 +31,7 @@ export class Variable extends AuditoriaEntity {
     comment: 'Nombre de la variable',
   })
   nombre: string
+
   @Column({
     name: 'codigo_grafica',
     type: 'varchar',
@@ -72,8 +73,8 @@ export class Variable extends AuditoriaEntity {
   })
   subsector: Subsector
 
-  @OneToMany(() => Registro, (registro) => registro.variable)
-  registros: Registro[]
+  @OneToMany(() => Subvariable, (subvariable) => subvariable.variable)
+  subvariables: Subvariable[]
 
   constructor(data?: Partial<Variable>) {
     super(data)
