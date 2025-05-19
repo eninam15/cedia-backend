@@ -56,7 +56,7 @@ export class Subvariable extends AuditoriaEntity {
     default: false,
     comment: 'Marca si esta Subvariable agrupa otras Subvariables',
   })
-  agrupador: string
+  agrupador: boolean
 
   @Column({
     name: 'cruce_variable',
@@ -65,7 +65,7 @@ export class Subvariable extends AuditoriaEntity {
     default: false,
     comment: 'Marca si esta subvariable tendra un cruce de Variable',
   })
-  cruceVariable: string
+  cruceVariable: boolean
 
   @OneToMany(() => Registro, (registro) => registro.subvariable)
   registros: Registro[]
