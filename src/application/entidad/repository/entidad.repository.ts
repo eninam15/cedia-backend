@@ -28,6 +28,7 @@ export class EntidadRepository {
         'entidad.poblacionActual',
         'entidad.poblacionAnterior',
         'entidad.progresionPoblacional',
+        'entidad.normaBasica',
         'entidad.estado',
       ])
       .take(limite)

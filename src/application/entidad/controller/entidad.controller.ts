@@ -28,6 +28,8 @@ import {
   FiltrosEntidadDto,
 } from '../dto/entidad.dto'
 import { ParamIdDto } from '@/common/dto/params-id.dto'
+import { FileInterceptor } from '@nestjs/platform-express'
+import { excelFileFilter } from '@/common/utils/file-upload.utils'
 
 @Controller('entidad2')
 @ApiTags('Entidad2')
@@ -54,8 +56,16 @@ export class EntidadController extends BaseController {
     required: true,
   })
   @UseGuards(JwtAuthGuard, CasbinGuard)
+  @UseInterceptors(
+    FileInterceptor('coordenadas', { fileFilter: excelFileFilter })
+  )
   @Post()
-  async crear(@Req() req: Request, @Body() entidadDto: CrearEntidadDto) {
+  async crear(
+    @Req() req: Request,
+    //TODO: Revisar tipo de dato, dependencia Multer version 2.0.0
+    @UploadedFile() coordenadas: any,
+    @Body() entidadDto: CrearEntidadDto
+  ) {
     const usuarioAuditoria = this.getUser(req)
     const resultado = await this.entidadService.crear(
       entidadDto,
@@ -72,11 +82,16 @@ export class EntidadController extends BaseController {
       'Esta API permite actualizar una entidad existente utilizando los datos proporcionados en el cuerpo de la solicitud.',
     required: true,
   })
+  @UseInterceptors(
+    FileInterceptor('coordenadas', { fileFilter: excelFileFilter })
+  )
   @UseGuards(JwtAuthGuard, CasbinGuard)
   @Patch(':id')
   async actualizar(
     @Param('id') idEntidad: string,
     @Req() req: Request,
+    //TODO: Revisar tipo de dato, dependencia Multer version 2.0.0
+    @UploadedFile() coordenadas: any,
     @Body() entidadDto: ActualizarEntidadDto
   ) {
     const usuarioAuditoria = this.getUser(req)
