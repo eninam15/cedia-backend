@@ -13,15 +13,15 @@ export class BaseSubvariableDto {
   @MaxLength(10)
   codigoTipo: string
 
-  @ApiProperty({ example: 'true' })
+  @ApiProperty({ example: true })
   @IsString()
   @MaxLength(10)
-  agrupador: string
+  agrupador: boolean
 
-  @ApiProperty({ example: 'false' })
+  @ApiProperty({ example: false })
   @IsString()
   @MaxLength(10)
-  cruceVariable: string
+  cruceVariable: boolean
 }
 export class FiltrosSubvariableDto extends PaginacionQueryDto {
   @ApiProperty({ example: 'Indicadores de desarrollo humano' })
