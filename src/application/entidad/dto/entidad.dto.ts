@@ -7,6 +7,7 @@ import {
   MaxLength,
 } from '@/common/validation'
 import { ApiProperty, PartialType } from '@nestjs/swagger'
+import { Transform } from 'class-transformer'
 
 export class BaseEntidadDto {
   @ApiProperty({ example: 'Sucre' })
@@ -61,11 +62,13 @@ export class FiltrosEntidadDto extends PaginacionQueryDto {
 
   @ApiProperty({ example: 'GMUN' })
   @IsOptional()
-  readonly codigoNivel?: string
+  @Transform(({ value }) => value.split(','))
+  readonly niveles?: string
 
   @ApiProperty({ example: '321' })
   @IsOptional()
-  readonly poblacion?: string
+  @Transform(({ value }) => value.split(','))
+  readonly departamentos?: string
 
   @ApiProperty({ example: '13.14' })
   @IsOptional()

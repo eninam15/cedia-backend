@@ -14,7 +14,16 @@ export class EntidadRepository {
   constructor(private dataSource: DataSource) {}
 
   async listar(paginacionQueryDto: FiltrosEntidadDto) {
-    const { limite, saltar, nombre, orden, sentido } = paginacionQueryDto
+    const {
+      limite,
+      saltar,
+      nombre,
+      orden,
+      sentido,
+      codigoMefp,
+      departamentos,
+      niveles,
+    } = paginacionQueryDto
 
     const query = this.dataSource
       .getRepository(Entidad)
@@ -61,6 +70,21 @@ export class EntidadRepository {
     if (nombre) {
       query.andWhere('entidad.nombre ilike :nombre', {
         nombre: `%${nombre}%`,
+      })
+    }
+    if (codigoMefp) {
+      query.andWhere('entidad.codigoMefp = :codigo', {
+        nombre: codigoMefp,
+      })
+    }
+    if (departamentos) {
+      query.andWhere('entidad.codigoDepartamento IN(:...codigoDepartamento)', {
+        codigoDepartamento: departamentos,
+      })
+    }
+    if (niveles) {
+      query.andWhere('entidad.codigoNivel IN(:...codigoNivel)', {
+        codigoNivel: niveles,
       })
     }
     return await query.getManyAndCount()
