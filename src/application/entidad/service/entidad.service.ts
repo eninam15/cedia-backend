@@ -32,7 +32,8 @@ export class EntidadService extends BaseService {
     )
     const entidades = await this.entidadRepositorio.listarPorNiveles()
     const entidadesPorNivel = entidades.reduce((acumulador, entidadActual) => {
-      const { codigoNivel, codigoMefp, nombre, id } = entidadActual
+      const { codigoNivel, codigoMefp, nombre, id, coordenadasGeograficas } =
+        entidadActual
 
       if (!acumulador[codigoNivel]) {
         acumulador[codigoNivel] = {
@@ -42,7 +43,12 @@ export class EntidadService extends BaseService {
         }
       }
 
-      acumulador[codigoNivel].entidades.push({ id, codigoMefp, nombre })
+      acumulador[codigoNivel].entidades.push({
+        id,
+        codigoMefp,
+        nombre,
+        coordenadasGeograficas,
+      })
       return acumulador
     }, {})
 

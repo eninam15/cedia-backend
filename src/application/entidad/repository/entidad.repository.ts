@@ -100,6 +100,7 @@ export class EntidadRepository {
         'entidad.nombre',
         'entidad.codigoMefp',
         'entidad.codigoDepartamento',
+        'entidad.coordenadasGeograficas',
       ])
       .where('entidad.estado = :estado', { estado: EntidadEstado.ACTIVE })
       .orderBy('entidad.codigoNivel', Order.ASC)
