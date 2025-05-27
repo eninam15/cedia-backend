@@ -21,6 +21,7 @@ export class Visualizacion extends AuditoriaEntity {
     comment: 'Clave primaria de la tabla visualizacion',
   })
   id: string
+
   @Column({
     name: 'codigo_vista',
     type: 'varchar',

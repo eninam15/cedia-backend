@@ -72,5 +72,4 @@ export class Subsector extends AuditoriaEntity {
   insertarEstado() {
     this.estado = this.estado || SubsectorEstado.ACTIVE
   }
-  s
 }

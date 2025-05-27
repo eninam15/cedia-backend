@@ -19,6 +19,8 @@ export class SectorRepository {
     const query = this.dataSource
       .getRepository(Sector)
       .createQueryBuilder('sector')
+      .leftJoinAndSelect('sector.subsectores', 'subsector')
+      .leftJoinAndSelect('subsector.visualizaciones', 'visualizacion')
       .select([
         'sector.id',
         'sector.nombre',
@@ -26,6 +28,11 @@ export class SectorRepository {
         'sector.colorSecundario',
         'sector.colorTerciario',
         'sector.estado',
+        'subsector.id',
+        'subsector.nombre',
+        'subsector.icono',
+        'visualizacion.id',
+        'visualizacion.codigoVista',
       ])
       .take(limite)
       .skip(saltar)
