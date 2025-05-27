@@ -33,13 +33,24 @@ export class SectorController extends BaseController {
   constructor(private sectorService: SectorService) {
     super()
   }
+
   @ApiOperation({ summary: 'API para obtener el listado de sectores' })
   @ApiBearerAuth()
   @UseGuards(JwtAuthGuard, CasbinGuard)
   @Get()
   async listar(@Query() paginacionQueryDto: FiltrosSectorDto) {
-    const result = await this.sectorService.listar(paginacionQueryDto)
-    return this.successListRows(result)
+    const resultado = await this.sectorService.listar(paginacionQueryDto)
+    return this.successListRows(resultado)
+  }
+
+  @ApiOperation({
+    summary:
+      'API para obtener el listado de sectores con subsectores y variables',
+  })
+  @Get('subsectores-variables')
+  async listarConSubsectoresVariable() {
+    const resultado = await this.sectorService.listarConSubsectoresVariables()
+    return this.successList(resultado)
   }
 
   @ApiOperation({ summary: 'API para crear un nuevo sector' })

@@ -1,10 +1,5 @@
 import { BaseService } from '@/common/base'
-import {
-  Inject,
-  Injectable,
-  PreconditionFailedException,
-  Query,
-} from '@nestjs/common'
+import { Inject, Injectable, PreconditionFailedException } from '@nestjs/common'
 import { SectorRepository } from '../repository/sector.repository'
 import {
   ActualizarSectorDto,
@@ -24,8 +19,12 @@ export class SectorService extends BaseService {
     super()
   }
 
-  async listar(@Query() paginacionQueryDto: FiltrosSectorDto) {
+  async listar(paginacionQueryDto: FiltrosSectorDto) {
     return await this.sectorRepositorio.listar(paginacionQueryDto)
+  }
+
+  async listarConSubsectoresVariables() {
+    return await this.sectorRepositorio.listarConSubsectoresVariables()
   }
 
   async crear(

@@ -49,6 +49,29 @@ export class SectorRepository {
     return await query.getManyAndCount()
   }
 
+  async listarConSubsectoresVariables() {
+    return await this.dataSource
+      .getRepository(Sector)
+      .createQueryBuilder('sector')
+      .leftJoinAndSelect('sector.subsectores', 'subsector')
+      .leftJoinAndSelect('subsector.variables', 'variable')
+      .select([
+        'sector.id',
+        'sector.nombre',
+        'sector.colorPrimario',
+        'sector.colorSecundario',
+        'sector.colorTerciario',
+        'subsector.id',
+        'subsector.nombre',
+        'subsector.icono',
+        'variable.id',
+        'variable.nombre',
+        'variable.codigoGrafica',
+        'variable.dimension',
+      ])
+      .getMany()
+  }
+
   async crear(
     sectorDto: CrearSectorDto,
     usuarioAuditoria: string,
