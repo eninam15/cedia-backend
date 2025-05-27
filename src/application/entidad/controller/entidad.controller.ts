@@ -43,8 +43,16 @@ export class EntidadController extends BaseController {
   @UseGuards(JwtAuthGuard, CasbinGuard)
   @Get()
   async listar(@Query() paginacionQueryDto: FiltrosEntidadDto) {
-    const result = await this.entidadService.listar(paginacionQueryDto)
-    return this.successListRows(result)
+    const resultado = await this.entidadService.listar(paginacionQueryDto)
+    return this.successListRows(resultado)
+  }
+
+  @ApiOperation({ summary: 'API para obtener el listado de entidades' })
+  //TODO: Analizar si es necesario restricciones para el servicio
+  @Get('niveles')
+  async listarPorNiveles() {
+    const resultado = await this.entidadService.listarPorNiveles()
+    return this.successList(resultado)
   }
 
   @ApiOperation({ summary: 'API para crear una nueva entidad' })

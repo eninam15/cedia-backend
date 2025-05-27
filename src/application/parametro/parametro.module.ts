@@ -9,5 +9,6 @@ import { Parametro } from '@/application/parametro/entity/parametro.entity'
   controllers: [ParametroController],
   providers: [ParametroService, ParametroRepository],
   imports: [TypeOrmModule.forFeature([Parametro])],
+  exports: [ParametroService],
 })
 export class ParametroModule {}

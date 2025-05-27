@@ -90,6 +90,22 @@ export class EntidadRepository {
     return await query.getManyAndCount()
   }
 
+  async listarPorNiveles() {
+    return await this.dataSource
+      .getRepository(Entidad)
+      .createQueryBuilder('entidad')
+      .select([
+        'entidad.id',
+        'entidad.codigoNivel',
+        'entidad.nombre',
+        'entidad.codigoMefp',
+        'entidad.codigoDepartamento',
+      ])
+      .where('entidad.estado = :estado', { estado: EntidadEstado.ACTIVE })
+      .orderBy('entidad.codigoNivel', Order.ASC)
+      .getMany()
+  }
+
   async crear(
     entidadDto: CrearEntidadDto,
     usuarioAuditoria: string,

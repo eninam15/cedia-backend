@@ -1,10 +1,5 @@
 import { BaseService } from '@/common/base'
-import {
-  Inject,
-  Injectable,
-  PreconditionFailedException,
-  Query,
-} from '@nestjs/common'
+import { Inject, Injectable, PreconditionFailedException } from '@nestjs/common'
 import { EntidadRepository } from '../repository/entidad.repository'
 import {
   ActualizarEntidadDto,
@@ -14,18 +9,44 @@ import {
 import { EntityManager } from 'typeorm'
 import { EntidadEstado } from '../constants'
 import { MessagesEntidad } from '../constants/response-messages'
+import { ParametroService } from '@/application/parametro/service'
+import { ParametroGrupo } from '@/application/parametro/constant'
 
 @Injectable()
 export class EntidadService extends BaseService {
   constructor(
     @Inject(EntidadRepository)
-    private entidadRepositorio: EntidadRepository
+    private entidadRepositorio: EntidadRepository,
+    private readonly parametroService: ParametroService
   ) {
     super()
   }
 
-  async listar(@Query() paginacionQueryDto: FiltrosEntidadDto) {
+  async listar(paginacionQueryDto: FiltrosEntidadDto) {
     return await this.entidadRepositorio.listar(paginacionQueryDto)
+  }
+
+  async listarPorNiveles() {
+    const niveles = await this.parametroService.listarPorGrupo(
+      ParametroGrupo.NIVEL_GOBIERNO
+    )
+    const entidades = await this.entidadRepositorio.listarPorNiveles()
+    const entidadesPorNivel = entidades.reduce((acumulador, entidadActual) => {
+      const { codigoNivel, codigoMefp, nombre, id } = entidadActual
+
+      if (!acumulador[codigoNivel]) {
+        acumulador[codigoNivel] = {
+          codigo: codigoNivel,
+          nombre: niveles.find((nivel) => nivel.codigo === codigoNivel)?.nombre,
+          entidades: [],
+        }
+      }
+
+      acumulador[codigoNivel].entidades.push({ id, codigoMefp, nombre })
+      return acumulador
+    }, {})
+
+    return entidadesPorNivel
   }
 
   async crear(
